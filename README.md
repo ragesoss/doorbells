@@ -97,6 +97,12 @@ A rotating ray reads from the bottom to the top of the strip. It intersects each
 
 The two examples with squared diameter 41 each need half a room of fill. One has only internal gaps. The other has only initial gaps. The displayed counts describe the sampled grid, so the two totals can differ. Run `node tests/strip.cjs` to check the rays, areas and musical parts.
 
+## [A choir of paths](https://ragesoss.github.io/doorbells/listen.html#choir)
+
+All 452 legal twelve-turn walks start in unison. Each beat projects the remaining walkers onto a scale by height. Each height has a voice on the left, in the center or on the right wherever walkers are present. The average horizontal coordinate of each group sets its pan. Note level scales with the square root of the group’s share of walkers. The final beat rings a bell for each occupied group.
+
+Tap a gold ring to select one exit. Try the top middle exit, where twenty walks arrive in unison, then a corner, where only one arrives. Choose turns to make the choir share a longer opening. **One walk** samples a completion uniformly from the remaining words. **Start over** brings them all back. Run `node tests/choir.cjs` to check counts and scores.
+
 ## Sound
 
 Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.

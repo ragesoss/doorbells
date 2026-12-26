@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06091a">
 <title>The disappearing melody · Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="listen.css?v=12">
+<link rel="stylesheet" href="listen.css?v=13">
 </head>
 <body>
 <header>
@@ -24,6 +24,7 @@
         <a href="#precision">The 72-bit encore</a>
         <a href="#mend">Mend the walk</a>
         <a href="#organ">The gap organ</a>
+        <a href="#choir">A choir of paths</a>
       </nav>
     </details>
     <a id="nextStudy" aria-label="Next study">›</a>
@@ -188,6 +189,27 @@
     <button id="holdRay" aria-pressed="false">Hold ray</button>
     <p class="hint" id="organHint"></p>
   </section>
+  <section id="choir" hidden>
+    <h1>A choir of paths</h1>
+    <p class="cue">Press Play. Pick a <strong>gold exit</strong> to bring the voices together. Choose turns to narrow the choir.</p>
+    <div class="chorus-layout">
+      <div class="choir-map">
+        <svg id="chorus" viewBox="-7 -7 14 14" role="img" aria-label="The remaining walks start together at the center and spread toward the gold exits."></svg>
+        <div id="exits" role="group" aria-label="Choose an exit or tap it again to clear"></div>
+      </div>
+      <div class="future">
+        <div role="status" class="total"><b id="walksLeft"></b> <span id="gateCount"></span></div>
+        <div class="ear-tools"><button id="unpin">All exits</button><button id="solo">One walk</button></div>
+        <div id="prefix" aria-label="Chosen turns"></div>
+        <div class="branches">
+          <button id="branchL">← Left <span></span></button>
+          <button id="branchR">Right → <span></span></button>
+        </div>
+        <div class="ear-tools"><button id="takeBack">Undo</button><button id="startPaths">Start over</button></div>
+      </div>
+    </div>
+    <p class="hint">Try the top middle exit. Then a corner.</p>
+  </section>
 </main>
 <footer>
   <div class="transport">
@@ -209,6 +231,14 @@
     <p>The percentage uses the true area of all eleven rooms. The gap count samples the middle of each of the 1,024 cells. Try Between rooms and Before the first room. Each has exactly half a room of empty space to fill, even though the sample counts differ.</p>
     <p>Drag the strip or use its arrow keys to hold and move a chord. Resume sweep to rejoin the clock.</p>
     <p>Based on Adam Hyland’s <a href="https://github.com/Protonk/doors/blob/main/docs/STRIP.md" target="_blank" rel="noopener">Reading a Doors strip ↗</a>.</p>
+  </div>
+  <div id="choirHelp" hidden>
+    <h2>Which walks can still happen?</h2>
+    <p>There are 452 ways to take twelve turns without visiting a square twice. They reach 48 exits. Each starts facing north at the white dot. The entrance just below it is off limits.</p>
+    <p>The choir takes one step per beat. The brighter a path, the more walks follow it. Height sets the pitch. Walks meeting at the same height on one side share a note. More walkers make it louder. The last movement rings bells at the exits.</p>
+    <p>Tap a gold ring to keep just the walks that end there. The top middle one has twenty. Each corner has one. Tap again to reopen every exit reachable from your chosen turns.</p>
+    <p>Left and Right show the number of walks each choice would leave. Every chosen turn extends the opening unison. Tap a letter to undo from that turn, or choose One walk to finish at random from the remaining possibilities.</p>
+    <p>Based on Adam Hyland’s <a href="https://github.com/Protonk/doors" target="_blank" rel="noopener">Doors rules ↗</a>.</p>
   </div>
   <div id="mendHelp" hidden>
     <h2>A tune with a wrong turn</h2>
@@ -275,6 +305,8 @@
 <script src="repair.js?v=11"></script>
 <script src="strip.js?v=12"></script>
 <script src="organ.js?v=12"></script>
+<script src="choir.js?v=13"></script>
+<script src="chorus.js?v=13"></script>
 <script src="listen.js?v=11"></script>
 </body>
 </html>

@@ -368,3 +368,49 @@ summary::-webkit-details-marker{display:none}
   #roll{height:14vh}
   #outline,#holdRay{min-height:36px}
 }
+
+/* A choir of paths */
+.chorus-layout{display:flex;justify-content:center;align-items:center;gap:clamp(20px,5vw,76px);margin:clamp(16px,3vh,38px) auto}
+.choir-map{position:relative;width:min(46%,54vh,495px);aspect-ratio:1}
+#chorus,#exits{position:absolute;inset:0;width:100%;height:100%}
+#exits{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr)}
+#exits button{min-width:0;min-height:0;border-radius:50%;opacity:1}
+#exits button::before{content:"";display:block;width:var(--diameter);aspect-ratio:1;background:#251f29cc;border:1.6px solid #fdd890;box-shadow:0 0 8px #ffab3824;border-radius:50%}
+#exits button:disabled{visibility:hidden}
+#exits button[aria-pressed=true]::before,#exits button:hover::before{background:var(--gold);box-shadow:0 0 16px #ffda83a8}
+#chorus{z-index:1;pointer-events:none}
+.future{width:min(49%,505px)}
+.total{display:flex;align-items:baseline;gap:9px;justify-content:center;color:var(--dim)}
+.total b{font-size:clamp(22px,2.5vw,32px);letter-spacing:-.035em;font-weight:560;color:var(--gold)}
+#prefix{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:24px 0 18px}
+#prefix button{min-height:42px;min-width:0;background:#141f3b;border-radius:9px;color:#a3b4d3;opacity:1;border:1px solid var(--line)}
+#prefix [data-turn=L]{color:#78f3de}#prefix [data-turn=R]{color:#ffa2d0}
+#prefix button.beat{border-color:var(--gold);background:#44364a}
+.branches{display:flex;gap:10px}
+.branches button{display:flex;justify-content:space-evenly;flex:1;color:#09142a;font-weight:640}
+.branches span{font:550 14px system-ui;min-width:32px}
+#branchL{background:#78f3de}
+#branchR{background:#ffa2d0}
+@media(max-width:740px){
+  .chorus-layout{flex-direction:column;gap:4px;margin:8px auto}
+  .choir-map{width:min(90vw,39vh)}
+  .future{width:min(100%,420px)}
+  .total{font-size:14px}
+  #choir .ear-tools{margin-top:5px}
+  #choir .ear-tools button{min-height:36px;font-size:13px}
+  #prefix{margin:10px 0;gap:3px}
+  #prefix button{min-height:34px;border-radius:6px;font-size:14px}
+  #choir .hint{margin-top:6px}
+  #choir .cue{font-size:14px}
+}
+@media(max-height:730px) and (max-width:740px){
+  #choir .cue{font-size:13px}
+  .choir-map{width:min(90vw,34vh)}
+  #prefix{margin-block:6px}
+  #prefix button{min-height:27px}
+  #choir .hint{display:none}
+  #choir .ear-tools button{min-height:32px}
+  .branches button{min-height:38px}
+  .total b{font-size:18px}
+  .chorus-layout{margin-block:2px}
+}
