@@ -62,6 +62,7 @@ async function check(engine, width, height) {
     await p.click('#play');
     assert(!(await p.isVisible('#melody .needle')));
     await p.click('#reset');
+    await p.click('#shelf summary');
     await p.click('nav a[href="#duet"]');
     await p.waitForSelector('#duet:visible');
     assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth));
@@ -83,6 +84,7 @@ async function check(engine, width, height) {
     await p.click('#help');
     assert(await p.isVisible('#duetHelp'));
     await p.keyboard.press('Escape');
+    await p.click('#shelf summary');
     await p.click('nav a[href="#melody"]');
     await p.waitForFunction(()=>session?.source==='phase2');
     await p.click('#play');

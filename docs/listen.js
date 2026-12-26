@@ -82,8 +82,15 @@ byId('minus').onclick=()=>{state.shift=Math.max(0,state.shift-1);update();};
 byId('plus').onclick=()=>{state.shift=Math.min(13,state.shift+1);update();};
 new ResizeObserver(drawMelody).observe(trace);
 
+const shelf=byId('shelf');
+const links=Array.from(shelf.querySelectorAll('nav a')).filter(a=>a.hash);
+shelf.querySelector('nav').onclick=()=>{shelf.open=false;};
+document.addEventListener('pointerdown',e=>{if(!shelf.contains(e.target))shelf.open=false;});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && shelf.open){shelf.open=false;shelf.querySelector('summary').focus();}
+});
 function selectPage() {
-  const id=location.hash.slice(1);
+  const id=location.hash.slice(1).split('/')[0];
   const name=(id==='duet'||Object.hasOwn(pieces,id))?id:'melody';
   const next=pieces[name]||null;
   if (session && next!==piece) stop();
@@ -95,6 +102,13 @@ function selectPage() {
   for (const a of document.querySelectorAll('nav a')) {
     if (a.hash==='#'+name) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
+  }
+  const index=links.findIndex(a=>a.hash==='#'+name);
+  byId('position').textContent=(index+1)+' / '+links.length;
+  for (const [id,delta] of [['prevStudy',-1],['nextStudy',1]]) {
+    const a=links[(index+delta+links.length)%links.length];
+    byId(id).href=a.hash;
+    byId(id).title=a.textContent;
   }
   document.title=byId(name).querySelector('h1').textContent+' · Doorbells';
   if (piece) piece.refresh();
@@ -219,7 +233,7 @@ document.addEventListener('keydown',e=>{
   if (!e.repeat && !e.target.closest('select,input') && piece?.key?.(e.key)) {
     e.preventDefault();return;
   }
-  if (e.key===' ' && !e.repeat && !about.open && !e.target.closest('button,select,a,input')) {
+  if (e.key===' ' && !e.repeat && !about.open && !e.target.closest('button,select,a,input,summary')) {
     e.preventDefault();play.click();
   }
 });

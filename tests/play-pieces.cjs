@@ -69,6 +69,7 @@ async function check(engine, width, height) {
       return result;
     }
     assert((await render('roundtrip')).stereo);
+    await p.click('#shelf summary');
     await p.click('nav a[href="#ear"]');
     await p.waitForSelector('#ear:visible');
     assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth));
@@ -98,6 +99,7 @@ async function check(engine, width, height) {
     await p.waitForFunction(()=>session?.current?.pos>=1);
     await p.click('#play');
     await render('ear');
+    await p.click('#shelf summary');
     await p.click('nav a[href="#precision"]');
     await p.waitForSelector('#precision:visible');
     const count=()=>p.locator('#precisionLine .on').count();
@@ -132,6 +134,34 @@ async function check(engine, width, height) {
     await p.click('#help');
     assert(await p.isVisible('#precisionHelp'));
     await p.keyboard.press('Escape');
+    await p.click('#shelf summary');
+    await p.click('nav a[href="#mend"]');
+    await p.waitForSelector('#mend:visible');
+    for (const [card,par] of [[0,1],[12,2],[35,3]]) {
+      await p.selectOption('#card',String(card));
+      await p.waitForFunction(n=>document.querySelectorAll('#flips button').length===n,6+2*par);
+      for (let j=0;j<par;j++) {
+        await p.click('#tip');
+        await p.click('#flips .marked');
+      }
+      assert.match(await p.textContent('#verdict'),/Perfect/);
+      assert.equal(await p.locator('#flips [aria-pressed=true]').count(),par);
+      assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth));
+    }
+    await render('mend');
+    await p.click('#play');
+    await p.waitForFunction(()=>session?.current?.pos>=1);
+    await p.click('#restore');
+    await p.click('#nextCard');
+    await p.waitForFunction(()=>location.hash==='#mend/1' && session?.current?.pos>=1);
+    await p.click('#nextCard');
+    await p.waitForFunction(()=>location.hash==='#mend/2' && session?.current?.pos>=1);
+    await p.click('#play');
+    await p.reload();
+    await p.waitForSelector('#mend:visible');
+    assert.equal(await p.inputValue('#card'),'1');
+    assert.equal(await p.evaluate(()=>window.contexts||0),0);
+    await p.click('#shelf summary');
     await p.click('nav a[href="#melody"]');
     await p.waitForSelector('#melody:visible');
     assert.deepEqual(errors,[]);

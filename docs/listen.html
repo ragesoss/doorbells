@@ -6,19 +6,27 @@
 <meta name="theme-color" content="#06091a">
 <title>The disappearing melody · Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="listen.css?v=10">
+<link rel="stylesheet" href="listen.css?v=11">
 </head>
 <body>
 <header>
   <a class="brand" href="./index.html"><img src="icon.svg" width="28" height="28" alt="">Doorbells</a>
-  <nav aria-label="Instruments">
-    <a href="./index.html">Free play</a>
-    <a href="#melody" aria-current="page">Melody</a>
-    <a href="#duet">Duet</a>
-    <a href="#roundtrip">Out &amp; back</a>
-    <a href="#ear">By ear</a>
-    <a href="#precision">Rounding</a>
-  </nav>
+  <div class="library">
+    <a id="prevStudy" aria-label="Previous study">‹</a>
+    <details id="shelf">
+      <summary>Explore <span id="position"></span> <span aria-hidden="true">⌄</span></summary>
+      <nav aria-label="Instruments">
+        <a href="./index.html">Free play</a>
+        <a href="#melody" aria-current="page">The disappearing melody</a>
+        <a href="#duet">Indistinguishable duet</a>
+        <a href="#roundtrip">Out &amp; back</a>
+        <a href="#ear">Find the exit by ear</a>
+        <a href="#precision">The 72-bit encore</a>
+        <a href="#mend">Mend the walk</a>
+      </nav>
+    </details>
+    <a id="nextStudy" aria-label="Next study">›</a>
+  </div>
   <button id="help" aria-label="How it works" title="How it works">?</button>
 </header>
 <main>
@@ -145,6 +153,18 @@
     </div>
     <p class="hint" id="roundHint"></p>
   </section>
+  <section id="mend" hidden>
+    <h1>Mend the walk</h1>
+    <p class="cue">Flip a turn to change the tune. Reach the <strong>bell</strong> on the last move without crossing your path.</p>
+    <div class="mend-top">
+      <select id="card" aria-label="Puzzle and minimum number of flips"></select>
+      <button id="nextCard">Next puzzle →</button>
+    </div>
+    <svg id="brokenPath" role="img" aria-label="Numbered turns from the entrance arrow to the gold bell. A red cross marks a collision."></svg>
+    <div id="flips" role="group" aria-label="Flip any turn"></div>
+    <p role="status" id="verdict"></p>
+    <div class="ear-tools"><button id="restore">Start over</button><button id="tip">Hint</button></div>
+  </section>
 </main>
 <footer>
   <div class="transport">
@@ -159,6 +179,14 @@
 <dialog id="about">
   <p id="engine" role="status">Sound loads on Play</p>
   <form method="dialog"><button aria-label="Close">×</button></form>
+  <div id="mendHelp" hidden>
+    <h2>A tune with a wrong turn</h2>
+    <p>Start above the arrow, facing north. Each letter turns you left or right relative to your heading, then moves one square. The numbered squares show where you make each turn.</p>
+    <p>Flip any letter. Every move after it follows the new heading. Gold edges mark your changes. The puzzle number comes with the fewest flips needed. Each of the 36 puzzles has just one shortest repair.</p>
+    <p>Press Play to trace your answer. Height sets the pitch and the turn shifts the note left or right. A knock and a red cross mean you revisited a square, including the entrance. Get to the bell on the last move to hear three chimes.</p>
+    <p>Hint points to one change toward the shortest repair. Start over restores the original letters. Share the page address to send someone the same starting puzzle.</p>
+    <p>An original puzzle using Adam Hyland’s <a href="https://github.com/Protonk/doors" target="_blank" rel="noopener">Doors rules ↗</a>.</p>
+  </div>
   <div id="precisionHelp" hidden>
     <h2>Why does one more bit bring the notes back?</h2>
     <p>The nearest two blocks have the same depth, 52/11833. The target is just 2<sup>−80</sup> below that. A block grows if its depth is at or below the target. In exact arithmetic both stay short.</p>
@@ -212,6 +240,8 @@
 <script src="puzzle.js?v=9"></script>
 <script src="rounding.js?v=10"></script>
 <script src="precision.js?v=10"></script>
-<script src="listen.js?v=9"></script>
+<script src="mend.js?v=11"></script>
+<script src="repair.js?v=11"></script>
+<script src="listen.js?v=11"></script>
 </body>
 </html>

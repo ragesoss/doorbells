@@ -83,6 +83,12 @@ Nearest-even rounding gives the exact 1,992-room walk at 71 bits. With 72 bits t
 
 The loop takes 64 consecutive visits from the longer walk. Their heights shape the notes. The shorter walk skips two stretches of 16 rooms. Leaving those slots empty keeps the other 32 notes aligned for comparison. The full room counts come from rebuilding the entire walk at each setting.
 
+## [Mend the walk](https://ragesoss.github.io/doorbells/listen.html#mend)
+
+Reach the bell on your last step. Tap a letter to flip one turn and redirect everything after it. The tune follows the height and turns of your path until it hits a visited square. A knock marks the collision. Reach the exit to hear three chimes.
+
+Each of the 36 puzzles has one shortest repair. The first twelve take [one flip](https://ragesoss.github.io/doorbells/listen.html#mend/1), the next twelve take [two](https://ragesoss.github.io/doorbells/listen.html#mend/13), and the last twelve take [three](https://ragesoss.github.io/doorbells/listen.html#mend/25). Share a puzzle by copying the address. It opens with the original turns. Run `node tests/mend.cjs` to check the shortest solutions and hints against all legal walks.
+
 ## Sound
 
 Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.
@@ -107,4 +113,4 @@ node tests/listen.cjs http://127.0.0.1:8000/listen.html
 node tests/play-pieces.cjs http://127.0.0.1:8000/listen.html
 ```
 
-The first check exercises all 29 voices, cancellation, fallback and live output before a silent sink. The others use the synth’s offline worker in groups of up to 128 complete notes, then mix the groups on the same sample clock through Doorbells’ effects. This avoids a large single render request in dense scores. Live playback uses the synth’s `open()` and `note()` directly.
+The first check exercises all 29 voices, cancellation, fallback and live output before a silent sink. The other checks send each complete score to the synth’s offline worker in one call, then mix the result through Doorbells’ effects. This includes the 855-note Dub and Travellers example. Live playback uses the synth’s `open()` and `note()` directly.
