@@ -1,5 +1,5 @@
-// The page has no connection to the room. Each strike uses one isolated
-// note from the Csound bank. Only an explicit Play creates an audio context.
+// Both the live note synth and the offline bank play the same score.
+// Only an explicit Play creates an audio context.
 'use strict';
 function unpack(context) {
   const samples = {};
@@ -17,9 +17,12 @@ function unpack(context) {
 }
 
 class Ensemble {
-  constructor(context, level) {
+  constructor(context, level, synth=null) {
     this.ctx = context;
-    this.samples = unpack(context);
+    this.synth = synth;
+    if (synth) this.impulse=Ambient.room(context);
+    else this.samples=unpack(context);
+    this.gold=.52;
     const limit = context.createDynamicsCompressor();
     limit.threshold.value = -13;
     limit.knee.value = 8;
@@ -44,15 +47,31 @@ class Ensemble {
     if (!replace && world === this.world) return false;
     const ctx=this.ctx;
     if (this.world) {
+      if (this.synth) {
+        this.synth.stop();
+        this.synth.output.disconnect();
+      }
       // Keep the previous room's echoes on its side of the crossfade.
       this.mix.gain.setTargetAtTime(0,at,replace ? .012 : .095);
       const {mix,repeat}=this;
-      setTimeout(()=>{mix.disconnect();repeat.disconnect();},1100);
+      setTimeout(()=>{mix.disconnect();repeat?.disconnect();},1100);
     }
     this.world=world;
     this.previewUntil=0;
     this.mix=ctx.createGain();
     this.mix.connect(this.limit);
+    if (this.synth) {
+      this.gold=.52;
+      this.colourFilter=ctx.createBiquadFilter();
+      this.colourFilter.type='highshelf';
+      this.colourFilter.frequency.value=1200;
+      this.synth.output.connect(this.colourFilter).connect(this.mix);
+      const space=ctx.createConvolver(), wet=ctx.createGain();
+      space.buffer=this.impulse;
+      wet.gain.value=world===worlds.strings ? .15 : .26+world.echo*.34;
+      this.colourFilter.connect(space).connect(wet).connect(this.mix);
+      return true;
+    }
     this.pad=ctx.createBiquadFilter();
     this.pad.frequency.value=850;
     this.pad.Q.value=-.8;
@@ -70,6 +89,10 @@ class Ensemble {
   }
 
   note(voice,hz,at,volume,pan,options={}) {
+    if (this.synth) {
+      this.synth.note(Ambient.notes(this.world,this.gold,voice,hz,at,volume,pan,options));
+      return;
+    }
     const {pad,skip,dry,echo,end,span,fade}=options;
     const ctx=this.ctx, base=this.samples[voice];
     const src=ctx.createBufferSource();
@@ -101,6 +124,11 @@ class Ensemble {
   }
 
   tone(gold,at,glide) {
+    if (this.synth) {
+      this.gold=gold;
+      this.colourFilter.gain.setTargetAtTime(-8+9*gold,at,glide);
+      return;
+    }
     this.pad.frequency.setTargetAtTime(310+3250*gold**2,at,glide);
   }
 
@@ -127,7 +155,7 @@ class Ensemble {
       case 'bell': this.note('bell',hz,at,vol,pan); break;
       case 'drums': {
         const beat=w.drum==='heart';
-        const f=beat ? (slab===3 ? 82 : 122) : this.samples[w.drum].hz;
+        const f=beat ? (slab===3 ? 82 : 122) : (w.drum==='glint' ? 880 : 1);
         this.note(w.drum,f,at,vol*(beat ? 1 : .67),pan,{dry:!beat});
         break;
       }
@@ -156,7 +184,7 @@ class Ensemble {
     const now=this.ctx.currentTime;
     if (!this.world) return;
     this.previewUntil=now+.55;
-    this.pad.frequency.cancelScheduledValues(now);
+    (this.synth ? this.colourFilter.gain : this.pad.frequency).cancelScheduledValues(now);
     this.tone(point.r,now,.06);
     const degree=Math.round(point.r*9)-1, hz=pitch(degree,this.world);
     if (now-this.lastTouch < (first ? .045 : .13)) return;
@@ -171,6 +199,7 @@ class Ensemble {
   }
 
   fade() {
+    this.synth?.stop();
     const t=this.ctx.currentTime;
     this.output.gain.cancelScheduledValues(t);
     this.output.gain.setTargetAtTime(0,t,.03);

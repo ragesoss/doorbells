@@ -31,6 +31,7 @@ async function check(engine, width, height) {
       };
     });
     await p.goto(url);
+    await p.addScriptTag({path:path.resolve(__dirname,'render.js')});
     await p.waitForFunction(()=>typeof Studies!=='undefined');
     const client='#bits button:first-child';
     await p.click(client);
@@ -48,6 +49,7 @@ async function check(engine, width, height) {
     assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth));
     await p.click('#play');
     await p.waitForFunction(()=>session?.current?.pos>1);
+    assert.equal(await p.evaluate(()=>!!session.band.synth),!url.startsWith('file:'),'wrong audio source');
     await p.click('#plus');await p.click('#plus');
     assert.equal(await p.textContent('#heard'),'?????1');
     await p.selectOption('#world','dub');
@@ -89,11 +91,11 @@ async function check(engine, width, height) {
       for (const world of Object.values(worlds)) {
         const tick=Studies.tick(world), end=Recovery.beats*tick;
         const rate=24000,ctx=new OfflineAudioContext(2,Math.ceil(rate*(end+1)),rate);
-        const band=new Ensemble(ctx,1);
+        const band=testBand(ctx,1);
         for (let step=0;step<Recovery.beats;step++)
           Studies.play(band,world,step*tick,Studies.melody(step,world,2,Recovery.phases[2][45]));
         band.output.gain.setTargetAtTime(0,end,.03);
-        const audio=await ctx.startRendering();
+        const audio=await band.render();
         let peak=0,sum=0,tail=0;
         for (let c=0;c<2;c++) {
           const x=audio.getChannelData(c);
@@ -111,9 +113,9 @@ async function check(engine, width, height) {
       const R=Recovery, w=worlds.home, unit=Studies.tick(w);
       async function render(score) {
         const ctx=new OfflineAudioContext(2,Math.ceil(24000*unit*R.beats),24000);
-        const band=new Ensemble(ctx,.8);
+        const band=testBand(ctx,.8);
         for (let i=0;i<R.beats;i++) Studies.play(band,w,i*unit,score(i));
-        const out=await ctx.startRendering();
+        const out=await band.render();
         return [out.getChannelData(0),out.getChannelData(1)];
       }
       const equal=(x,y)=>x.every((v,i)=>v===y[i]);

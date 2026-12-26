@@ -57,12 +57,29 @@ Start with headphones and the two opposite messages. Radius and Center give two 
 
 Difference compares each original measurement before mapping it to pitch. It also drops the common accompaniment. No subtraction of waveforms is involved. The two walks keep the same scale, clock and voice, panned left and right. Switching observers keeps the clock moving.
 
-The score tests compare all 4,096 ordered pairs under all five observers. Browser tests also check the rendered channels for unison and the isolated differences for silence or stereo separation. The rendering method uses individual Csound notes. For now the only connection between these scores and the synthesizer is the note scheduling function in [study-score.js](docs/study-score.js).
+The score tests compare all 4,096 ordered pairs under all five observers. Browser tests also check the rendered channels for unison and the isolated differences for silence or stereo separation. The scores in [study-score.js](docs/study-score.js) send their notes through the same instrument as free play.
+
+## Sound
+
+Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.
+
+The synth supplies dry voices. Doorbells schedules quieter repeats on the parts that send to echo, adds room reflections and controls the mix. In free play the gold line shapes chord brightness and gently adjusts the high frequencies of the mix. The two sides of the duet use matching seeds and share the same room.
 
 ## Run locally
 
 Open [docs/index.html](docs/index.html) in a browser with its neighbouring files. The page works offline. No account, server, microphone or audio device configuration is needed.
 
-The browser schedules individual Csound samples with Web Audio. The voices are in [tools/voices.orc](tools/voices.orc). To regenerate the included bank with Csound 6, Python 3, NumPy and SciPy, run `python3 tools/render.py`. The renderer writes files only.
+When opened as local files, when the browser lacks AudioWorklet or if the synth fails to load, both pages use the original Web Audio sample bank. Its notes have their own recorded tails, so the sound differs a little. The offline voices are in [tools/voices.orc](tools/voices.orc). To regenerate the included bank with Csound 6, Python 3, NumPy and SciPy, run `python3 tools/render.py`. The renderer writes files only.
 
 Run `node tests/score.cjs` for the connection between geometry and sound. With Playwright, Chromium and WebKit installed, run `node tests/browser.cjs` for muted page checks and offline renders of all eight worlds.
+
+
+For the live synth, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open [the local site](http://127.0.0.1:8000/). The following checks need network access to the public note interface.
+
+```sh
+node tests/ambient.cjs http://127.0.0.1:8000/
+node tests/browser.cjs http://127.0.0.1:8000/
+node tests/listen.cjs http://127.0.0.1:8000/listen.html
+```
+
+The first check exercises all 29 voices, cancellation, fallback and live output before a silent sink. The others use the synth’s offline worker in groups of up to 128 complete notes, then mix the groups on the same sample clock through Doorbells’ effects. This avoids a large single render request in dense scores. Live playback uses the synth’s `open()` and `note()` directly.

@@ -61,3 +61,9 @@ a{text-decoration:underline;text-underline-offset:3px}
 .studies{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));border-radius:25px;padding:9px 15px;background:#06091add;border:1px solid #e7eaff45;box-shadow:0 2px 14px #06091a33;text-decoration:none;font-size:14px;letter-spacing:.015em;display:flex;gap:8px;align-items:center;color:#fff}
 .studies span{color:var(--aqua)}
 .studies:hover{background:#18284a}
+
+#engine{font-size:13px;letter-spacing:.01em;color:var(--aqua)}
+#play[aria-busy=true] svg{border:2px solid #080d2040;border-top-color:#080d20;border-radius:50%;animation:loading 1s linear infinite}
+#play[aria-busy=true] path{visibility:hidden}
+@keyframes loading{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#play[aria-busy=true] svg{animation:none}}

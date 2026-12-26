@@ -53,15 +53,16 @@ function schedule(s) {
 
 function stop() {
   const s = session;
-  session = null;
+  session=null;
+  playButton.removeAttribute('aria-busy');
+  if (s && !s.band) Ambient.status('Sound loads on Play');
   playButton.setAttribute('aria-pressed','false');
   playButton.setAttribute('aria-label','Play');
   playButton.querySelector('span').textContent = 'Play';
   document.getElementById('symbol').setAttribute('d','M6 4L20 12 6 20Z');
   if (!s) return;
   clearInterval(s.timer);
-  s.band?.fade();
-  setTimeout(() => s.ctx.close().catch(()=>{}), 180);
+  Ambient.release(s);
   wake();
 }
 
@@ -69,16 +70,20 @@ async function start() {
   soundError.hidden = true;
   let s;
   try {
-    const ctx = new AudioContext({latencyHint:'interactive'});
+    const ctx = Ambient.context();
     session = s = {ctx, step:0, cues:[]};
     playButton.setAttribute('aria-pressed','true');
     playButton.setAttribute('aria-label','Stop');
     playButton.querySelector('span').textContent = 'Stop';
     document.getElementById('symbol').setAttribute('d','M5 5H19V19H5Z');
+    playButton.setAttribute('aria-busy','true');
     await ctx.resume();
     if (s !== session) return;
-    s.band = new Ensemble(ctx, level());
-    s.next = ctx.currentTime + .045;
+    const synth=await Ambient.prepare(ctx,()=>session===s);
+    if (session!==s) return;
+    s.band=new Ensemble(ctx,level(),synth);
+    playButton.removeAttribute('aria-busy');
+    s.next=ctx.currentTime+Math.max(.065,(ctx.baseLatency||0)+.04);
     schedule(s);
     s.timer = setInterval(() => schedule(s), 45);
     wake();

@@ -6,7 +6,7 @@ function accompany(band, step, point, at, solo, entering) {
   const [root,...bed]=chord(step,w);
   const force=.68+.48*point.sea;
   const hit=(v,hz,gain,pan=0,opts={})=>band.note(v,hz,at,gain*force,pan,opts);
-  const drum=(v,gain,pan=0)=>hit(v,band.samples[v].hz,gain,pan,{dry:true});
+  const drum=(v,gain,pan=0)=>hit(v,v==='kick'?54:1,gain,pan,{dry:true});
   const strum=(gain,span,delay=0)=>{
     bed.forEach((hz,i)=>band.note(w.pad,hz,at+i*delay,gain*force,(i-1)*.23,
       {span,skip:w.pad==='organ',pad:true,echo:w===worlds.dub}));

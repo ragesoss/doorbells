@@ -31,14 +31,16 @@ async function check(engine, width, height) {
       };
     });
     await p.goto(url);
+    await p.addScriptTag({path:path.resolve(__dirname,'render.js')});
     await p.waitForFunction(()=>typeof walk !== 'undefined');
     await p.tap('#hold');
     await p.touchscreen.tap(180,180);
     assert.equal(await p.evaluate(()=>window.contexts||0),0);
     assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth));
     await p.click('#play');
-    await p.waitForFunction(()=>session?.band && session.ctx.currentTime>.08,null,{timeout:8000});
+    await p.waitForFunction(()=>session?.band && session.ctx.currentTime>.08,null,{timeout:15000});
     await p.waitForFunction(()=>session.head!=null);
+    assert.equal(await p.evaluate(()=>!!session.band.synth),!url.startsWith('file:'),'wrong audio source');
     assert.equal(await p.inputValue('#voice'),'colours');
     await p.touchscreen.tap(140,160);
     assert(await p.evaluate(()=>session.band.lastSlab!=null));
@@ -85,7 +87,7 @@ async function check(engine, width, height) {
         const levels=await p.evaluate(async ({id,travelling})=>{
           const w=worlds[id], unit=duration(w), seconds=circuit*unit, rate=24000;
           const ctx=new OfflineAudioContext(2,Math.ceil(rate*(seconds+2)),rate);
-          const band=new Ensemble(ctx,1), profile=quantized(knots);
+          const band=testBand(ctx,1), profile=quantized(knots);
           const sounds=['bell','kalimba','vibes'], s={band};
           for (let i=0;i<circuit;i++) {
             const voice=i%16 || id!=='home' ? 'colours' : sounds[(i/16)%3];
@@ -97,7 +99,7 @@ async function check(engine, width, height) {
             }
           }
           band.output.gain.setTargetAtTime(0,seconds,.03);
-          const audio=await ctx.startRendering();
+          const audio=await band.render();
           let peak=0,sum=0,tail=0;
           for (let c=0;c<2;c++){
             const x=audio.getChannelData(c);

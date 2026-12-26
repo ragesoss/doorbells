@@ -164,3 +164,9 @@ h2{margin:0;letter-spacing:-.03em}dialog p:last-child{font-size:14px;color:var(-
   .choices{gap:7px}#observers button{min-height:34px}
   #only{min-height:36px}
 }
+
+#engine{font-size:13px;letter-spacing:.01em;color:var(--aqua)}
+#play[aria-busy=true] svg{border:2px solid #080d2040;border-top-color:#080d20;border-radius:50%;animation:loading 1s linear infinite}
+#play[aria-busy=true] path{visibility:hidden}
+@keyframes loading{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#play[aria-busy=true] svg{animation:none}}

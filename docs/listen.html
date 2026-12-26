@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06091a">
 <title>The disappearing melody · Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="listen.css?v=6">
+<link rel="stylesheet" href="listen.css?v=7">
 </head>
 <body>
 <header>
@@ -80,6 +80,7 @@
 </footer>
 <p id="error" hidden role="alert">Sound couldn’t start. Press Play to retry.</p>
 <dialog id="about">
+  <p id="engine" role="status">Sound loads on Play</p>
   <form method="dialog"><button aria-label="Close">×</button></form>
   <div id="duetHelp" hidden>
     <h2>Two walks, one answer</h2>
@@ -87,7 +88,7 @@
     <p><b>Radius</b> and <b>Center</b> follow the smallest circle around all rooms visited so far. Every message gives identical circles. The amber bands mark where the selected measurement differs.</p>
     <p><b>Turns</b> plays a low note for left and a high one for right. <b>Rooms</b> uses both coordinates. <b>Retries</b> rings a bell only where checking a corner needed a second attempt.</p>
     <p><b>Difference</b> turns off the backing and drops any pair of matching observations before the notes are made. Try making the walks identical bit by bit. Space plays or stops.</p>
-    <p>Based on Adam Hyland’s <a href="https://github.com/Protonk/doors/blob/main/docs/RECOVERY.md" target="_blank" rel="noopener">Doors proof ↗</a> with Sage Ross’s ambient synth. <a href="https://github.com/ragesoss/doorbells" target="_blank" rel="noopener">Source ↗</a></p>
+    <p>Based on Adam Hyland’s <a href="https://github.com/Protonk/doors/blob/main/docs/RECOVERY.md" target="_blank" rel="noopener">Doors proof ↗</a> with Sage Ross’s <a href="https://ragesoss.github.io/ambient-synth/" target="_blank" rel="noopener">ambient-synth ↗</a>. <a href="https://github.com/ragesoss/doorbells" target="_blank" rel="noopener">Source ↗</a></p>
   </div>
   <div id="melodyHelp">
   <h2>Where does the tune go?</h2>
@@ -96,16 +97,16 @@
   <p>The blue windows show the six readings that can carry a bit. A fixed retry can mask the variable one beside it. Move the window to see when they fall together.</p>
   <p>Doorbells compares the full set of readings with all 64 walks. Only bits they agree on get a melody note. A 1 plays an octave higher than a 0. A question mark leaves just the backing.</p>
   <p>The score loops through visits 29–196, one sixteenth per room, in twelve bars of 7/8 at twice the world tempo. The line traces the height of the walk. Press Space to play or stop.</p>
-  <p>Based on Adam Hyland’s <a href="https://protonk.github.io/doors/figures/memory.html" target="_blank" rel="noopener">Persistence of Memory ↗</a> with Sage Ross’s ambient synth. <a href="https://github.com/ragesoss/doorbells" target="_blank" rel="noopener">Source ↗</a></p>
+  <p>Based on Adam Hyland’s <a href="https://protonk.github.io/doors/figures/memory.html" target="_blank" rel="noopener">Persistence of Memory ↗</a> with Sage Ross’s <a href="https://ragesoss.github.io/ambient-synth/" target="_blank" rel="noopener">ambient-synth ↗</a>. <a href="https://github.com/ragesoss/doorbells" target="_blank" rel="noopener">Source ↗</a></p>
   </div>
 </dialog>
 <script src="walk.js?v=4"></script>
 <script src="worlds.js?v=4"></script>
-<script src="sound.js?v=6"></script>
+<script src="ambient.js?v=7"></script>
+<script src="sound.js?v=7"></script>
 <script src="recovery.js?v=6"></script>
 <script src="study-score.js?v=6"></script>
-<script src="voices.js?v=3"></script>
 <script src="duet.js?v=6"></script>
-<script src="listen.js?v=6"></script>
+<script src="listen.js?v=7"></script>
 </body>
 </html>

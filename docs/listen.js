@@ -150,24 +150,29 @@ function stop() {
   const s=session;
   if (!s) return;
   session=null;
+  play.removeAttribute('aria-busy');
+  if (s && !s.band) Ambient.status('Sound loads on Play');
   button(false);
   clearInterval(s.timer);
   cancelAnimationFrame(s.frame);
-  s.band?.fade();
-  setTimeout(()=>s.ctx.close().catch(()=>{}),180);
+  Ambient.release(s);
   for (const el of document.querySelectorAll('.sounding')) el.classList.remove('sounding');
 }
 async function start() {
   let s;
   byId('error').hidden=true;
   try {
-    const ctx=new AudioContext({latencyHint:'interactive'});
+    const ctx=Ambient.context();
     session=s={ctx,step:0,cues:[]};
     button(true);
+    play.setAttribute('aria-busy','true');
     await ctx.resume();
     if (s!==session) return;
-    s.band=new Ensemble(ctx,level());
-    s.next=ctx.currentTime+.04;
+    const synth=await Ambient.prepare(ctx,()=>session===s);
+    if (session!==s) return;
+    s.band=new Ensemble(ctx,level(),synth);
+    play.removeAttribute('aria-busy');
+    s.next=ctx.currentTime+Math.max(.065,(ctx.baseLatency||0)+.04);
     schedule(s);
     s.timer=setInterval(()=>schedule(s),28);
     show(s);
