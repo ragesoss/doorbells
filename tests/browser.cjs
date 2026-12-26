@@ -39,9 +39,13 @@ async function check(engine, width, height) {
     await p.click('#play');
     await p.waitForFunction(()=>session?.band && session.ctx.currentTime>.08,null,{timeout:8000});
     await p.waitForFunction(()=>session.head!=null);
+    assert.equal(await p.inputValue('#voice'),'colours');
+    await p.touchscreen.tap(140,160);
+    assert(await p.evaluate(()=>session.band.lastSlab!=null));
+    await p.waitForTimeout(90);
     await p.selectOption('#voice','kalimba');
     await p.touchscreen.tap(140,160);
-    assert(await p.evaluate(()=>session.band.lastTouch>=0));
+    assert(await p.evaluate(()=>session.band.lastTouch>=0 && session.band.lastSlab===null));
     await p.click('#play');
     assert(await p.evaluate(()=>session===null));
     await p.click('#reset');
@@ -56,7 +60,7 @@ async function check(engine, width, height) {
     const levels=await p.evaluate(async()=>{
       const ctx=new OfflineAudioContext(2,24000*26,24000), band=new Ensemble(ctx,.62);
       const profile=quantized(knots), sounds=['bell','kalimba','vibes'];
-      for(let i=0;i<circuit;i++)band.play(i,slice(i,profile,walk),i*sixteenth,sounds[i%3]);
+      for(let i=0;i<circuit;i++)band.play(i,slice(i,profile,walk),i*sixteenth,i%16 ? 'colours' : sounds[(i/16)%3]);
       band.output.gain.setTargetAtTime(0,24,.03);
       const audio=await ctx.startRendering();
       const x=audio.getChannelData(0);

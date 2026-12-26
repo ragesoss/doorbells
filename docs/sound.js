@@ -54,7 +54,7 @@ class Ensemble {
     this.output.gain.setTargetAtTime(value, this.ctx.currentTime, .035);
   }
 
-  note(voice, hz, at, volume, pan, sustained=false) {
+  note(voice, hz, at, volume, pan, sustained=false, gate=0) {
     const ctx = this.ctx, base = this.samples[voice];
     const src = ctx.createBufferSource();
     src.buffer = base.buffer;
@@ -64,7 +64,14 @@ class Ensemble {
     place.pan.value = pan;
     gain.gain.value = volume;
     src.connect(gain).connect(place);
-    if (sustained) {
+    if (gate) {
+      // Skip the slow swell on a hand-played drone or chord.
+      gain.gain.setValueAtTime(0,at);
+      gain.gain.linearRampToValueAtTime(volume,at+.035);
+      gain.gain.setValueAtTime(volume,at+gate*.46);
+      gain.gain.linearRampToValueAtTime(0,at+gate);
+      place.connect(voice === 'warm' ? this.pad : this.mix);
+    } else if (sustained) {
       // The next harmony swells under the end of this one.
       const end = at + 32*sixteenth;
       gain.gain.setValueAtTime(volume, end - .2);
@@ -76,7 +83,8 @@ class Ensemble {
       place.connect(this.echo);
     }
     src.onended = () => { src.disconnect(); gain.disconnect(); place.disconnect(); };
-    src.start(at);
+    src.start(at, gate ? .5 : 0);
+    if (gate) src.stop(at+gate+.01);
     if (sustained) src.stop(at + 32*sixteenth + 1.36);
   }
 
@@ -84,27 +92,58 @@ class Ensemble {
     this.pad.frequency.setTargetAtTime(310 + 3250 * gold**2, at, glide);
   }
 
+  colour(slab, hz, at, vol, pan) {
+    switch (roles[slab]) {
+      case 'bass':
+        this.note('sub',hz/4,at,vol*.88,pan*.3,false,2.4);
+        break;
+      case 'chord':
+        this.note('warm',hz/2,at,vol*.76,pan-.12,false,2.6);
+        this.note('warm',hz*.75,at,vol*.64,pan+.12,false,2.6);
+        break;
+      case 'arp':
+        for (const [i,ratio] of [1,1.5,2].entries()) {
+          this.note('arp',hz*ratio/2,at+i*sixteenth,vol*(1-i*.19),pan);
+        }
+        break;
+      case 'bell': this.note('bell',hz,at,vol,pan); break;
+      case 'drums': this.note('heart',slab===3 ? 82 : 122,at,vol,pan); break;
+      case 'lead': this.note('vibes',hz,at,vol,pan); break;
+    }
+  }
+
   play(step, point, at, voice) {
     if (at > this.previewUntil) this.tone(point.gold, at, .14);
     if (step % 32 === 0) {
       const [root, ...bed] = chord(step);
-      this.note('sub', root, at, .105, 0, true);
-      bed.forEach((hz, i) => this.note('warm', hz, at, .105, (i-1)*.48, true));
+      const level = voice === 'colours' ? .067 : .105;
+      this.note('sub', root, at, level, 0, true);
+      bed.forEach((hz, i) => this.note('warm', hz, at, level, (i-1)*.48, true));
     }
     if (point.hz) {
-      this.note(voice, point.hz, at, .12 + .08*point.sea, .55*Math.sin(tau*point.angle));
+      const volume = .12 + .08*point.sea, pan = .55*Math.sin(tau*point.angle);
+      if (voice === 'colours') {
+        this.colour(point.room.slab,point.hz,at,volume,pan);
+        return point.room;
+      }
+      this.note(voice, point.hz, at, volume, pan);
+      return {r:point.sea};
     }
   }
 
-  draw(point, voice, first) {
+  draw(point, voice, first, field) {
     const now = this.ctx.currentTime;
     this.previewUntil = now + .55;
     this.pad.frequency.cancelScheduledValues(now);
     this.tone(point.r, now, .06);
     const hz = pitch(Math.round(point.r*9)-1);
     if (now - this.lastTouch < (first ? .045 : .13)) return;
-    if (!first && this.lastPitch === hz) return;
-    this.note(voice, hz, now, first ? .22 : .14, (point.u-.5)*1.35);
+    const slab = voice === 'colours' ? touchSlab(field,point) : null;
+    if (!first && this.lastPitch === hz && this.lastSlab === slab) return;
+    const vol = first ? .22 : .14, pan = ((point.u ?? .5)-.5)*1.35;
+    if (slab != null) this.colour(slab,hz,now,vol,pan);
+    else this.note(voice,hz,now,vol,pan);
+    this.lastSlab = slab;
     this.lastTouch = now;
     this.lastPitch = hz;
   }

@@ -1,4 +1,4 @@
-; Doorbells | Five voices from the ambient synth (ambient.orc).
+; Doorbells | Voices from the ambient synth (ambient.orc).
 ; Isolated note renderer. The score sets control channels before the note.
 ; See CREDITS.md for the source revision.
 sr = 48000
@@ -203,6 +203,22 @@ instr 71 ; Vibes: a struck bar (1st and 4th partials) with the motor's tremolo
   Send aL, aR, 0.8, 0.7, 0.6
 endin
 
+instr 51 ; Heartbeat: a soft low thump
+  kF expseg p4 * 2, 0.12, p4, p3 - 0.12, p4
+  aEnv expseg 0.001, 0.005, 1, p3 - 0.005, 0.001
+  a1 oscili aEnv, kF, giSine
+  aS = a1 * p5 * gkPulse
+  Send aS * 0.7, aS * 0.7, 1, 0.3, 0.2
+endin
+
+instr 52 ; Arp: short plucks
+  aP pluck 1, p4, p4, 0, 1
+  aP butterlp aP, p4 * (2 + 8 * i(gkBright))
+  aEnv linseg 1, p3 - 0.05, 1, 0.05, 0
+  aL, aR Place aP * aEnv * p5 * gkPulse, random:i(0.25, 0.75)
+  Send aL, aR, 0.8, 0.5, 1
+endin
+
 instr 98 ; echo: two darkening delays, the right one longer
   kT limit gkEchoS, 0.1, 1.3
   kFb = 0.2 + 0.5 * gkEcho
@@ -253,4 +269,5 @@ instr 100
   chnset 1, "pad"
   chnset 1, "bass"
   chnset 1, "melody"
+  chnset 1, "pulse"
 endin

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05091b">
-<meta name="description" content="Draw a wave and hear it ring. An eight-bar instrument made from a Doors walk and five Csound voices.">
+<meta name="description" content="Draw a wave and hear it ring. An eight-bar instrument made from a Doors walk and the ambient synth.">
 <title>Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <canvas aria-label="Draw on the gold curve, tap the bands or flick them to spin. Arrow keys turn or shape the wave. Space holds the drawing." tabindex="0"></canvas>
@@ -19,6 +19,7 @@
     </button>
     <div class="select">
       <select aria-label="Melody voice" id="voice">
+        <option value="colours">Colours</option>
         <option value="bell">Bell</option>
         <option value="kalimba">Kalimba</option>
         <option value="vibes">Vibes</option>
@@ -45,6 +46,15 @@
   <aside id="about" hidden>
     <h1>Doorbells</h1>
     <p>Press <b>Play</b>. Tap the bands to ring a note or draw across them to play a phrase. Flick along the strip to turn it.</p>
+    <p>In <b>Colours</b>, tap a block to hear its part. The white rings show which blocks the music plays.</p>
+    <ul class="key">
+      <li style="--ink:#8952ce">Violet · bass</li>
+      <li style="--ink:#338ddc">Blue · chords</li>
+      <li style="--ink:#43e0c4">Aqua · arpeggios</li>
+      <li style="--ink:#ffd568">Gold · bells</li>
+      <li style="--ink:#ff9441">Orange · drums</li>
+      <li style="--ink:#eb5298">Pink · lead</li>
+    </ul>
     <p>The <b class="gold">gold line</b> follows your finger. Raise it to brighten the chord. The <b class="sea">turquoise line</b> measures how much of each slice is filled. It picks the notes and the rests.</p>
     <p>The music circles every 24 seconds. <b>Hold</b> keeps your drawing repeating. Release it to let the waves take over.</p>
     <p>With the drawing focused, use the arrow keys to turn and draw, and Space to hold.</p>
@@ -52,11 +62,11 @@
   </aside>
   <div id="error" role="alert" hidden>Sound couldn’t start. Tap Play to try again.</div>
 </footer>
-<script src="walk.js"></script>
-<script src="score.js"></script>
-<script src="sound.js"></script>
-<script src="voices.js"></script>
-<script src="transport.js"></script>
-<script src="view.js"></script>
+<script src="walk.js?v=2"></script>
+<script src="score.js?v=2"></script>
+<script src="sound.js?v=2"></script>
+<script src="voices.js?v=2"></script>
+<script src="transport.js?v=2"></script>
+<script src="view.js?v=2"></script>
 </body>
 </html>

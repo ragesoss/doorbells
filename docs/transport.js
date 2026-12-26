@@ -21,8 +21,8 @@ function schedule(s) {
   const profile = quantized(knots);
   while (s.next < now + .21) {
     const point = slice(s.step, profile, walk);
-    s.band.play(s.step, point, s.next, voiceMenu.value);
-    if (point.hz && !reduced.matches) s.cues.push({at:s.next, point});
+    const hit = s.band.play(s.step, point, s.next, voiceMenu.value);
+    if (hit && !reduced.matches) s.cues.push({at:s.next, t:point.angle, ...hit});
     s.next += sixteenth;
     s.step++;
   }
@@ -74,8 +74,8 @@ function soundLights() {
   const heard = s.ctx.getOutputTimestamp?.().contextTime;
   const now = heard > 0 ? heard : s.ctx.currentTime - (s.ctx.outputLatency || 0);
   while (s.cues.length && s.cues[0].at <= now) {
-    const {at,point} = s.cues.shift();
-    if (now-at < .25) strike({t:point.angle, r:point.sea});
+    const {at,...hit} = s.cues.shift();
+    if (now-at < .25) strike(hit);
   }
   if (now >= s.start) s.head = wrap((now-s.start)/(circuit*sixteenth));
 }

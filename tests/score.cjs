@@ -16,7 +16,18 @@ for (let i=0;i<circuit;i++) {
   const p = slice(i,q,a);
   assert(p.gold>=0 && p.gold<=1 && p.sea>=0 && p.sea<=1.000001);
   assert(p.hz===null || p.hz>100 && p.hz<1200);
+  if (p.room) {
+    assert(roomAt(a,p.angle,p.room.r)>0);
+    assert.equal(touchSlab(a,{t:p.angle,r:p.room.r}),p.room.slab);
+    assert.deepEqual(p.room,slice(i+circuit,q,a).room);
+  }
   assert.equal(p.sea,rayBands(a,i/circuit));
+}
+const playing = Array.from({length:circuit},(_,i)=>slice(i,q,a)).filter(p=>p.hz);
+assert.equal(new Set(playing.map(p=>roles[p.room.slab])).size,6);
+for (const id of a.route) {
+  const [t,r] = project(a,id);
+  assert.equal(touchSlab(a,{t,r}),slabIndex(Math.floor(id/a.S)-a.S/2));
 }
 `].join('\n'),{assert});
 console.log('Score checks passed');
