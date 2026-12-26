@@ -43,6 +43,22 @@ The loop uses visits 29–196, six phrases of two bars each. A room lasts one si
 
 Run `node tests/recovery.cjs` for every walk, both disk histories and all 896 observations. Run `node tests/studies.cjs` to check the score and `node tests/listen.cjs` for muted Chromium and WebKit controls and offline renders.
 
+## [Indistinguishable duet](https://ragesoss.github.io/doorbells/listen.html#duet)
+
+Start with headphones and the two opposite messages. Radius and Center give two voices in unison. Turn on **Difference** to hear silence, then try Turns, Rooms and Retries without stopping. Switch individual bits to bring the walks together. The same 168 visits contain every disagreement between the two walks.
+
+| Observer | Pitch or event | Differences per changed bit |
+| --- | --- | ---: |
+| Radius | The growing radius moves both pitches up the scale | 0 |
+| Center | The horizontal and vertical center coordinates move both voices | 0 |
+| Turns | Left low, right high | 4 |
+| Rooms | Height plus column modulo three | 2 |
+| Retries | A bell on each side where the verifier tried again | 1 |
+
+Difference compares each original measurement before mapping it to pitch. It also drops the common accompaniment. No subtraction of waveforms is involved. The two walks keep the same scale, clock and voice, panned left and right. Switching observers keeps the clock moving.
+
+The score tests compare all 4,096 ordered pairs under all five observers. Browser tests also check the rendered channels for unison and the isolated differences for silence or stereo separation. The rendering method uses individual Csound notes. For now the only connection between these scores and the synthesizer is the note scheduling function in [study-score.js](docs/study-score.js).
+
 ## Run locally
 
 Open [docs/index.html](docs/index.html) in a browser with its neighbouring files. The page works offline. No account, server, microphone or audio device configuration is needed.

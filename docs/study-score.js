@@ -43,11 +43,63 @@ const Studies=(()=>{
     return events;
   }
 
-  function play(band,world,at,events) {
-    band.change(world,at);
+  // Each observer gets only its own measurement. Keep the original
+  // values for equality, before any scale degrees or octaves are chosen.
+  const observers={
+    radius:r=>[r.disk.r2],
+    center:r=>[r.disk.x,r.disk.y],
+    turns:r=>[r.turn==='R'?1:0],
+    rooms:r=>[r.x,r.y],
+    retries:r=>[Number(r.retry)]
+  };
+  function compare(a,b,mode) {
+    const project=observers[mode];
+    return Array.from({length:Recovery.beats},(_,i)=>{
+      const k=Recovery.first-1+i;
+      const left=project(a[k]),right=project(b[k]);
+      return {left,right,different:left.some((v,j)=>v!==right[j])};
+    });
+  }
+  // A shared six-phrase movement under both soloists. Integer height
+  // differences survive in the room voice. Silence is a valid observation.
+  function degree(mode,[a,b],step) {
+    const phrase=[0,-1,-2,0,1,0][Math.floor(step/28)];
+    switch (mode) {
+      case 'radius': return Math.round((Math.sqrt(a)-8)*.4)-2;
+      case 'center': return Math.round((a-6)*.33 + b)-4;
+      case 'turns': return phrase+(a?4:0);
+      case 'rooms': return a%3+b-2;
+      case 'retries': return a?phrase+5:null;
+    }
+  }
+  function duet(step,world,mode,row,only) {
+    if (only && !row.different) return [];
+    const events=[];
+    const k=step%14;
+    if (!only && k===0) {
+      const base=[0,-1,-2,0,1,0][Math.floor(step/28)];
+      const slow=world!==worlds.strings && world!==worlds.house;
+      events.push(note(world.bass,pitch(base,world)/4,.106,13,0,{skip:slow,dry:true}));
+    }
+    if (!only && (k===0 || k===6 || k===10))
+      events.push(note('heart',k===0?74:104,k===0 ? .107 : .062,5,0,{dry:true}));
+    for (const [values,pan] of [[row.left,-.86],[row.right,.86]]) {
+      const d=degree(mode,values,step);
+      if (d==null) continue;
+      const bell=mode==='retries';
+      const accent=k===0 || k===6 || k===10;
+      const voice=bell?'bell':world.arp;
+      const gain=bell ? .196 : accent ? .158 : step%2 ? .082 : .119;
+      events.push(note(voice,pitch(d,world),gain,bell?10:2.6,pan,{dry:!bell}));
+    }
+    return events;
+  }
+
+  function play(band,world,at,events,replace=false) {
+    band.change(world,at,replace);
     for (const e of events) {
       band.note(e.voice,e.hz,at,e.level,e.pan,{span:e.rooms*tick(world),...e.options});
     }
   }
-  return {tick,melody,play};
+  return {tick,melody,compare,degree,duet,play};
 })();

@@ -5,7 +5,7 @@ const volume=byId('volume'),about=byId('about');
 const level=()=>Number(volume.value)/100;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const state={word:45,shift:2};
-let session=null;
+let session=null,duet=false;
 for (const [id,w] of Object.entries(worlds)) world.add(new Option(id==='home'?'Original':w.name,id));
 
 const bits=Array.from({length:6},(_,i)=>{
@@ -82,7 +82,22 @@ byId('minus').onclick=()=>{state.shift=Math.max(0,state.shift-1);update();};
 byId('plus').onclick=()=>{state.shift=Math.min(13,state.shift+1);update();};
 new ResizeObserver(drawMelody).observe(trace);
 
+function selectPage() {
+  duet=location.hash==='#duet';
+  byId('duet').hidden=byId('duetHelp').hidden=!duet;
+  byId('melody').hidden=byId('melodyHelp').hidden=duet;
+  for (const a of document.querySelectorAll('nav a')) {
+    if (a.hash===(duet?'#duet':'#melody')) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+  document.title=(duet?'Indistinguishable duet':'The disappearing melody')+' · Doorbells';
+  if (duet) updatePair(); else update();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',selectPage);
+
 function eventsAt(step,w) {
+  if (duet) return Studies.duet(step,w,pair.mode,pair.rows[step],pair.only);
   return Studies.melody(step,w,state.shift,observation());
 }
 
@@ -96,7 +111,10 @@ function schedule(s) {
   }
   while (s.next<now+.105) {
     const pos=s.step%Recovery.beats;
-    Studies.play(s.band,w,s.next,eventsAt(pos,w));
+    // Editing an inaudible bit must not reset a sounding chord or echo.
+    const source=duet ? pair.mode+pair.only : 'phase'+state.shift;
+    Studies.play(s.band,w,s.next,eventsAt(pos,w),source!==s.source);
+    s.source=source;
     s.cues.push({at:s.next,pos,unit,shift:state.shift});
     s.next+=unit;
     s.step++;
@@ -111,9 +129,9 @@ function show(s) {
     const {pos,at,unit,shift}=s.current;
     if (!motion.matches) {
       const progress=(pos+clamp((now-at)/unit))/Recovery.beats;
-      document.querySelector('.needle').style.left=100*progress+'%';
+      document.querySelector(duet?'#duet .needle':'#melody .needle').style.left=100*progress+'%';
     }
-    for (const [i,cell] of [...byId('heard').children].entries()) {
+    if (!duet) for (const [i,cell] of [...byId('heard').children].entries()) {
       const age=pos-i*28-13-shift;
       cell.classList.toggle('sounding',age>=0 && age<5 && shift===state.shift && cell.textContent!=='?');
     }
@@ -165,7 +183,13 @@ play.onclick=()=>session?stop():start();
 volume.oninput=()=>session?.band?.level(level());
 byId('rewind').onclick=()=>{if (session) {stop();start();}};
 byId('reset').onclick=()=>{
-  stop();state.word=45;state.shift=2;world.value='home';update();
+  stop();world.value='home';
+  if (duet) {
+    Object.assign(pair,{left:45,right:18,mode:'radius',only:false});
+    updatePair();
+  } else {
+    state.word=45;state.shift=2;update();
+  }
 };
 byId('help').onclick=()=>about.showModal();
 window.addEventListener('pagehide',stop);
@@ -176,4 +200,4 @@ document.addEventListener('keydown',e=>{
   }
 });
 button(false);
-update();
+selectPage();

@@ -40,12 +40,12 @@ class Ensemble {
     this.output.gain.setTargetAtTime(value, this.ctx.currentTime, .035);
   }
 
-  change(world, at) {
-    if (world === this.world) return false;
+  change(world, at, replace=false) {
+    if (!replace && world === this.world) return false;
     const ctx=this.ctx;
     if (this.world) {
       // Keep the previous room's echoes on its side of the crossfade.
-      this.mix.gain.setTargetAtTime(0,at,.095);
+      this.mix.gain.setTargetAtTime(0,at,replace ? .012 : .095);
       const {mix,repeat}=this;
       setTimeout(()=>{mix.disconnect();repeat.disconnect();},1100);
     }
