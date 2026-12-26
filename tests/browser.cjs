@@ -46,6 +46,14 @@ async function check(engine, width, height) {
     await p.selectOption('#voice','kalimba');
     await p.touchscreen.tap(140,160);
     assert(await p.evaluate(()=>session.band.lastTouch>=0 && session.band.lastSlab===null));
+    const heldShape=await p.evaluate(()=>[knots,phase]);
+    const start=await p.evaluate(()=>session.step);
+    for (const id of ['temple','rain','glass','night','dub','house','strings','home']) {
+      await p.selectOption('#world',id);
+      await p.waitForFunction(id=>session.band.world===worlds[id],id,{timeout:3000});
+    }
+    assert.deepEqual(await p.evaluate(()=>[knots,phase]),heldShape);
+    assert(await p.evaluate(start=>session.step>start && window.contexts===1,start));
     await p.click('#play');
     assert(await p.evaluate(()=>session===null));
     await p.click('#reset');
@@ -57,23 +65,32 @@ async function check(engine, width, height) {
     const motion=await p.evaluate(()=>phase);
     await p.waitForTimeout(120);
     assert.equal(await p.evaluate(()=>phase),motion);
-    const levels=await p.evaluate(async()=>{
-      const ctx=new OfflineAudioContext(2,24000*26,24000), band=new Ensemble(ctx,.62);
-      const profile=quantized(knots), sounds=['bell','kalimba','vibes'];
-      for(let i=0;i<circuit;i++)band.play(i,slice(i,profile,walk),i*sixteenth,i%16 ? 'colours' : sounds[(i/16)%3]);
-      band.output.gain.setTargetAtTime(0,24,.03);
-      const audio=await ctx.startRendering();
-      const x=audio.getChannelData(0);
-      let peak=0,sum=0,tail=0;
-      for (let i=0;i<x.length;i++) {
-        peak=Math.max(peak,Math.abs(x[i]));sum+=x[i]**2;
-        if(i>24000*25)tail=Math.max(tail,Math.abs(x[i]));
-      }
-      return {peak,rms:Math.sqrt(sum/x.length),tail};
-    });
-    assert(levels.peak>.02 && levels.peak<.95 && levels.rms>.005 && levels.tail<.0001,JSON.stringify(levels));
+    for (const id of await p.evaluate(()=>Object.keys(worlds))) {
+      const levels=await p.evaluate(async id=>{
+        const w=worlds[id], unit=duration(w), seconds=circuit*unit, rate=24000;
+        const ctx=new OfflineAudioContext(2,Math.ceil(rate*(seconds+2)),rate);
+        const band=new Ensemble(ctx,1), profile=quantized(knots);
+        const sounds=['bell','kalimba','vibes'];
+        for (let i=0;i<circuit;i++) {
+          const voice=i%16 || id!=='home' ? 'colours' : sounds[(i/16)%3];
+          band.play(i,slice(i,profile,walk,w),i*unit,voice,w);
+        }
+        band.output.gain.setTargetAtTime(0,seconds,.03);
+        const audio=await ctx.startRendering();
+        let peak=0,sum=0,tail=0;
+        for (let c=0;c<2;c++){
+          const x=audio.getChannelData(c);
+          for (let i=0;i<x.length;i++) {
+            peak=Math.max(peak,Math.abs(x[i]));sum+=x[i]**2;
+            if(i>rate*(seconds+1))tail=Math.max(tail,Math.abs(x[i]));
+          }
+        }
+        return {peak,rms:Math.sqrt(sum/(2*audio.length)),tail};
+      },id);
+      assert(levels.peak>.02 && levels.peak<.95 && levels.rms>.005 && levels.tail<.0001,JSON.stringify({id,levels}));
+      console.log(engine.name(),width,height,id,levels.peak.toFixed(3),levels.rms.toFixed(3));
+    }
     assert.deepEqual(errors,[]);
-    console.log(engine.name(),width,height,levels);
   } finally { await browser.close(); }
 }
 (async()=>{

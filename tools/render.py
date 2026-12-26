@@ -20,11 +20,38 @@ VOICES = [
     ('vibes', 71, 440, 5, 0, 0, .50, .69, 1.6),
     ('heart', 51, 82, .52, 0, 0, .2, .25, .45),
     ('arp', 52, 440, .4, 0, 0, .6, .42, .6),
+    ('glass', 12, 329.63, 7, .32, .8, .52, .76, .3),
+    ('organ', 14, 329.63, 7, .24, .6, .42, .4, .3),
+    ('air', 15, 392, 7.6, .48, .9, .42, .7, .4),
+    ('stab', 16, 329.63, .44, 0, .27, .63, .25, .42),
+    ('soft', 22, 123.47, 7, .3, .6, .34, .3, .3),
+    ('fifths', 23, 130.81, 8, .35, .75, .4, .37, .25),
+    ('upright', 27, 98, 1.5, .008, .3, .45, .27, .26),
+    ('moog', 30, 87.31, .9, .008, .19, .4, .2, .24),
+    ('felt', 35, 440, 3.2, 0, 0, .33, .6, .65),
+    ('lead', 36, 440, .76, 0, 0, .5, .43, .56),
+    ('pluck', 37, 440, .71, 0, 0, .44, .49, .5),
+    ('rain', 42, 1, 8, 0, 0, .26, .44, 0),
+    ('vinyl', 44, 1, 8, 0, 0, .42, .25, 0),
+    ('glint', 53, 880, .24, 0, 0, .6, .77, .86),
+    ('kick', 61, 54, .74, 0, .52, .45, .23, .12),
+    ('clap', 63, 1, .21, 0, 0, .45, .3, .46),
+    ('hat', 64, 1, .17, 0, .13, .4, .25, .16),
+    ('stick', 96, 1, .14, 0, 0, .45, .3, .42),
+    ('reeds', 81, 440, 1, 0, 0, .55, .48, .72),
+    ('fiddle', 83, 440, .84, 0, 0, .55, .25, .42),
+    ('banjo', 85, 440, .51, 0, 0, .58, .28, .38),
+    ('guitar', 86, 329.63, .74, 0, 0, .5, .26, .39),
 ]
 
 
 def render(tmp, name, number, hz, duration, attack, release, bright, space, tail):
     # Give the gliding channels time to settle before the note.
+    fields = f'{hz} .35 {attack} {release} 1'
+    if number == 30:
+        fields += ' .68'  # filter accent
+    if number in (61, 63, 64, 96):
+        fields = f'.35 {release} {hz}'  # drums take level first
     (tmp/'voice.csd').write_text(f"""<CsoundSynthesizer>
 <CsOptions>
 -d -m0 -W -f -o note.wav
@@ -34,7 +61,7 @@ def render(tmp, name, number, hz, duration, attack, release, bright, space, tail
 </CsInstruments>
 <CsScore>
 i 100 0 .1 {bright} {space}
-i {number} 6 {duration} {hz} .35 {attack} {release} 1
+i {number} 6 {duration} {fields}
 f 0 {6 + duration + tail}
 e
 </CsScore>
@@ -45,7 +72,11 @@ e
         raise RuntimeError(proc.stderr.decode())
     sr, stereo = wavfile.read(tmp/'note.wav')
     assert sr == 48000
-    mono = resample_poly(stereo[sr*6:].mean(axis=1),1,2)
+    if number in (42, 44):
+        stereo = stereo[10*sr:14*sr]  # steady part of a continuous texture
+    else:
+        stereo = stereo[6*sr:]
+    mono = resample_poly(stereo.mean(axis=1),1,2)
     # The page positions each strike anew. Preserve the room tail, feather the cut.
     mono[:24] *= np.linspace(0,1,24)
     mono[-6000:] *= np.linspace(1,0,6000)

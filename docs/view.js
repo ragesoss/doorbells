@@ -246,7 +246,7 @@ function tick(now){
     phase=wrap(phase+(velocity-nextSpeed)/1.15+drift*ease(sinceTouch/2)*dt);
     velocity=nextSpeed;
     // Ease the visitor's drawing back into the wave independently of spin.
-    const rest=session ? circuit*sixteenth + 1 : 4;
+    const rest=session ? circuit*duration(currentWorld()) + 1 : 4;
     if(sincePaint>rest&&clock-buildTime>=.05){
       const rate=2.6*ease((sincePaint-rest)/6);
       const step=1-Math.exp(-rate*Math.min(.1,clock-buildTime));

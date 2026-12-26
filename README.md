@@ -8,7 +8,22 @@ In Colours, violet plays bass, blue sounds a chord, aqua picks an arpeggio, gold
 
 Gold is the curve you draw. Turquoise measures how much of the walk fills each slice. Try making a small change to the gold line. The pad brightens but the bell pattern can stay exactly the same. Push further until the rooms change and listen again.
 
-A circuit takes eight bars at 80 beats a minute. The walk supplies 128 readings, one per sixteenth note. Turquoise chooses which notes ring and how high, over a D major pentatonic scale in just intonation. The sound follows the walk even when you spin the view. When you let go your stroke stays for a full circuit before it drifts back into the wave.
+## One drawing, eight worlds
+
+Press **Hold** and switch **World** while the music plays. The clock keeps its place in the eight bars as the tempo changes. The walk supplies 128 readings, one per sixteenth note. Turquoise chooses which notes ring and how high. The world gives them a scale, their backing parts and their room sound.
+
+| World | Tuning | BPM | Listen for |
+| --- | --- | ---: | --- |
+| Original | D major pentatonic, just intonation | 80 | Warm swells under the bells |
+| Temple | G Hirajoshi | 54 | Breath, a drone in fifths and the little double heartbeat |
+| Rain | A Dorian | 72 | Soft piano and drawbar organ in the rain |
+| Glass | F♯ whole tone | 84 | FM chords, kalimba and little glints in a long echo |
+| Night drive | F Phrygian | 96 | A climbing and falling arpeggio over vinyl crackle |
+| Dub | A Dorian | 76 | Organ on the upbeats, deep sub and dark repeats |
+| Deep house | F Dorian | 118 | Four kicks to the bar, clipped chords and Moog bass |
+| String band | G major | 108 | Upright bass, guitar strums, banjo and fiddle |
+
+To hear the first release, choose **Original** and **Bell**. The sound follows the walk even when you spin the view. When you let go your stroke stays for a full circuit before it drifts back into the wave.
 
 With the drawing focused, arrow keys along the strip turn it, the other two shape it, and Space toggles Hold. Reduced motion keeps the field still between gestures.
 
@@ -18,4 +33,4 @@ Open [docs/index.html](docs/index.html) in a browser with its neighbouring files
 
 The browser schedules individual Csound samples with Web Audio. The voices are in [tools/voices.orc](tools/voices.orc). To regenerate the included bank with Csound 6, Python 3, NumPy and SciPy, run `python3 tools/render.py`. The renderer writes files only.
 
-Run `node tests/score.cjs` for the connection between geometry and sound. With Playwright, Chromium and WebKit installed, run `node tests/browser.cjs` for muted page checks and an offline render.
+Run `node tests/score.cjs` for the connection between geometry and sound. With Playwright, Chromium and WebKit installed, run `node tests/browser.cjs` for muted page checks and offline renders of all eight worlds.

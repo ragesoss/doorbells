@@ -7,23 +7,38 @@ const volumeControl = document.getElementById('volume');
 const holdButton = document.getElementById('hold');
 const soundError = document.getElementById('error');
 const level = () => Number(volumeControl.value)/100;
+const worldMenu = document.getElementById('world');
+const currentWorld = () => worlds[worldMenu.value];
+for (const [id,w] of Object.entries(worlds)) {
+  worldMenu.add(new Option(id==='home' ? 'Original' : w.name,id));
+}
+worldMenu.onchange = () => {
+  const w=currentWorld();
+  const text=w.name+' · '+w.key+' · '+w.bpm+' bpm';
+  worldMenu.title=text;
+  document.getElementById('tuning').textContent=text;
+};
+worldMenu.onchange();
 let session = null;
 
 function schedule(s) {
   const now = s.ctx.currentTime;
   if (s.ctx.state !== 'running') return;
+  const world = currentWorld(), unit = duration(world);
   // Missed deadlines become rests, never a burst of late notes.
   if (s.next < now) {
-    const skipped = Math.ceil((now-s.next)/sixteenth);
-    s.next += skipped*sixteenth;
+    const skipped = Math.ceil((now-s.next)/unit);
+    s.next += skipped*unit;
     s.step += skipped;
   }
   const profile = quantized(knots);
   while (s.next < now + .21) {
-    const point = slice(s.step, profile, walk);
-    const hit = s.band.play(s.step, point, s.next, voiceMenu.value);
-    if (hit && !reduced.matches) s.cues.push({at:s.next, t:point.angle, ...hit});
-    s.next += sixteenth;
+    const point = slice(s.step, profile, walk, world);
+    const hit = s.band.play(s.step, point, s.next, voiceMenu.value, world);
+    if (!reduced.matches) {
+      s.cues.push({at:s.next, t:point.angle, unit, hit});
+    }
+    s.next += unit;
     s.step++;
   }
 }
@@ -55,7 +70,7 @@ async function start() {
     await ctx.resume();
     if (s !== session) return;
     s.band = new Ensemble(ctx, level());
-    s.next = s.start = ctx.currentTime + .045;
+    s.next = ctx.currentTime + .045;
     schedule(s);
     s.timer = setInterval(() => schedule(s), 45);
     wake();
@@ -74,10 +89,14 @@ function soundLights() {
   const heard = s.ctx.getOutputTimestamp?.().contextTime;
   const now = heard > 0 ? heard : s.ctx.currentTime - (s.ctx.outputLatency || 0);
   while (s.cues.length && s.cues[0].at <= now) {
-    const {at,...hit} = s.cues.shift();
-    if (now-at < .25) strike(hit);
+    s.anchor = s.cues.shift();
+    const {at,t,hit} = s.anchor;
+    if (hit && now-at < .25) strike({t,...hit});
   }
-  if (now >= s.start) s.head = wrap((now-s.start)/(circuit*sixteenth));
+  if (s.anchor) {
+    const {at,t,unit}=s.anchor;
+    s.head=wrap(t+(now-at)/(circuit*unit));
+  }
 }
 
 function drawHead() {

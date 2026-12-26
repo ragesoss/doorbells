@@ -20,21 +20,6 @@ class Ensemble {
   constructor(context, level) {
     this.ctx = context;
     this.samples = unpack(context);
-    this.mix = context.createGain();
-    this.pad = context.createBiquadFilter();
-    this.pad.type = 'lowpass';
-    this.pad.frequency.value = 850;
-    this.pad.Q.value = -.8;
-    this.pad.connect(this.mix);
-    this.echo = context.createDelay(1);
-    this.echo.delayTime.value = 3*sixteenth;
-    const soften = context.createBiquadFilter();
-    soften.frequency.value = 2800;
-    const repeat = context.createGain();
-    repeat.gain.value = .24;
-    this.echo.connect(soften).connect(repeat);
-    repeat.connect(this.echo);
-    repeat.connect(this.mix);
     const limit = context.createDynamicsCompressor();
     limit.threshold.value = -13;
     limit.knee.value = 8;
@@ -43,7 +28,8 @@ class Ensemble {
     limit.release.value = .28;
     this.output = context.createGain();
     this.output.gain.value = 0;
-    this.mix.connect(limit).connect(this.output).connect(context.destination);
+    this.limit = limit;
+    limit.connect(this.output).connect(context.destination);
     this.level(level);
     this.previewUntil = 0;
     this.lastTouch = -1;
@@ -54,103 +40,137 @@ class Ensemble {
     this.output.gain.setTargetAtTime(value, this.ctx.currentTime, .035);
   }
 
-  note(voice, hz, at, volume, pan, sustained=false, gate=0) {
-    const ctx = this.ctx, base = this.samples[voice];
-    const src = ctx.createBufferSource();
-    src.buffer = base.buffer;
-    src.playbackRate.value = hz / base.hz;
-    const gain = ctx.createGain();
-    const place = ctx.createStereoPanner();
-    place.pan.value = pan;
-    gain.gain.value = volume;
-    src.connect(gain).connect(place);
-    if (gate) {
-      // Skip the slow swell on a hand-played drone or chord.
-      gain.gain.setValueAtTime(0,at);
-      gain.gain.linearRampToValueAtTime(volume,at+.035);
-      gain.gain.setValueAtTime(volume,at+gate*.46);
-      gain.gain.linearRampToValueAtTime(0,at+gate);
-      place.connect(voice === 'warm' ? this.pad : this.mix);
-    } else if (sustained) {
-      // The next harmony swells under the end of this one.
-      const end = at + 32*sixteenth;
-      gain.gain.setValueAtTime(volume, end - .2);
-      gain.gain.linearRampToValueAtTime(0, end + 1.35);
-
-      place.connect(voice === 'warm' ? this.pad : this.mix);
-    } else {
-      place.connect(this.mix);
-      place.connect(this.echo);
+  change(world, at) {
+    if (world === this.world) return false;
+    const ctx=this.ctx;
+    if (this.world) {
+      // Keep the previous room's echoes on its side of the crossfade.
+      this.mix.gain.setTargetAtTime(0,at,.095);
+      const {mix,repeat}=this;
+      setTimeout(()=>{mix.disconnect();repeat.disconnect();},1100);
     }
-    src.onended = () => { src.disconnect(); gain.disconnect(); place.disconnect(); };
-    src.start(at, gate ? .5 : 0);
-    if (gate) src.stop(at+gate+.01);
-    if (sustained) src.stop(at + 32*sixteenth + 1.36);
+    this.world=world;
+    this.previewUntil=0;
+    this.mix=ctx.createGain();
+    this.mix.connect(this.limit);
+    this.pad=ctx.createBiquadFilter();
+    this.pad.frequency.value=850;
+    this.pad.Q.value=-.8;
+    this.pad.connect(this.mix);
+    this.echo=ctx.createDelay(1);
+    this.echo.delayTime.value=3*duration(world);
+    const soften=ctx.createBiquadFilter();
+    soften.frequency.value=world===worlds.dub ? 1800 : 2800;
+    this.repeat=ctx.createGain();
+    this.repeat.gain.value=world.echo;
+    this.echo.connect(soften).connect(this.repeat);
+    this.repeat.connect(this.echo);
+    this.repeat.connect(this.mix);
+    return true;
   }
 
-  tone(gold, at, glide) {
-    this.pad.frequency.setTargetAtTime(310 + 3250 * gold**2, at, glide);
+  note(voice,hz,at,volume,pan,options={}) {
+    const {pad,skip,dry,echo,end,span,fade}=options;
+    const ctx=this.ctx, base=this.samples[voice];
+    const src=ctx.createBufferSource();
+    src.buffer=base.buffer;
+    src.playbackRate.value=hz/base.hz;
+    const gain=ctx.createGain();
+    const place=ctx.createStereoPanner();
+    place.pan.value=clamp(pan,-1,1);
+    gain.gain.value=volume;
+    src.connect(gain).connect(place);
+    place.connect(pad ? this.pad : this.mix);
+    if (echo || (!pad && !dry && !end)) place.connect(this.echo);
+    if (span) {
+      // For short chords and bass taps, start just past the sample's swell.
+      if (skip || fade) {
+        gain.gain.setValueAtTime(0,at);
+        gain.gain.linearRampToValueAtTime(volume,at+(fade || Math.min(span*.15,.035)));
+      }
+      gain.gain.setValueAtTime(volume,at+span-(fade || span*.54));
+      gain.gain.linearRampToValueAtTime(0,at+span);
+    } else if (end) {
+      gain.gain.setValueAtTime(volume,Math.max(at,end-.2));
+      gain.gain.linearRampToValueAtTime(0,end+1.35);
+    }
+    src.onended=()=>{src.disconnect();gain.disconnect();place.disconnect();};
+    src.start(at,skip ? .5 : 0);
+    if (span) src.stop(at+span+.01);
+    if (end) src.stop(end+1.36);
   }
 
-  colour(slab, hz, at, vol, pan) {
-    switch (roles[slab]) {
+  tone(gold,at,glide) {
+    this.pad.frequency.setTargetAtTime(310+3250*gold**2,at,glide);
+  }
+
+  colour(slab,degree,at,vol,pan,role=roles[slab]) {
+    const w=this.world;
+    const hz=pitch(degree,w);
+    const upper=w===worlds.home ? hz*1.5 : pitch(degree+(w.scale.length===5 ? 3 : 4),w);
+    const sustained=![worlds.strings,worlds.house].includes(w);
+    switch (role) {
       case 'bass':
-        this.note('sub',hz/4,at,vol*.88,pan*.3,false,2.4);
+        this.note(w.bass,hz/4,at,vol*.88,pan*.3,{dry:true,skip:sustained,span:sustained ? 2.4 : .8});
         break;
-      case 'chord':
-        this.note('warm',hz/2,at,vol*.76,pan-.12,false,2.6);
-        this.note('warm',hz*.75,at,vol*.64,pan+.12,false,2.6);
+      case 'chord': {
+        const gate={span:sustained ? 2.6 : .65,skip:sustained,pad:true};
+        this.note(w.pad,hz/2,at,vol*.76,pan-.12,gate);
+        this.note(w.pad,upper/2,at,vol*.64,pan+.12,gate);
         break;
+      }
       case 'arp':
-        for (const [i,ratio] of [1,1.5,2].entries()) {
-          this.note('arp',hz*ratio/2,at+i*sixteenth,vol*(1-i*.19),pan);
+        for (const [i,tone] of [hz/2,upper/2,hz].entries()) {
+          this.note(w.arp,tone,at+i*duration(w),vol*(1-i*.19),pan);
         }
         break;
       case 'bell': this.note('bell',hz,at,vol,pan); break;
-      case 'drums': this.note('heart',slab===3 ? 82 : 122,at,vol,pan); break;
-      case 'lead': this.note('vibes',hz,at,vol,pan); break;
+      case 'drums': {
+        const beat=w.drum==='heart';
+        const f=beat ? (slab===3 ? 82 : 122) : this.samples[w.drum].hz;
+        this.note(w.drum,f,at,vol*(beat ? 1 : .67),pan,{dry:!beat});
+        break;
+      }
+      case 'lead': this.note(w.lead,hz,at,vol,pan); break;
     }
   }
 
-  play(step, point, at, voice) {
-    if (at > this.previewUntil) this.tone(point.gold, at, .14);
-    if (step % 32 === 0) {
-      const [root, ...bed] = chord(step);
-      const level = voice === 'colours' ? .067 : .105;
-      this.note('sub', root, at, level, 0, true);
-      bed.forEach((hz, i) => this.note('warm', hz, at, level, (i-1)*.48, true));
-    }
+  play(step,point,at,voice,world=worlds.home) {
+    const entering=this.change(world,at);
+    if (at>this.previewUntil) this.tone(point.gold,at,.14);
+    accompany(this,step,point,at,voice!=='colours',entering);
     if (point.hz) {
-      const volume = .12 + .08*point.sea, pan = .55*Math.sin(tau*point.angle);
-      if (voice === 'colours') {
-        this.colour(point.room.slab,point.hz,at,volume,pan);
+      const volume=.12+.08*point.sea, pan=.55*Math.sin(tau*point.angle);
+      if (voice==='colours') {
+        this.colour(point.room.slab,point.degree,at,volume,pan);
         return point.room;
       }
-      this.note(voice, point.hz, at, volume, pan);
+      this.note(voice,point.hz,at,volume,pan);
       return {r:point.sea};
     }
   }
 
-  draw(point, voice, first, field) {
-    const now = this.ctx.currentTime;
-    this.previewUntil = now + .55;
+  draw(point,voice,first,field) {
+    const now=this.ctx.currentTime;
+    if (!this.world) return;
+    this.previewUntil=now+.55;
     this.pad.frequency.cancelScheduledValues(now);
-    this.tone(point.r, now, .06);
-    const hz = pitch(Math.round(point.r*9)-1);
-    if (now - this.lastTouch < (first ? .045 : .13)) return;
-    const slab = voice === 'colours' ? touchSlab(field,point) : null;
-    if (!first && this.lastPitch === hz && this.lastSlab === slab) return;
-    const vol = first ? .22 : .14, pan = ((point.u ?? .5)-.5)*1.35;
-    if (slab != null) this.colour(slab,hz,now,vol,pan);
+    this.tone(point.r,now,.06);
+    const degree=Math.round(point.r*9)-1, hz=pitch(degree,this.world);
+    if (now-this.lastTouch < (first ? .045 : .13)) return;
+    const slab=voice==='colours' ? touchSlab(field,point) : null;
+    if (!first && this.lastPitch===hz && this.lastSlab===slab) return;
+    const vol=first ? .22 : .14, pan=((point.u ?? .5)-.5)*1.35;
+    if (slab!=null) this.colour(slab,degree,now,vol,pan);
     else this.note(voice,hz,now,vol,pan);
-    this.lastSlab = slab;
-    this.lastTouch = now;
-    this.lastPitch = hz;
+    this.lastSlab=slab;
+    this.lastTouch=now;
+    this.lastPitch=hz;
   }
 
   fade() {
-    const t = this.ctx.currentTime;
+    const t=this.ctx.currentTime;
     this.output.gain.cancelScheduledValues(t);
-    this.output.gain.setTargetAtTime(0, t, .03);
+    this.output.gain.setTargetAtTime(0,t,.03);
   }
 }
