@@ -170,3 +170,45 @@ h2{margin:0;letter-spacing:-.03em}dialog p:last-child{font-size:14px;color:var(-
 #play[aria-busy=true] path{visibility:hidden}
 @keyframes loading{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#play[aria-busy=true] svg{animation:none}}
+
+/* Out & back */
+.trip-pick{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:14px;color:var(--gold);font-size:14px}
+.trip-pick select{padding:0 12px;background:#182344;color:white;border-radius:12px}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,5vw,70px);max-width:870px;margin:15px auto 22px}
+.track.out{color:#ff8eca}.track.back{color:#68f7e4}
+.track.quiet{opacity:.42}
+.track svg{display:block;margin:auto;height:clamp(154px,35vh,345px);max-width:100%}
+.track .rim,.track .thread,.track .disk{fill:none;stroke:currentColor;stroke-width:.07}
+.track .rim{stroke-dasharray:.14 .29;opacity:.42}
+.track .thread{stroke:white;opacity:.68}
+.tile{fill:currentColor;opacity:.28}
+.tile.mark{opacity:.74}
+.tile.future{opacity:.1}
+.track .disk{stroke-width:.11;filter:drop-shadow(0 0 .14px currentColor)}
+.walker{fill:#fff;stroke:#fff;stroke-width:.06;filter:drop-shadow(0 0 .4px white)}
+.scoreline{height:27px;display:flex;gap:1px;align-items:center}
+.scoreline i{flex:1;background:currentColor;border-radius:6px;opacity:.23;height:16%}
+.scoreline .on{height:65%;opacity:.86}
+.scoreline .now{height:100%;opacity:1;background:white;box-shadow:0 0 10px white}
+.switch{display:flex;background:#111a34;border-radius:30px;border:1px solid var(--line);padding:2px}
+.switch button[aria-pressed=true]{background:#30416e}
+#ear button{min-width:64px}
+@media(max-width:950px){
+  header .brand{font-size:0;gap:0}
+}
+@media(max-width:600px){
+  header{display:grid;grid-template-columns:1fr auto;gap:5px}
+  header .brand{font-size:16px;gap:7px}
+  header .brand img{width:22px;height:22px}
+  #help{min-height:34px;min-width:34px}
+  nav{grid-column:1/-1;grid-row:2;justify-content:center;white-space:nowrap;flex-wrap:wrap}
+  nav a{font-size:13px;padding:7px 10px}
+  .track .caption{flex-direction:column}
+  .track .caption small{font-size:12px}
+  .track svg{height:auto;width:min(100%,28vh);margin-block:8px}
+  .trip-pick{gap:12px;font-size:13px}
+  .maps{margin-bottom:12px}
+  .switch button{min-height:37px;padding-inline:12px}
+}
+@media(max-width:374px){nav a{padding:7px 6px;font-size:12px}}
+@media(max-height:700px){.maps{margin-block:8px}.track svg{height:min(29vh,39vw)}.trip-pick{margin-top:7px}}

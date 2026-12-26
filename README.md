@@ -59,6 +59,14 @@ Difference compares each original measurement before mapping it to pitch. It als
 
 The score tests compare all 4,096 ordered pairs under all five observers. Browser tests also check the rendered channels for unison and the isolated differences for silence or stereo separation. The scores in [study-score.js](docs/study-score.js) send their notes through the same instrument as free play.
 
+## [Out & back](https://ragesoss.github.io/doorbells/listen.html#roundtrip)
+
+A pair of walkers follow the same 61 rooms in opposite directions. A pluck marks a change to the smallest circle enclosing the rooms visited so far. Its pitch rises with the radius. A bell marks the last change on each side. Kite gives you two bells 16 visits apart. In Eclipse both walkers ring at visit 45.
+
+All twelve paths have 24 circle changes each way. Their 24 rhythms are all different. Try the other rule, which sounds only when taking the other turn would revisit a square. Each direction has 12 of these compulsory turns. The pitch then follows the room height. A quiet common pulse marks every eight visits, with three spaces at the end to make a 64-step loop.
+
+Run `node tests/pieces.cjs` for the scores and `node tests/play-pieces.cjs` for muted browser and audio checks.
+
 ## Sound
 
 Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.

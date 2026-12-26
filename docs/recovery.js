@@ -9,6 +9,10 @@ const Recovery = (()=>{
     const bends=[...bits].map(b=>'RRLRLRLLRL'+(b==='1'?'RLLR':'LRRL'));
     const doors='LRRLRLRLRLRLRRLLRRLLRRLLRLRRL'+bends.join('LRLRLRLRLRLRRL')
                +'RLRRL'+'RRLL'.repeat(26)+'RL';
+    return trace(doors);
+  }
+
+  function trace(doors) {
     let x=0,y=0,dx=0,dy=1;
     return [...doors].map(turn=>{
       const room={x,y,turn};
@@ -104,5 +108,5 @@ const Recovery = (()=>{
     });
   }
   const phases=Array.from({length:14},(_,p)=>listen(p));
-  return {words,routes,disks,phases,length,first,span,beats,history,read,corners};
+  return {words,routes,disks,phases,length,first,span,beats,history,read,corners,trace};
 })();

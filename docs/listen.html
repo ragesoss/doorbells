@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06091a">
 <title>The disappearing melody · Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="listen.css?v=7">
+<link rel="stylesheet" href="listen.css?v=8">
 </head>
 <body>
 <header>
@@ -15,6 +15,7 @@
     <a href="./index.html">Free play</a>
     <a href="#melody" aria-current="page">Melody</a>
     <a href="#duet">Duet</a>
+    <a href="#roundtrip">Out &amp; back</a>
   </nav>
   <button id="help" aria-label="How it works" title="How it works">?</button>
 </header>
@@ -68,6 +69,32 @@
     </div>
     <p class="hint" id="meaning"></p>
   </section>
+  <section id="roundtrip" hidden>
+    <h1>Out &amp; back</h1>
+    <p class="cue" id="tripCue">Two walkers start at opposite doors. Each time their circle changes, they play a note.</p>
+    <div class="trip-pick"><select id="shape" aria-label="Walk"></select><span id="tripCount"></span></div>
+    <div class="maps">
+        <div id="outTrack" class="track out">
+          <div class="caption"><b>Out · L</b><small id="outEnd"></small></div>
+          <svg id="outMap" viewBox="-8.5 -8.5 17 17" role="img" aria-label="Out · L walk and enclosing circle"></svg>
+          <div class="scoreline" id="outLine" aria-hidden="true"></div>
+        </div>
+        <div id="backTrack" class="track back">
+          <div class="caption"><b>Back · R</b><small id="backEnd"></small></div>
+          <svg id="backMap" viewBox="-8.5 -8.5 17 17" role="img" aria-label="Back · R walk and enclosing circle"></svg>
+          <div class="scoreline" id="backLine" aria-hidden="true"></div>
+        </div>
+    </div>
+    <div class="choices">
+      <div id="kind" class="switch" role="group" aria-label="Play on">
+        <button value="changes">Circle changes</button><button value="forced">Forced turns</button>
+      </div>
+      <div id="ear" class="switch" role="group" aria-label="Hear directions">
+        <button value="out">Out</button><button value="both">Both</button><button value="back">Back</button>
+      </div>
+    </div>
+    <p class="hint">A bell marks the last event on each side. Try Kite, then Eclipse.</p>
+  </section>
 </main>
 <footer>
   <div class="transport">
@@ -82,6 +109,13 @@
 <dialog id="about">
   <p id="engine" role="status">Sound loads on Play</p>
   <form method="dialog"><button aria-label="Close">×</button></form>
+  <div id="roundtripHelp" hidden>
+    <h2>One path, two rhythms</h2>
+    <p>Follow one walker from each end of the same path. They meet in room 31 and keep going. Each circle fits all the rooms that walker has seen so far. The first room starts the circle.</p>
+    <p>Each change plays a pluck. Larger circles sound higher. The last change rings a bell. Listen for two bells on Kite and one shared arrival on Eclipse. Each path has 61 visits, followed by three beats of rest.</p>
+    <p>Switch to Forced turns to hear only the turns where the other door would go back to a visited square. The height of the room sets the pitch. A quiet pulse marks every eighth visit.</p>
+    <p>Based on Adam Hyland’s <a href="https://protonk.github.io/doors/figures/dozen.html" target="_blank" rel="noopener">Doors Dozen ↗</a>. <a href="https://github.com/ragesoss/doorbells" target="_blank" rel="noopener">Source ↗</a></p>
+  </div>
   <div id="duetHelp" hidden>
     <h2>Two walks, one answer</h2>
     <p>Each walk has 294 rooms. Each bit changes two of them. The loop compares visits 29–196, covering every change. The upper notes play on the left, the lower notes on the right. Their heights mirror each other when the pitches agree.</p>
@@ -104,9 +138,11 @@
 <script src="worlds.js?v=4"></script>
 <script src="ambient.js?v=7"></script>
 <script src="sound.js?v=7"></script>
-<script src="recovery.js?v=6"></script>
+<script src="recovery.js?v=8"></script>
 <script src="study-score.js?v=6"></script>
 <script src="duet.js?v=6"></script>
-<script src="listen.js?v=7"></script>
+<script src="dozen.js?v=8"></script>
+<script src="pieces.js?v=8"></script>
+<script src="listen.js?v=8"></script>
 </body>
 </html>
