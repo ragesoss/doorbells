@@ -33,6 +33,16 @@ To hear the first release, choose **Original** and **Bell**. The sound follows t
 
 With the drawing focused, arrow keys along the strip turn it, the other two shape it, and Space toggles Hold. Reduced motion keeps the field still between gestures.
 
+## [The disappearing melody](https://ragesoss.github.io/doorbells/listen.html)
+
+Press Play. Switch phase from 2 to 1. Change any of the six message bits and listen, then switch back to 2. In phase 4 only the last note can come through.
+
+Each bit changes two rooms in a 294-room walk. After each visit a verifier checks the enclosing disk. A retry sets a flag. Every 14 visits the listener reads and clears it. Moving phase shifts the readings. A fixed retry in the same window masks a variable one. Doorbells computes which of all 64 walks would give exactly the same report, including the last reading. It plays a melody note only for a bit common to all those walks.
+
+The loop uses visits 29–196, six phrases of two bars each. A room lasts one sixteenth at twice the world's tempo. The notes come from a fixed six-note contour in that world's scale, up an octave for a 1. The gold dots show the individual retries and the blue windows highlight the six readings that may distinguish the walks. The soft clicks report all twelve reads in the loop. Phase 2 and 3 identify the message, 4 leaves 32 possibilities and the other phases leave 64. The musical score receives only the report and what can be inferred from it.
+
+Run `node tests/recovery.cjs` for every walk, both disk histories and all 896 observations. Run `node tests/studies.cjs` to check the score and `node tests/listen.cjs` for muted Chromium and WebKit controls and offline renders.
+
 ## Run locally
 
 Open [docs/index.html](docs/index.html) in a browser with its neighbouring files. The page works offline. No account, server, microphone or audio device configuration is needed.

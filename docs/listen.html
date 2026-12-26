@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06091a">
+<title>The disappearing melody · Doorbells</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="listen.css?v=5">
+</head>
+<body>
+<header>
+  <a class="brand" href="./index.html"><img src="icon.svg" width="28" height="28" alt="">Doorbells</a>
+  <nav aria-label="Instruments">
+    <a href="./index.html">Free play</a>
+    <a href="#melody" aria-current="page">Melody</a>
+  </nav>
+  <button id="help" aria-label="How it works" title="How it works">?</button>
+</header>
+<main>
+  <section id="melody">
+    <h1>The disappearing melody</h1>
+    <p class="cue">Press Play. Move phase from <strong>2</strong> to <strong>1</strong> to hide the tune. Move it back to bring it home.</p>
+    <div class="panel">
+      <div class="caption"><span>Message</span><small>Tap a bit to change the walk</small></div>
+      <div id="bits" class="bits" role="group" aria-label="Six message bits"></div>
+      <div class="plot">
+        <svg id="trace" role="img" aria-label="Six sections of the walk. Gold dots are retries. The blue windows show which retries reach each reading." preserveAspectRatio="none"></svg>
+        <div class="needle"></div>
+      </div>
+      <div id="heard" class="bits" aria-label="Recoverable bits"></div>
+      <div class="caption"><span>Heard</span><output id="count" aria-live="polite"></output></div>
+    </div>
+    <div class="shift">
+      <div class="phase-name"><label for="phase">Phase</label><output id="value" for="phase">2</output></div>
+      <button id="minus" aria-label="Earlier by one room">−</button>
+      <div class="rail">
+        <input id="phase" type="range" min="0" max="13" step="1" value="2" aria-describedby="phaseHint">
+        <div id="ticks" aria-hidden="true"></div>
+      </div>
+      <button id="plus" aria-label="Later by one room">+</button>
+    </div>
+    <p id="phaseHint" class="hint">Each blue window covers 14 rooms. Shift it one room at a time.</p>
+  </section>
+</main>
+<footer>
+  <div class="transport">
+    <button id="play" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12 6 20Z"/></svg><span>Play</span></button>
+    <button id="rewind" title="Restart phrase" aria-label="Restart phrase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2v14H5zM19 5L8 12l11 7z"/></svg></button>
+  </div>
+  <label class="world"><span>World</span><select id="world"></select></label>
+  <label class="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><input id="volume" type="range" min="0" max="100" value="62" aria-label="Volume"></label>
+  <button id="reset" title="Reset instrument" aria-label="Reset instrument"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 6"/></svg></button>
+</footer>
+<p id="error" hidden role="alert">Sound couldn’t start. Press Play to retry.</p>
+<dialog id="about">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2>Where does the tune go?</h2>
+  <p>Each of the 64 messages makes a different walk through 294 square rooms. All those walks give the same sequence of enclosing circles.</p>
+  <p>A corner check can need a second try. Each gold dot is one of those retries. They light a lamp that stays on until you read it and clear it. You hear a wooden click at each reading, brighter when the lamp was on.</p>
+  <p>The blue windows show the six readings that can carry a bit. A fixed retry can mask the variable one beside it. Move the window to see when they fall together.</p>
+  <p>Doorbells compares the full set of readings with all 64 walks. Only bits they agree on get a melody note. A 1 plays an octave higher than a 0. A question mark leaves just the backing.</p>
+  <p>The score loops through visits 29–196, one sixteenth per room, in twelve bars of 7/8 at twice the world tempo. The line traces the height of the walk. Press Space to play or stop.</p>
+  <p>Based on Adam Hyland’s <a href="https://protonk.github.io/doors/figures/memory.html" target="_blank" rel="noopener">Persistence of Memory ↗</a> with Sage Ross’s ambient synth. <a href="https://github.com/ragesoss/doorbells" target="_blank" rel="noopener">Source ↗</a></p>
+</dialog>
+<script src="walk.js?v=4"></script>
+<script src="worlds.js?v=4"></script>
+<script src="sound.js?v=4"></script>
+<script src="recovery.js?v=5"></script>
+<script src="study-score.js?v=5"></script>
+<script src="voices.js?v=3"></script>
+<script src="listen.js?v=5"></script>
+</body>
+</html>
