@@ -73,6 +73,16 @@ Listen to the call. Low means turn left, high means turn right. Copy it at your 
 
 The caller chooses among all legal words of 4, 7 or 10 turns (10, 42 and 178 possibilities respectively). It excludes any return to a visited square, including the entrance, and checks the final move to the exit. The pitch and stereo position of a turn depend only on left or right. The map shows your own walk. The beat markers give timing only.
 
+## [The 72-bit encore](https://ragesoss.github.io/doorbells/listen.html#precision)
+
+Play a loop at 71, 72 and 73 bits with **Nearest even**. Two runs of kalimba notes turn up at 72 and vanish again at 73. Try **Extras only** to isolate them. Change the rounding rule and see where they disappear for good.
+
+The two nearest blocks in the seven-high construction have depth 52/11833. The exact target falls short by 2⁻⁸⁰. [The calculation](docs/rounding.js) uses integer fractions and rounds the target and each of the 230 depths separately to the selected number of significant binary digits. A rounded depth at or below the rounded target makes its block tall. The gap is shown in units of the spacing at the target.
+
+Nearest-even rounding gives the exact 1,992-room walk at 71 bits. With 72 bits the rounded values coincide and both blocks grow, giving 2,024 rooms. From 73 on, the walk matches again. Rounding both operands down or both up gives a permanent match starting at 72.
+
+The loop takes 64 consecutive visits from the longer walk. Their heights shape the notes. The shorter walk skips two stretches of 16 rooms. Leaving those slots empty keeps the other 32 notes aligned for comparison. The full room counts come from rebuilding the entire walk at each setting.
+
 ## Sound
 
 Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.
@@ -94,6 +104,7 @@ For the live synth, run `python3 -m http.server 8000 --bind 127.0.0.1 --director
 node tests/ambient.cjs http://127.0.0.1:8000/
 node tests/browser.cjs http://127.0.0.1:8000/
 node tests/listen.cjs http://127.0.0.1:8000/listen.html
+node tests/play-pieces.cjs http://127.0.0.1:8000/listen.html
 ```
 
 The first check exercises all 29 voices, cancellation, fallback and live output before a silent sink. The others use the synth’s offline worker in groups of up to 128 complete notes, then mix the groups on the same sample clock through Doorbells’ effects. This avoids a large single render request in dense scores. Live playback uses the synth’s `open()` and `note()` directly.

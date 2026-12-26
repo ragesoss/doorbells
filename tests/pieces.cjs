@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
-const code=['walk','recovery','worlds','dozen','ear'].map(name=>fs.readFileSync(path.join(__dirname,'../docs',name+'.js'),'utf8')).join('\n');
+const code=['walk','recovery','worlds','dozen','ear','rounding'].map(name=>fs.readFileSync(path.join(__dirname,'../docs',name+'.js'),'utf8')).join('\n');
 vm.runInNewContext(code+`
 assert.deepEqual([4,7,10].map(n=>Ear.words(n).length),[10,42,178]);
 assert.equal(Ear.path('LLL'),null);
@@ -15,6 +15,36 @@ for(const n of [4,7,10]) for(const word of Ear.words(n)) {
       if (notes.length) played+=notes[0].hz===pitch(0,w)?'L':'R';
     }
     assert.equal(played,word);
+  }
+}
+// Two halfway cases in the target binade, one with an odd quotient.
+assert.equal(Rounding.units(65n,16384n,6,'nearest'),32n);
+assert.equal(Rounding.units(67n,16384n,6,'nearest'),34n);
+assert.equal(Rounding.units(64n,16384n,6,'up'),32n);
+assert.equal(Rounding.slots.length,64);
+assert.equal(new Set(Rounding.slots.map(s=>s.id)).size,64);
+const base=construct(data,new Set());
+const start=base.grid[Rounding.slots[0].id]-1;
+assert.deepEqual(Rounding.slots.filter(s=>!s.extra).map(s=>s.id),Array.from(base.route.slice(start,start+32)));
+const first=Rounding.read(71,'nearest');
+for(const mode of ['nearest','down','up']) for(let p=6;p<=96;p++) {
+  const match=mode==='nearest'?p===71||p>=73:p>=72;
+  const result=Rounding.read(p,mode);
+  assert.equal(result.length,match?1992:2024,mode+' at '+p);
+  assert.equal(result.gap,p>=73?1n<<BigInt(p-73):BigInt(match));
+  assert.deepEqual(result.present,Rounding.slots.map(s=>!match||!s.extra));
+}
+for(const w of Object.values(worlds)) {
+  const longer=Rounding.read(72,'nearest');
+  for(const [i,s] of Rounding.slots.entries()) {
+    const full=Rounding.score(longer,false,i,w);
+    assert.equal(full.length,1);
+    assert(full[0].hz>60);
+    const original=Rounding.score(first,false,i,w);
+    assert.deepEqual(original,s.extra?[]:full);
+    assert.deepEqual(Rounding.score(first,true,i,w),[]);
+    assert.deepEqual(Rounding.score(longer,true,i,w),s.extra?full:[]);
+    if(s.extra) assert.equal(Math.sign(full[0].pan),i<32?-1:1);
   }
 }
 const rhythms=new Set();
@@ -40,4 +70,4 @@ for(const walk of Dozen.walks) {
 assert.equal(rhythms.size,24);
 assert.deepEqual(Dozen.walks.filter(w=>['Kite','Eclipse'].includes(w.name)).map(w=>[w.out.changes.at(-1)+1,w.back.changes.at(-1)+1]),[[53,37],[45,45]]);
 `,{assert});
-console.log('All 24 revision rhythms and forced-turn scores verified');
+console.log('Verified 24 revision rhythms, forced turns, 230 calls and 273 rounding settings');

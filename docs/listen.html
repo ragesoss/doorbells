@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06091a">
 <title>The disappearing melody · Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="listen.css?v=9">
+<link rel="stylesheet" href="listen.css?v=10">
 </head>
 <body>
 <header>
@@ -17,6 +17,7 @@
     <a href="#duet">Duet</a>
     <a href="#roundtrip">Out &amp; back</a>
     <a href="#ear">By ear</a>
+    <a href="#precision">Rounding</a>
   </nav>
   <button id="help" aria-label="How it works" title="How it works">?</button>
 </header>
@@ -117,6 +118,33 @@
     </div>
     <div class="ear-tools"><button id="undo">Undo</button><button id="clue">Hint</button></div>
   </section>
+  <section id="precision" hidden>
+    <h1>The 72-bit encore</h1>
+    <p class="cue">Press Play. Try <strong>71</strong>, <strong>72</strong>, then <strong>73</strong> bits. Listen for two runs of extra notes.</p>
+    <div class="measure">
+      <div class="caption" role="status"><b id="roomCount"></b><small id="gap"></small></div>
+      <svg id="detours" role="img" viewBox="-8.3 -6.8 16.6 7.6" aria-label="Close-up of the two blocks. Gold rooms are extra visits. Empty outlines mark rests."></svg>
+      <div id="precisionLine" class="scoreline" aria-hidden="true"></div>
+    </div>
+    <div class="choices">
+      <div id="shortcuts" class="switch" role="group" aria-label="Jump to precision in bits">
+        <button value="53">53</button><button value="71">71</button><button value="72">72</button><button value="73">73</button>
+      </div>
+      <select id="rule" aria-label="Rounding rule">
+        <option value="nearest">Nearest even</option>
+        <option value="down">Round down</option>
+        <option value="up">Round up</option>
+      </select>
+      <button id="extras" aria-pressed="false">Extras only</button>
+    </div>
+    <div class="shift">
+      <div class="phase-name"><label for="digits">Bits</label><output id="bitCount" for="digits">71</output></div>
+      <button id="fewer" aria-label="One bit less">−</button>
+      <input id="digits" type="range" min="6" max="96" value="71">
+      <button id="more" aria-label="One bit more">+</button>
+    </div>
+    <p class="hint" id="roundHint"></p>
+  </section>
 </main>
 <footer>
   <div class="transport">
@@ -131,6 +159,14 @@
 <dialog id="about">
   <p id="engine" role="status">Sound loads on Play</p>
   <form method="dialog"><button aria-label="Close">×</button></form>
+  <div id="precisionHelp" hidden>
+    <h2>Why does one more bit bring the notes back?</h2>
+    <p>The nearest two blocks have the same depth, 52/11833. The target is just 2<sup>−80</sup> below that. A block grows if its depth is at or below the target. In exact arithmetic both stay short.</p>
+    <p>Now round each number separately. At 71 bits the two numbers fall on opposite sides of a midpoint. At 72 they round to the same value, so both blocks grow. At 73 the gap is a whole rounding step. They stay apart from then on.</p>
+    <p>Try rounding both down or both up. The first correct answer now comes at 72 bits and it sticks. The 53 button gives the precision of ordinary JavaScript numbers.</p>
+    <p>The count covers the whole walk. The loop zooms in on 64 visits around the two blocks. Blue notes belong to both walks. Each gold detour adds 16 kalimba notes, first on the left, then on the right. Missing visits get a rest so the blue notes keep their time.</p>
+    <p>Try Adam Hyland’s <a href="https://protonk.github.io/doors/figures/microscope.html#target=threshold&amp;b=7&amp;p=71&amp;zoom=1&amp;lock=height" target="_blank" rel="noopener">Arithmetic Microscope ↗</a>. <a href="https://github.com/ragesoss/doorbells" target="_blank" rel="noopener">Source ↗</a></p>
+  </div>
   <div id="earHelp" hidden>
     <h2>Listen for the doors</h2>
     <p>The call plays one note per turn, then rests for two beats. A low note means left, high means right. The beat markers show the timing. Only the sound tells you which way to turn.</p>
@@ -174,6 +210,8 @@
 <script src="pieces.js?v=9"></script>
 <script src="ear.js?v=9"></script>
 <script src="puzzle.js?v=9"></script>
+<script src="rounding.js?v=10"></script>
+<script src="precision.js?v=10"></script>
 <script src="listen.js?v=9"></script>
 </body>
 </html>
