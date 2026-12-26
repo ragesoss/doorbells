@@ -1,0 +1,22 @@
+const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
+const assert = require('node:assert/strict');
+const scripts = ['walk.js','score.js'].map(f=>fs.readFileSync(path.join(__dirname,'../docs',f),'utf8'));
+vm.runInNewContext([...scripts, `
+const field = v => Array(count).fill(v);
+const k = turns.map(t=>wave(t,0));
+const a = walkAt(k), q = quantized(k);
+function pattern(w, profile, offset=0) {
+  return Array.from({length:circuit},(_,i)=>slice(i+offset,profile,w).hz);
+}
+assert.deepEqual(pattern(a,q),pattern(a,q,circuit));
+assert.deepEqual(pattern(a,q),pattern(a,quantized(field(.95))));
+assert.notDeepEqual(pattern(walkAt(field(0)),q),pattern(walkAt(field(1)),q));
+assert.equal(circuit*sixteenth,24);
+for (let i=0;i<circuit;i++) {
+  const p = slice(i,q,a);
+  assert(p.gold>=0 && p.gold<=1 && p.sea>=0 && p.sea<=1.000001);
+  assert(p.hz===null || p.hz>100 && p.hz<1200);
+  assert.equal(p.sea,rayBands(a,i/circuit));
+}
+`].join('\n'),{assert});
+console.log('Score checks passed');

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05091b">
+<meta name="description" content="Draw a wave and hear it ring. An eight-bar instrument made from a Doors walk and five Csound voices.">
+<title>Doorbells</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas aria-label="Draw on the gold curve, tap the bands or flick them to spin. Arrow keys turn or shape the wave. Space holds the drawing." tabindex="0"></canvas>
+<footer>
+  <div class="name"><img src="icon.svg" width="28" height="28" alt="">Doorbells</div>
+  <div class="music">
+    <button id="play" type="button" aria-label="Play" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="symbol" d="M6 4L20 12 6 20Z"/></svg><span>Play</span>
+    </button>
+    <div class="select">
+      <select aria-label="Melody voice" id="voice">
+        <option value="bell">Bell</option>
+        <option value="kalimba">Kalimba</option>
+        <option value="vibes">Vibes</option>
+      </select>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+    <label class="volume">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
+      <input id="volume" type="range" min="0" max="100" value="62" aria-label="Volume">
+    </label>
+  </div>
+  <div class="tools">
+    <button id="hold" aria-label="Hold drawing" title="Hold drawing" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 5c4-6 9 5 15-1v11c-6 6-11-5-15 1"/></svg>
+      <span>Hold</span>
+    </button>
+    <button id="reset" aria-label="Reset drawing" title="Reset drawing">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 6"/></svg>
+    </button>
+    <button id="info" aria-label="How to play" title="How to play" aria-controls="about" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.24Q12 12.5 12 14M12 17h.01" stroke-width="2.1"/></svg>
+    </button>
+  </div>
+  <aside id="about" hidden>
+    <h1>Doorbells</h1>
+    <p>Press <b>Play</b>. Tap the bands to ring a note or draw across them to play a phrase. Flick along the strip to turn it.</p>
+    <p>The <b class="gold">gold line</b> follows your finger. Raise it to brighten the chord. The <b class="sea">turquoise line</b> measures how much of each slice is filled. It picks the notes and the rests.</p>
+    <p>The music circles every 24 seconds. <b>Hold</b> keeps your drawing repeating. Release it to let the waves take over.</p>
+    <p>With the drawing focused, use the arrow keys to turn and draw, and Space to hold.</p>
+    <p>A musical reply to <a href="https://protonk.github.io/doors/" target="_blank" rel="noopener">Protonk’s Doors ↗</a> with sounds from the ambient synth. <a href="https://github.com/ragesoss/doorbells" target="_blank" rel="noopener">Source ↗</a></p>
+  </aside>
+  <div id="error" role="alert" hidden>Sound couldn’t start. Tap Play to try again.</div>
+</footer>
+<script src="walk.js"></script>
+<script src="score.js"></script>
+<script src="sound.js"></script>
+<script src="voices.js"></script>
+<script src="transport.js"></script>
+<script src="view.js"></script>
+</body>
+</html>
