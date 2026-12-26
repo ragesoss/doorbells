@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06091a">
 <title>The disappearing melody · Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="listen.css?v=11">
+<link rel="stylesheet" href="listen.css?v=12">
 </head>
 <body>
 <header>
@@ -23,6 +23,7 @@
         <a href="#ear">Find the exit by ear</a>
         <a href="#precision">The 72-bit encore</a>
         <a href="#mend">Mend the walk</a>
+        <a href="#organ">The gap organ</a>
       </nav>
     </details>
     <a id="nextStudy" aria-label="Next study">›</a>
@@ -165,6 +166,28 @@
     <p role="status" id="verdict"></p>
     <div class="ear-tools"><button id="restore">Start over</button><button id="tip">Hint</button></div>
   </section>
+  <section id="organ" hidden>
+    <h1>The gap organ</h1>
+    <p class="cue">Press Play and solo <strong>Gaps</strong>. Switch between Long gaps and No gaps. Both walks fill the same area.</p>
+    <div class="organ-top">
+      <select id="outline" aria-label="Eleven-room walk"></select>
+      <div id="layer" class="switch choices" role="group" aria-label="Listen to">
+        <button value="rooms">Rooms</button><button value="both">Both</button><button value="gaps">Gaps</button>
+      </div>
+    </div>
+    <div class="instrument">
+      <figure>
+        <svg id="dial" viewBox="-3.4 -3.4 6.8 6.8" role="img" aria-label="A ray sweeps the smallest enclosing circle of eleven rooms."></svg>
+        <figcaption id="area"></figcaption>
+      </figure>
+      <figure>
+        <svg id="roll" viewBox="0 0 64 16" tabindex="0" role="slider" aria-label="Hold a direction" aria-valuemin="1" aria-valuemax="64" preserveAspectRatio="none"></svg>
+        <figcaption class="caption"><b id="emptyCount"></b>Drag to hold a chord</figcaption>
+      </figure>
+    </div>
+    <button id="holdRay" aria-pressed="false">Hold ray</button>
+    <p class="hint" id="organHint"></p>
+  </section>
 </main>
 <footer>
   <div class="transport">
@@ -179,6 +202,14 @@
 <dialog id="about">
   <p id="engine" role="status">Sound loads on Play</p>
   <form method="dialog"><button aria-label="Close">×</button></form>
+  <div id="organHelp" hidden>
+    <h2>Play the empty space</h2>
+    <p>Imagine a ray sweeping anticlockwise from three o’clock. Each direction makes one chord. Blue plays the rooms it hits. Gold bells on the left play empty space before its first hit. Pink kalimba on the right plays gaps between rooms. Beyond the last hit there’s silence.</p>
+    <p>The strip unrolls the circle into 64 directions and 16 rings. The center is at the bottom. Higher notes lie closer to the rim. The rings have equal area, so the distance from the center grows as the square root of the row number.</p>
+    <p>The percentage uses the true area of all eleven rooms. The gap count samples the middle of each of the 1,024 cells. Try Between rooms and Before the first room. Each has exactly half a room of empty space to fill, even though the sample counts differ.</p>
+    <p>Drag the strip or use its arrow keys to hold and move a chord. Resume sweep to rejoin the clock.</p>
+    <p>Based on Adam Hyland’s <a href="https://github.com/Protonk/doors/blob/main/docs/STRIP.md" target="_blank" rel="noopener">Reading a Doors strip ↗</a>.</p>
+  </div>
   <div id="mendHelp" hidden>
     <h2>A tune with a wrong turn</h2>
     <p>Start above the arrow, facing north. Each letter turns you left or right relative to your heading, then moves one square. The numbered squares show where you make each turn.</p>
@@ -242,6 +273,8 @@
 <script src="precision.js?v=10"></script>
 <script src="mend.js?v=11"></script>
 <script src="repair.js?v=11"></script>
+<script src="strip.js?v=12"></script>
+<script src="organ.js?v=12"></script>
 <script src="listen.js?v=11"></script>
 </body>
 </html>

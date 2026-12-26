@@ -89,6 +89,14 @@ Reach the bell on your last step. Tap a letter to flip one turn and redirect eve
 
 Each of the 36 puzzles has one shortest repair. The first twelve take [one flip](https://ragesoss.github.io/doorbells/listen.html#mend/1), the next twelve take [two](https://ragesoss.github.io/doorbells/listen.html#mend/13), and the last twelve take [three](https://ragesoss.github.io/doorbells/listen.html#mend/25). Share a puzzle by copying the address. It opens with the original turns. Run `node tests/mend.cjs` to check the shortest solutions and hints against all legal walks.
 
+## [The gap organ](https://ragesoss.github.io/doorbells/listen.html#organ)
+
+Solo **Gaps** and compare Long gaps with No gaps. They occupy the same 35.01% of their disks. One needs three square units to fill all the space out to the last room on each ray. The other needs none. The selector includes all 72 legal eleven-room walks with squared diameter 40, counting different exits and reflections, plus two with squared diameter 41.
+
+A rotating ray reads from the bottom to the top of the strip. It intersects each square before the browser samples 16 equally spaced values of squared radius. The 64 directions make a loop of rolled chords. Drag anywhere on the strip to sustain one direction. Room plucks rise in pitch with distance from the center. A gap before the first hit plays bells on the left. A gap between hits plays kalimba on the right.
+
+The two examples with squared diameter 41 each need half a room of fill. One has only internal gaps. The other has only initial gaps. The displayed counts describe the sampled grid, so the two totals can differ. Run `node tests/strip.cjs` to check the rays, areas and musical parts.
+
 ## Sound
 
 Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.

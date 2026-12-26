@@ -9,6 +9,7 @@ async function check(engine, width, height) {
   try {
     const p = await browser.newPage({viewport:{width,height},hasTouch:true});
     const errors=[];
+    p.on('console',m=>{if (m.type()==='warning' || m.type()==='error') console.warn(m.text());});
     p.on('pageerror', e=>errors.push(String(e)));
     await p.addInitScript(()=>{
       const original=window.AudioContext;
@@ -134,6 +135,31 @@ async function check(engine, width, height) {
     await p.click('#help');
     assert(await p.isVisible('#precisionHelp'));
     await p.keyboard.press('Escape');
+    await p.click('#shelf summary');
+    await p.click('nav a[href="#organ"]');
+    await p.waitForSelector('#organ:visible');
+    assert.equal(await p.locator('#outline option').count(),74);
+    assert.equal(await p.textContent('#area'),'35.01% filled');
+    assert((await render('organ')).stereo);
+    await p.click('#layer [value=gaps]');
+    await p.selectOption('#outline','1');
+    assert.equal(await p.textContent('#emptyCount'),'0 gap samples');
+    assert(await p.evaluate(()=>Array.from({length:piece.length},(_,i)=>piece.score(i,worlds.home)).flat().length===0));
+    await p.selectOption('#outline','2');
+    assert.equal(await p.textContent('#emptyCount'),'15 gap samples');
+    await p.tap('#roll');
+    assert.equal(await p.textContent('#holdRay'),'Resume sweep');
+    await p.focus('#roll');
+    await p.keyboard.press('End');
+    assert.equal(await p.getAttribute('#roll','aria-valuenow'),'64');
+    await p.keyboard.press('ArrowRight');
+    assert.equal(await p.getAttribute('#roll','aria-valuenow'),'1');
+    await p.click('#play');
+    await p.waitForFunction(()=>session?.source?.endsWith('held'));
+    await p.click('#holdRay');
+    await p.waitForFunction(()=>session?.source?.endsWith('moving'));
+    await p.click('#reset');
+    assert.equal(await p.inputValue('#outline'),'0');
     await p.click('#shelf summary');
     await p.click('nav a[href="#mend"]');
     await p.waitForSelector('#mend:visible');

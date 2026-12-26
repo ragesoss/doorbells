@@ -19,3 +19,5 @@ Find the exit by ear is an original listening puzzle using the [Doors movement r
 The 72-bit encore uses the threshold and precision experiment in Adam Hyland’s [Arithmetic Microscope](https://protonk.github.io/doors/figures/microscope.html#target=threshold&b=7&p=71&zoom=1&lock=height). See [A small theorem about more precision](https://github.com/Protonk/doors/blob/adc45c72050b4d7c3489455b19764b9b4ac70f46/docs/INSTRUMENTS.md#a-small-theorem-about-more-precision). Doorbells implements the rounding with JavaScript integers and aligns the two walks by room to make a stereo score.
 
 Mend the walk uses the same [Doors rules](https://github.com/Protonk/doors#doors). The 36 puzzles, score and illustrations are original to Doorbells.
+
+The gap organ draws on Adam Hyland’s [strip coordinates and four eleven-room examples](https://github.com/Protonk/doors/blob/adc45c72050b4d7c3489455b19764b9b4ac70f46/docs/STRIP.md). Doorbells enumerates the remaining walks and computes its own intersections, samples and music.

@@ -332,3 +332,39 @@ summary::-webkit-details-marker{display:none}
   #flips button{min-height:39px;padding:3px}
   #mend .cue{font-size:14px}
 }
+
+/* The gap organ */
+.organ-top,.instrument{display:flex;align-items:center;justify-content:center;gap:20px}
+.organ-top{margin-top:20px}
+#layer{gap:0;flex-wrap:nowrap}
+#outline,#holdRay{border:1px solid var(--line);border-radius:25px;background:#101831;padding:0 15px;font-size:15px}
+#holdRay{margin:auto;color:var(--aqua);border-color:#67e9da75}
+#holdRay[aria-pressed=true]{background:var(--aqua);color:#0a1031}
+.instrument{gap:4%;margin:clamp(16px,4vh,48px) auto}
+.instrument figure{margin:0;min-width:0}
+.instrument figure:last-child{flex:1}
+.instrument svg{display:block;height:min(26vw,31vh,300px)}
+.instrument figcaption{font-size:14px;color:var(--dim);margin-top:8px}
+#emptyCount,#area{color:var(--aqua);font-weight:500}
+#emptyCount{color:var(--gold)}
+#roll{width:100%;cursor:crosshair;touch-action:none;overflow:visible}
+@media(max-width:700px){
+  .organ-top{gap:7px;margin-top:12px}
+  #outline,#layer button{font-size:13px;padding-inline:8px}
+  #outline{max-width:44vw;min-width:0}
+  #layer{flex-shrink:0}
+  .instrument{display:grid;grid-template-columns:100%;gap:12px;margin:14px auto}
+  .instrument svg{margin:auto;height:min(24vh,54vw)}
+  #roll{height:min(16vh,33vw)}
+  .instrument figcaption{font-size:13px;margin-top:4px}
+}
+@media(max-width:380px){
+  #outline,#layer button{font-size:12px;padding-inline:4px}
+  #outline{max-width:41vw}
+}
+@media(max-height:690px) and (max-width:700px){
+  .instrument{gap:5px;margin:7px auto}
+  .instrument svg{height:21vh}
+  #roll{height:14vh}
+  #outline,#holdRay{min-height:36px}
+}
