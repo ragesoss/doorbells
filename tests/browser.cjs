@@ -46,6 +46,10 @@ async function check(engine, width, height) {
     await p.selectOption('#voice','kalimba');
     await p.touchscreen.tap(140,160);
     assert(await p.evaluate(()=>session.band.lastTouch>=0 && session.band.lastSlab===null));
+    await p.selectOption('#voice','travellers');
+    await p.waitForFunction(()=>session.anchor?.snapshot?.length===3);
+    const positions=await p.evaluate(()=>session.anchor.snapshot.map(p=>p.index));
+    await p.waitForFunction(old=>session.anchor.snapshot.every((p,i)=>p.index!==old[i]),positions);
     const heldShape=await p.evaluate(()=>[knots,phase]);
     const start=await p.evaluate(()=>session.step);
     for (const id of ['temple','rain','glass','night','dub','house','strings','home']) {
@@ -54,6 +58,12 @@ async function check(engine, width, height) {
     }
     assert.deepEqual(await p.evaluate(()=>[knots,phase]),heldShape);
     assert(await p.evaluate(start=>session.step>start && window.contexts===1,start));
+    await p.touchscreen.tap(110,215);
+    await p.click('#reset');
+    await p.waitForTimeout(220);
+    assert(await p.evaluate(()=>session.anchor.snapshot.every(p=>walk.route[p.index])));
+    await p.selectOption('#voice','colours');
+    await p.waitForFunction(()=>session.anchor && !session.anchor.snapshot);
     await p.click('#play');
     assert(await p.evaluate(()=>session===null));
     await p.click('#reset');
@@ -65,30 +75,42 @@ async function check(engine, width, height) {
     const motion=await p.evaluate(()=>phase);
     await p.waitForTimeout(120);
     assert.equal(await p.evaluate(()=>phase),motion);
+    await p.selectOption('#voice','travellers');
+    await p.click('#play');
+    await p.waitForFunction(()=>session?.trio && session.step>3);
+    assert(await p.evaluate(()=>session.cues.length===0 && session.head==null));
+    await p.click('#play');
     for (const id of await p.evaluate(()=>Object.keys(worlds))) {
-      const levels=await p.evaluate(async id=>{
-        const w=worlds[id], unit=duration(w), seconds=circuit*unit, rate=24000;
-        const ctx=new OfflineAudioContext(2,Math.ceil(rate*(seconds+2)),rate);
-        const band=new Ensemble(ctx,1), profile=quantized(knots);
-        const sounds=['bell','kalimba','vibes'];
-        for (let i=0;i<circuit;i++) {
-          const voice=i%16 || id!=='home' ? 'colours' : sounds[(i/16)%3];
-          band.play(i,slice(i,profile,walk,w),i*unit,voice,w);
-        }
-        band.output.gain.setTargetAtTime(0,seconds,.03);
-        const audio=await ctx.startRendering();
-        let peak=0,sum=0,tail=0;
-        for (let c=0;c<2;c++){
-          const x=audio.getChannelData(c);
-          for (let i=0;i<x.length;i++) {
-            peak=Math.max(peak,Math.abs(x[i]));sum+=x[i]**2;
-            if(i>rate*(seconds+1))tail=Math.max(tail,Math.abs(x[i]));
+      for (const travelling of [false,true]) {
+        const levels=await p.evaluate(async ({id,travelling})=>{
+          const w=worlds[id], unit=duration(w), seconds=circuit*unit, rate=24000;
+          const ctx=new OfflineAudioContext(2,Math.ceil(rate*(seconds+2)),rate);
+          const band=new Ensemble(ctx,1), profile=quantized(knots);
+          const sounds=['bell','kalimba','vibes'], s={band};
+          for (let i=0;i<circuit;i++) {
+            const voice=i%16 || id!=='home' ? 'colours' : sounds[(i/16)%3];
+            band.play(i,slice(i,profile,walk,w),i*unit,travelling?'travellers':voice,w);
+            if (travelling) {
+              s.step=i;
+              s.next=i*unit;
+              visitPlayers(s,walk,profile);
+            }
           }
-        }
-        return {peak,rms:Math.sqrt(sum/(2*audio.length)),tail};
-      },id);
-      assert(levels.peak>.02 && levels.peak<.95 && levels.rms>.005 && levels.tail<.0001,JSON.stringify({id,levels}));
-      console.log(engine.name(),width,height,id,levels.peak.toFixed(3),levels.rms.toFixed(3));
+          band.output.gain.setTargetAtTime(0,seconds,.03);
+          const audio=await ctx.startRendering();
+          let peak=0,sum=0,tail=0;
+          for (let c=0;c<2;c++){
+            const x=audio.getChannelData(c);
+            for (let i=0;i<x.length;i++) {
+              peak=Math.max(peak,Math.abs(x[i]));sum+=x[i]**2;
+              if(i>rate*(seconds+1))tail=Math.max(tail,Math.abs(x[i]));
+            }
+          }
+          return {peak,rms:Math.sqrt(sum/(2*audio.length)),tail};
+        },{id,travelling});
+        assert(levels.peak>.02 && levels.peak<.95 && levels.rms>.005 && levels.tail<.0001,JSON.stringify({id,levels}));
+        console.log(engine.name(),width,height,id,travelling?"trio":"colours",levels.peak.toFixed(3),levels.rms.toFixed(3));
+      }
     }
     assert.deepEqual(errors,[]);
   } finally { await browser.close(); }

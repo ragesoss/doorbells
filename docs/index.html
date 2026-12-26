@@ -7,7 +7,7 @@
 <meta name="description" content="Draw a wave and hear it ring. An eight-bar instrument made from a Doors walk and the ambient synth.">
 <title>Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <canvas aria-label="Draw on the gold curve, tap the bands or flick them to spin. Arrow keys turn or shape the wave. Space holds the drawing." tabindex="0"></canvas>
@@ -26,6 +26,7 @@
       <label for="voice">Voice</label>
       <select id="voice">
         <option value="colours">Colours</option>
+        <option value="travellers">Travellers</option>
         <option value="bell">Bell</option>
         <option value="kalimba">Kalimba</option>
         <option value="vibes">Vibes</option>
@@ -61,6 +62,7 @@
       <li style="--ink:#ff9441">Orange · drums</li>
       <li style="--ink:#eb5298">Pink · lead</li>
     </ul>
+    <p>In <b>Travellers</b>, follow violet bass, pink lead and orange percussion around the walk. Listen for a high bell when pink meets a neighbour.</p>
     <p>The <b class="gold">gold line</b> follows your finger. Raise it to brighten the chord. The <b class="sea">turquoise line</b> measures how much of each slice is filled. It picks the notes and the rests.</p>
     <p>Try <b>Hold</b> and change <b>World</b> to hear the same drawing in a different key and rhythm. Release Hold to let the waves take over.</p>
     <p id="tuning"></p>
@@ -69,13 +71,14 @@
   </aside>
   <div id="error" role="alert" hidden>Sound couldn’t start. Tap Play to try again.</div>
 </footer>
-<script src="walk.js?v=3"></script>
-<script src="worlds.js?v=3"></script>
-<script src="parts.js?v=3"></script>
-<script src="score.js?v=3"></script>
-<script src="sound.js?v=3"></script>
+<script src="walk.js?v=4"></script>
+<script src="worlds.js?v=4"></script>
+<script src="parts.js?v=4"></script>
+<script src="score.js?v=4"></script>
+<script src="travellers.js?v=4"></script>
+<script src="sound.js?v=4"></script>
 <script src="voices.js?v=3"></script>
-<script src="transport.js?v=3"></script>
-<script src="view.js?v=3"></script>
+<script src="transport.js?v=4"></script>
+<script src="view.js?v=4"></script>
 </body>
 </html>

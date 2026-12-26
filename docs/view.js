@@ -78,6 +78,7 @@ function weave(force=false){
   if(next===walk&&!force)return;
   if(next!==walk){
     for(const p of lights)p.index=transport(p.index,walk,next);
+    changeRoute(session,walk,next);
     walk=next;
   }
   const pixel=new Uint32Array(frame.data.buffer),cells=walk.grid;
@@ -209,7 +210,9 @@ function render(){
     ctx.drawImage(cloth,offset,0);ctx.drawImage(curves,offset,height);
   }
   ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+  const trio=!reduced.matches && session?.anchor?.snapshot;
   for(const p of lights){
+    if(trio && p.age===null)continue;
     const power=p.age===null ? .73 : (1-p.age/1.55)**2;
     pulse(p.index,p.dir,power);
   }
@@ -226,6 +229,7 @@ function render(){
     }
   }
   for(const p of falling)settle(p);
+  if(trio)drawPlayers(trio,session.fraction);
   drawHead();
   for(const p of active.values())if(!p.dismiss)touchLight(p.point);
   ctx.restore();
@@ -417,7 +421,9 @@ resetButton.onclick=()=>{
   phase=.06;clock=last=buildTime=0;drift=.009;holdDrawing(false);
   sincePaint=sinceTouch=Infinity;
   turns.forEach((t,i)=>knots[i]=wave(t,0));
-  walk=walkAt(knots);lights=openingLights();sparks=[];falling=[];
+  const initial=walkAt(knots);
+  changeRoute(session,walk,initial);
+  walk=initial;lights=openingLights();sparks=[];falling=[];
   weave(true);render();wake();
 };
 // A second touch need not generate a click while the first holds the strip.

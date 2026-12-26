@@ -1,6 +1,6 @@
 const fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');
 const assert = require('node:assert/strict');
-const scripts = ['walk.js','worlds.js','score.js'].map(f=>fs.readFileSync(path.join(__dirname,'../docs',f),'utf8'));
+const scripts = ['walk.js','worlds.js','score.js','travellers.js'].map(f=>fs.readFileSync(path.join(__dirname,'../docs',f),'utf8'));
 vm.runInNewContext([...scripts, `
 const field = v => Array(count).fill(v);
 const k = turns.map(t=>wave(t,0));
@@ -37,6 +37,35 @@ for (const w of Object.values(worlds)) {
     if (p.hz) assert(p.hz===pitch(p.degree,w));
     for (const hz of chord(i,w)) assert(hz>=40 && hz<1000);
   }
+}
+// Check both directions through multiple bounces. Skips must agree with
+// counting individual steps and must stay on the path.
+for (const p of arrivals(a)) {
+  let current=p;
+  for (let steps=1;steps<3500;steps++) {
+    current=advance(current,1,a.route.length);
+    const jump=advance(p,steps,a.route.length);
+    assert.equal(current.index,jump.index);
+    assert(current.index>=0 && current.index<a.route.length);
+  }
+}
+const answers=[], voices=new Set();
+const testSession={band:{world:worlds.home,
+  note(voice){assert.equal(voice,'bell'); answers.push(testSession.step)},
+  colour(slab){voices.add(roles[slab])}}, cues:[]};
+for (let step=0;step<circuit;step++) {
+  testSession.step=step;
+  testSession.anchor=visitPlayers(testSession,a,q);
+  for(const hit of testSession.anchor.hits) assert(roomAt(a,hit.t,hit.r));
+}
+assert.equal(voices.size,3);
+assert(answers.length>0 && answers.every((v,i)=>!i || v-answers[i-1]>=8));
+const shorter=walkAt(field(0));
+const before=testSession.trio.map(p=>a.route[p.index]);
+changeRoute(testSession,a,shorter);
+for (const [i,p] of testSession.trio.entries()) {
+  assert(shorter.route[p.index]);
+  if (shorter.grid[before[i]]) assert.equal(shorter.route[p.index],before[i]);
 }
 `].join('\n'),{assert});
 console.log('Score checks passed');

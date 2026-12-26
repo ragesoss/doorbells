@@ -30,14 +30,22 @@ function schedule(s) {
     const skipped = Math.ceil((now-s.next)/unit);
     s.next += skipped*unit;
     s.step += skipped;
+    if (s.trio) s.trio=s.trio.map(p=>advance(p,skipped,walk.route.length));
   }
   const profile = quantized(knots);
   while (s.next < now + .21) {
     const point = slice(s.step, profile, walk, world);
     const hit = s.band.play(s.step, point, s.next, voiceMenu.value, world);
-    if (!reduced.matches) {
-      s.cues.push({at:s.next, t:point.angle, unit, hit});
+    const cue={at:s.next, t:point.angle, unit, hits:[]};
+    if (voiceMenu.value==='travellers') {
+      Object.assign(cue,visitPlayers(s,walk,profile));
+    } else {
+      s.trio=null;
+      s.near=false;
+      s.answerAfter=0;
+      if (hit) cue.hits.push({t:point.angle,...hit});
     }
+    if (!reduced.matches) s.cues.push(cue);
     s.next += unit;
     s.step++;
   }
@@ -90,12 +98,13 @@ function soundLights() {
   const now = heard > 0 ? heard : s.ctx.currentTime - (s.ctx.outputLatency || 0);
   while (s.cues.length && s.cues[0].at <= now) {
     s.anchor = s.cues.shift();
-    const {at,t,hit} = s.anchor;
-    if (hit && now-at < .25) strike({t,...hit});
+    const {at,hits} = s.anchor;
+    if (now-at < .25) for (const hit of hits) strike(hit);
   }
   if (s.anchor) {
     const {at,t,unit}=s.anchor;
-    s.head=wrap(t+(now-at)/(circuit*unit));
+    s.fraction=clamp((now-at)/unit);
+    s.head=wrap(t+s.fraction/circuit);
   }
 }
 

@@ -138,7 +138,9 @@ class Ensemble {
   play(step,point,at,voice,world=worlds.home) {
     const entering=this.change(world,at);
     if (at>this.previewUntil) this.tone(point.gold,at,.14);
-    accompany(this,step,point,at,voice!=='colours',entering);
+    const travellers=voice==='travellers';
+    accompany(this,step,point,at,!travellers && voice!=='colours',entering);
+    if (travellers) return;
     if (point.hz) {
       const volume=.12+.08*point.sea, pan=.55*Math.sin(tau*point.angle);
       if (voice==='colours') {
@@ -158,7 +160,7 @@ class Ensemble {
     this.tone(point.r,now,.06);
     const degree=Math.round(point.r*9)-1, hz=pitch(degree,this.world);
     if (now-this.lastTouch < (first ? .045 : .13)) return;
-    const slab=voice==='colours' ? touchSlab(field,point) : null;
+    const slab=voice==='colours' || voice==='travellers' ? touchSlab(field,point) : null;
     if (!first && this.lastPitch===hz && this.lastSlab===slab) return;
     const vol=first ? .22 : .14, pan=((point.u ?? .5)-.5)*1.35;
     if (slab!=null) this.colour(slab,degree,now,vol,pan);
