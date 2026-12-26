@@ -197,7 +197,10 @@ async function start() {
 
 play.onclick=()=>session?stop():start();
 volume.oninput=()=>session?.band?.level(level());
-byId('rewind').onclick=()=>{if (session) {stop();start();}};
+function restartPiece() {
+  if (session) {stop();start();}
+}
+byId('rewind').onclick=restartPiece;
 byId('reset').onclick=()=>{
   stop();world.value='home';
   if (piece) piece.reset();
@@ -212,6 +215,10 @@ byId('help').onclick=()=>about.showModal();
 window.addEventListener('pagehide',stop);
 document.addEventListener('visibilitychange',()=>{if (document.hidden) stop();});
 document.addEventListener('keydown',e=>{
+  if (e.metaKey||e.ctrlKey||e.altKey||about.open) return;
+  if (!e.repeat && !e.target.closest('select,input') && piece?.key?.(e.key)) {
+    e.preventDefault();return;
+  }
   if (e.key===' ' && !e.repeat && !about.open && !e.target.closest('button,select,a,input')) {
     e.preventDefault();play.click();
   }

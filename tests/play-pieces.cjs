@@ -39,12 +39,12 @@ async function check(engine, width, height) {
     assert.equal(await p.textContent('#backEnd'),'Settles at 45');
     await p.click('#kind button[value=forced]');
     assert.equal(await p.locator('#outLine .on').count(),12);
-    await p.click('#ear button[value=back]');
+    await p.click('#directions button[value=back]');
     assert.equal(await p.evaluate(()=>window.contexts||0),0);
     await p.click('#play');
     await p.waitForFunction(()=>session?.current?.pos>2);
     assert.equal(await p.evaluate(()=>!!session.band.synth),!url.startsWith('file:'));
-    await p.click('#ear button[value=both]');
+    await p.click('#directions button[value=both]');
     await p.click('#kind button[value=changes]');
     await p.selectOption('#shape','0');
     await p.waitForFunction(()=>session?.source==='Kitechangesboth');
@@ -69,6 +69,35 @@ async function check(engine, width, height) {
       return result;
     }
     assert((await render('roundtrip')).stereo);
+    await p.click('nav a[href="#ear"]');
+    await p.waitForSelector('#ear:visible');
+    assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth));
+    await p.click('#leftTurn');
+    await p.keyboard.press('l');
+    await p.click('#leftTurn');
+    assert.match(await p.textContent('#result'),/visited/);
+    await p.click('#undo');
+    await p.click('#clue');
+    assert.match(await p.textContent('#result'),/Turn/);
+    for(const n of [4,7,10]) {
+      await p.selectOption('#steps',String(n));
+      await p.click('#another');
+      // Solve solely from the played pitches, then compare the two scores.
+      const call=await p.evaluate(()=>Array.from({length:piece.length},(_,i)=>piece.score(i,worlds.home)));
+      assert.equal(await p.locator('#guess button:disabled').count(),n);
+      for (const [e] of call) if (e) await p.click(e.hz<400?'#leftTurn':'#rightTurn');
+      assert.match(await p.textContent('#result'),/found the exit/);
+      await p.click('#listenTo button[value=mine]');
+      assert.deepEqual(await p.evaluate(()=>Array.from({length:piece.length},(_,i)=>piece.score(i,worlds.home))),call);
+      await p.click('#guess button:first-child');
+      assert.equal(await p.locator('#guess button:disabled').count(),n);
+    }
+    await p.click('#play');
+    await p.waitForFunction(()=>session?.current?.pos>=1);
+    await p.click('#another');
+    await p.waitForFunction(()=>session?.current?.pos>=1);
+    await p.click('#play');
+    await render('ear');
     await p.click('nav a[href="#melody"]');
     await p.waitForSelector('#melody:visible');
     assert.deepEqual(errors,[]);

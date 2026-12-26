@@ -67,3 +67,9 @@ a{text-decoration:underline;text-underline-offset:3px}
 #play[aria-busy=true] path{visibility:hidden}
 @keyframes loading{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#play[aria-busy=true] svg{animation:none}}
+.studies{display:block;padding:0;z-index:1}
+.studies summary{display:flex;align-items:center;min-height:42px;cursor:pointer;gap:8px;padding:0 15px}
+.studies summary::-webkit-details-marker{display:none}
+.studies nav{position:absolute;right:0;top:calc(100% + 6px);display:grid;border-radius:16px;background:#08102afa;border:1px solid #ffffff40;box-shadow:0 6px 32px #05091b88;padding:6px;white-space:nowrap}
+.studies a{display:block;padding:12px;border-radius:12px;text-decoration:none;color:#ebf4ff}
+.studies a:hover{color:var(--aqua);background:#ffffff0e}

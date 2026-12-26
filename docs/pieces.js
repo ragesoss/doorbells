@@ -39,7 +39,7 @@ pieces.roundtrip=(()=>{
   function drawAll() {
     walk=Dozen.walks[+picker.value];
     chooseButton(element('kind'),kind);
-    chooseButton(element('ear'),side);
+    chooseButton(element('directions'),side);
     tracks.forEach(draw);
     element('tripCount').textContent=kind==='changes'?'24 changes each way':'12 forced turns each way';
     element('tripCue').textContent=kind==='changes'
@@ -49,7 +49,7 @@ pieces.roundtrip=(()=>{
   }
   picker.onchange=drawAll;
   for(const b of element('kind').children) b.onclick=()=>{kind=b.value;drawAll();};
-  for(const b of element('ear').children) b.onclick=()=>{side=b.value;drawAll();};
+  for(const b of element('directions').children) b.onclick=()=>{side=b.value;drawAll();};
   const reset=()=>{picker.value=0;kind='changes';side='both';drawAll();};
   return {length:128,frame,reset,refresh:drawAll,
     source:()=>walk.name+kind+side,

@@ -7,12 +7,20 @@
 <meta name="description" content="Draw a wave and hear it ring. An eight-bar instrument made from a Doors walk and the ambient synth.">
 <title>Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <canvas aria-label="Draw on the gold curve, tap the bands or flick them to spin. Arrow keys turn or shape the wave. Space holds the drawing." tabindex="0"></canvas>
 <footer>
-  <a class="studies" href="listen.html">Studies <span>↗</span></a>
+  <details class="studies">
+    <summary>Explore <span>⌄</span></summary>
+    <nav aria-label="Listening studies">
+      <a href="listen.html#ear">Find the exit by ear</a>
+      <a href="listen.html#roundtrip">Out &amp; back</a>
+      <a href="listen.html#melody">The disappearing melody</a>
+      <a href="listen.html#duet">Indistinguishable duet</a>
+    </nav>
+  </details>
   <div class="name"><img src="icon.svg" width="28" height="28" alt="">Doorbells</div>
   <div class="music">
     <button id="play" type="button" aria-label="Play" aria-pressed="false">
@@ -83,6 +91,6 @@
 <script src="ambient.js?v=7"></script>
 <script src="sound.js?v=7"></script>
 <script src="transport.js?v=7"></script>
-<script src="view.js?v=4"></script>
+<script src="view.js?v=9"></script>
 </body>
 </html>

@@ -67,6 +67,12 @@ All twelve paths have 24 circle changes each way. Their 24 rhythms are all diffe
 
 Run `node tests/pieces.cjs` for the scores and `node tests/play-pieces.cjs` for muted browser and audio checks.
 
+## [Find the exit by ear](https://ragesoss.github.io/doorbells/listen.html#ear)
+
+Listen to the call. Low means turn left, high means turn right. Copy it at your own pace with the onscreen turns or the L and R keys. Replay your answer with **My walk**, undo with Backspace or tap a step to redo from there. Hint tells you the first turn you still need to solve.
+
+The caller chooses among all legal words of 4, 7 or 10 turns (10, 42 and 178 possibilities respectively). It excludes any return to a visited square, including the entrance, and checks the final move to the exit. The pitch and stereo position of a turn depend only on left or right. The map shows your own walk. The beat markers give timing only.
+
 ## Sound
 
 Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.

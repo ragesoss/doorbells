@@ -458,3 +458,13 @@ let resizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(resize,90)});
 reduced.addEventListener('change',()=>{velocity=0;wake()});
 resize();
+
+const studiesMenu=document.querySelector('.studies');
+document.addEventListener('pointerdown',event=>{
+  if(!studiesMenu.contains(event.target))studiesMenu.open=false;
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && studiesMenu.open){
+    studiesMenu.open=false;studiesMenu.querySelector('summary').focus();
+  }
+});

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06091a">
 <title>The disappearing melody · Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="listen.css?v=8">
+<link rel="stylesheet" href="listen.css?v=9">
 </head>
 <body>
 <header>
@@ -16,6 +16,7 @@
     <a href="#melody" aria-current="page">Melody</a>
     <a href="#duet">Duet</a>
     <a href="#roundtrip">Out &amp; back</a>
+    <a href="#ear">By ear</a>
   </nav>
   <button id="help" aria-label="How it works" title="How it works">?</button>
 </header>
@@ -89,11 +90,32 @@
       <div id="kind" class="switch" role="group" aria-label="Play on">
         <button value="changes">Circle changes</button><button value="forced">Forced turns</button>
       </div>
-      <div id="ear" class="switch" role="group" aria-label="Hear directions">
+      <div id="directions" class="switch" role="group" aria-label="Hear directions">
         <button value="out">Out</button><button value="both">Both</button><button value="back">Back</button>
       </div>
     </div>
     <p class="hint">A bell marks the last event on each side. Try Kite, then Eclipse.</p>
+  </section>
+  <section id="ear" hidden>
+    <h1>Find the exit by ear</h1>
+    <p class="cue">Press Play and copy the call. <b class="low">Low turns left.</b> <b class="high">High turns right.</b></p>
+    <div class="ear-top">
+      <select id="steps" aria-label="Walk length">
+        <option value="4">4 turns</option><option value="7">7 turns</option><option value="10">10 turns</option>
+      </select>
+      <div id="listenTo" class="switch choices" role="group" aria-label="Play this walk">
+        <button value="call">Call</button><button value="mine">My walk</button>
+      </div>
+      <button id="another">New walk</button>
+    </div>
+    <svg id="maze" role="img" aria-label="Your walk starting above the entrance arrow. The ring marks your current position."></svg>
+    <div id="guess" role="group" aria-label="Entered turns"></div>
+    <p id="result" role="status"></p>
+    <div id="turns">
+      <button value="L" id="leftTurn">← Left <span>Low</span></button>
+      <button value="R" id="rightTurn">Right → <span>High</span></button>
+    </div>
+    <div class="ear-tools"><button id="undo">Undo</button><button id="clue">Hint</button></div>
   </section>
 </main>
 <footer>
@@ -109,6 +131,13 @@
 <dialog id="about">
   <p id="engine" role="status">Sound loads on Play</p>
   <form method="dialog"><button aria-label="Close">×</button></form>
+  <div id="earHelp" hidden>
+    <h2>Listen for the doors</h2>
+    <p>The call plays one note per turn, then rests for two beats. A low note means left, high means right. The beat markers show the timing. Only the sound tells you which way to turn.</p>
+    <p>Begin facing north. Turn relative to your current heading, always moving one square. You can’t revisit any square, including the entrance. The last move leads out.</p>
+    <p>Repeat the pattern at your own pace. Switch to My walk to compare your notes. Tap a letter to redo from there, or use L, R and Backspace. Hint gives the first turn still to solve.</p>
+    <p>Every call is a legal <a href="https://github.com/Protonk/doors" target="_blank" rel="noopener">Doors walk ↗</a>. Choose a longer round or change World to try another instrument.</p>
+  </div>
   <div id="roundtripHelp" hidden>
     <h2>One path, two rhythms</h2>
     <p>Follow one walker from each end of the same path. They meet in room 31 and keep going. Each circle fits all the rooms that walker has seen so far. The first room starts the circle.</p>
@@ -142,7 +171,9 @@
 <script src="study-score.js?v=6"></script>
 <script src="duet.js?v=6"></script>
 <script src="dozen.js?v=8"></script>
-<script src="pieces.js?v=8"></script>
-<script src="listen.js?v=8"></script>
+<script src="pieces.js?v=9"></script>
+<script src="ear.js?v=9"></script>
+<script src="puzzle.js?v=9"></script>
+<script src="listen.js?v=9"></script>
 </body>
 </html>
