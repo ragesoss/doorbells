@@ -40,7 +40,8 @@ const Concert=(()=>{
         const batch=[];
         while(k<events.length && at+events[k].start<now+.24){
           const e=events[k++],start=at+e.start;
-          if(start>=now)batch.push({...e,start});
+          // A string's possible ring can outlast the note intended for live playback.
+          if(start>=now)batch.push({...e,start,duration:e.meant??e.duration});
         }
         if(batch.length)synth.note(batch);
         if(at+duration>=now+.24)break;

@@ -44,6 +44,21 @@ assert.equal(delta.different,1);
 assert.equal(delta.events[0].pan,-1);
 assert.equal(Fiddlers.mix(left,left,true).events.length,0);
 assert.equal(Fiddlers.mix(left,right,false).events.length,4);
+
+// The live synth gets one chance to set a note's length. The clock still
+// advances by the clip's duration, even when a string might ring for longer.
+const sent=[];
+const synth={output:{connect(){}},note:batch=>sent.push(...batch)};
+const session={ctx:{currentTime:0},band:{synth}};
+const motion={matches:true},element=()=>({}),setInterval=()=>{},requestAnimationFrame=()=>{};
+const string=Object.freeze({...note,start:0,duration:4,meant:.09});
+const ordinary=Object.freeze({...note,start:0});
+Concert.run(session,{index:0,frame(){},list:()=>[
+  {duration:.125,events:[string]},
+  {duration:2,events:[ordinary]}
+]});
+assert.deepEqual(sent,[{...string,start:.08,duration:.09},{...ordinary,start:.08+.125}]);
+
 (async()=>{
   const origin={energy:.306,brightness:.634};
   for(const walk of Dozen.walks){
