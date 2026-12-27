@@ -139,6 +139,12 @@ Each of the Doors Dozen paths becomes a trail of 61 targets on ambient-synth’s
 
 Slide to a room to hear the saved outward state (Undo) and the newly evolved return state (Retrace) alternate. Each plays the same four bars at full fidelity with the same phrase seed. The display compares Euclidean distance on the map and the number of changed settings among the 13 free to evolve. Tap the count to compare the settings. Try the turnaround, where the states coincide. With pull zero the target has no influence, so changing paths with the same dice gives the same performances. Changing the composer version may change the results.
 
+## [The banjo alibi](https://ragesoss.github.io/doorbells/listen.html#alibi)
+
+Which of two maps matches the break in *Cognitive Surrender*? The dobro plays to the left when the walker has a choice. The banjo takes the lead to the right when the opposite door leads to an earlier room or the entrance. Both players use the written line, with upright bass and guitar in the middle. The handoff depends on the bar in which a note begins. A string can still ring across the change.
+
+Of 452 legal twelve-turn walks, 655 distinct unordered pairs share an exit and the same positive number of forced turns. In 31 pairs even the timing matches. All 655 cases have individual links. After a guess, Hear A and Hear B start at the first disagreement, or the beginning if there is none.
+
 ## Sound
 
 Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.

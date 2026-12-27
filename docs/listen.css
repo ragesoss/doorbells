@@ -699,3 +699,46 @@ summary::-webkit-details-marker{display:none}
   #homeTarget{display:none}
   .which-room button,.which-room input{min-height:30px;height:30px}
 }
+
+/* The banjo alibi */
+#alibi .cue b,#caseCursor[data-voice=Dobro]{color:var(--aqua)}
+#caseCursor[data-voice=Banjo]{color:var(--gold)}
+.case-board,.case-tools,#caseChoices,#caseListen{display:flex;align-items:center;justify-content:center}
+.case-board{margin:16px auto 0}
+.case-board figure{margin:0}
+.case-board svg{display:block;width:min(33vw,33vh,315px);overflow:visible}
+.case-board rect{stroke-width:.037}
+.case-board text{fill:currentColor;font-size:.43px;font-weight:660}
+.case-board .banjo{fill:#563e2b;stroke:#ffce71;color:var(--gold)}
+.case-board .dobro{fill:#124153;stroke:#61e5de;color:#9ffff1}
+.case-board g.here rect{stroke-width:.09;stroke:white}
+.case-board g.here rect{filter:drop-shadow(0 0 .08px white)}
+.case-board text{stroke:none}
+.case-board figcaption{font-size:18px;font-weight:650}
+#caseCursor{min-width:150px;color:var(--dim);font-size:16px;font-variant-numeric:tabular-nums}
+#caseReport{margin:10px auto;font-size:16px;text-wrap:balance}
+#caseChoices,#caseListen{gap:10px}
+#caseChoices button,#caseListen button{width:clamp(80px,15vw,124px);font-size:15px;font-weight:580;background:#21325a;border:1px solid #536a9d}
+#caseChoices button:hover,#caseListen button[aria-pressed=true]{background:var(--aqua);color:var(--bg)}
+.case-tools{gap:12px;margin:12px auto 0;color:var(--dim);font-size:14px}
+#casePrev{font-size:24px}
+#caseNext{color:var(--gold);font-weight:600;padding:0 8px}
+#caseHint{color:#d1daf4;border:1px solid #536a9d;padding:0 11px}
+#caseHint[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+@media(max-width:690px){
+  .case-board{display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:6px}
+  .case-board svg{width:min(44vw,31vh)}
+  #caseCursor{grid-row:2;grid-column:1/-1;font-size:14px}
+  #caseReport{font-size:14px}
+  .case-tools{gap:5px;font-size:13px}
+  #alibi .cue{text-wrap:balance}
+}
+@media(max-width:370px){
+  .case-tools{font-size:12px;gap:1px}
+  #caseHint{padding:0 7px}
+}
+@media(max-height:690px){
+  .case-board,.case-tools{margin-top:6px}
+  #caseChoices button,#caseListen button,.case-tools button{min-height:37px}
+  #caseReport{margin:4px auto 7px}
+}

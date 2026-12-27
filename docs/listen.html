@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06091a">
 <title>The disappearing melody · Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="listen.css?v=19">
+<link rel="stylesheet" href="listen.css?v=20">
 </head>
 <body>
 <header>
@@ -31,6 +31,7 @@
         <a href="#clock">The crooked clock</a>
         <a href="#fiddler">The invisible fiddler</a>
         <a href="#homeward">The band that couldn’t go home</a>
+        <a href="#alibi">The banjo alibi</a>
       </nav>
     </details>
     <a id="nextStudy" aria-label="Next study">›</a>
@@ -362,6 +363,29 @@
     </div>
     <p id="homeCredit" class="tune-credit"></p>
   </section>
+  <section id="alibi" class="composition" hidden>
+    <h1>The banjo alibi</h1>
+    <p class="cue"><b>Dobro on the left</b> plays when there’s a choice. <strong>Banjo on the right</strong> takes every forced turn.</p>
+    <div class="case-board">
+      <figure><svg id="caseA" role="img"></svg><figcaption>A</figcaption></figure>
+      <div id="caseCursor"></div>
+      <figure><svg id="caseB" role="img"></svg><figcaption>B</figcaption></figure>
+    </div>
+    <p id="caseReport" aria-live="polite"></p>
+    <div id="caseChoices" role="group" aria-label="Which map fits the music?">
+      <button value="A">A only</button><button value="Both">Both</button><button value="B">B only</button>
+    </div>
+    <div id="caseListen" role="group" aria-label="Compare from the first difference" hidden>
+      <button>Hear A</button><button>Hear B</button>
+    </div>
+    <div class="case-tools">
+      <button id="casePrev" aria-label="Previous case">‹</button>
+      <span id="caseNumber"></span>
+      <button id="caseHint" aria-pressed="false">Show player</button>
+      <button id="caseNext" aria-label="Next case">Next ›</button>
+    </div>
+    <p class="tune-credit" id="caseCredit"></p>
+  </section>
 </main>
 <footer>
   <div class="transport">
@@ -449,6 +473,13 @@
     <p>Pull 1 gives each change eight chances to get close to the target. Pull 0 takes the first roll. Pick another set of dice and come back to Dice 1 to repeat the experiment.</p>
     <p>Play loads the ambient-synth composer over the network. The first download takes a few seconds.</p>
   </div>
+  <div id="alibiHelp" hidden>
+    <h2>Listen for the handoff</h2>
+    <p>Each room is one bar of <i>Cognitive Surrender</i>. The melody passes between two musicians. Blue-green rooms give the dobro the lead. In gold rooms the banjo takes over. Press Play and follow the white outline. Show player names the instrument you hear.</p>
+    <p>Both walks start at the arrow, turn left or right in every room and leave through the white circle. A turn is forced if the other door would take you back to the entrance or a room already visited.</p>
+    <p>The walks share an exit and a count of forced turns. Sometimes even the timing matches. Choose Both if either walk could produce the music. After answering, switch between A and B to compare from the first disagreement.</p>
+    <p>Next changes the case and the address. Copy the link to share a puzzle. The first Play loads ambient-synth online.</p>
+  </div>
   <div id="mendHelp" hidden>
     <h2>A tune with a wrong turn</h2>
     <p>Start above the arrow, facing north. Each letter turns you left or right relative to your heading, then moves one square. The numbered squares show where you make each turn.</p>
@@ -530,6 +561,8 @@
 <script src="bows.js?v=18"></script>
 <script src="retrace.js?v=19"></script>
 <script src="homeward.js?v=19"></script>
+<script src="alibi.js?v=20"></script>
+<script src="trade.js?v=20"></script>
 <script src="listen.js?v=17"></script>
 </body>
 </html>

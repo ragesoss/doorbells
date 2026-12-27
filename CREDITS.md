@@ -35,3 +35,5 @@ The crooked clock uses **Solventless Hop** and **Mode Collapse**, composed by Sa
 The invisible fiddler adapts the six-bit Doors walk credited above and plays two variations of **Mode Collapse**, composed by Sage Ross and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Both performances use ambient-synth’s Evolve and phrase functions.
 
 The band that couldn’t go home uses Adam Hyland’s Doors Dozen walks and **Solventless Hop**, composed by Sage Ross and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The arrangements follow the outward and return paths using ambient-synth’s Evolve.
+
+The banjo alibi pairs walks under [Adam Hyland’s Doors rules](https://github.com/Protonk/doors) and trades the lead of **Cognitive Surrender** between modeled dobro and banjo. Composed by Sage Ross, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The instrument parts come from [ambient-synth](https://github.com/ragesoss/ambient-synth).
