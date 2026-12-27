@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06091a">
 <title>The disappearing melody · Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="listen.css?v=20">
+<link rel="stylesheet" href="listen.css?v=21">
 </head>
 <body>
 <header>
@@ -32,6 +32,7 @@
         <a href="#fiddler">The invisible fiddler</a>
         <a href="#homeward">The band that couldn’t go home</a>
         <a href="#alibi">The banjo alibi</a>
+        <a href="#waltz">The waltz remembers</a>
       </nav>
     </details>
     <a id="nextStudy" aria-label="Next study">›</a>
@@ -386,6 +387,34 @@
     </div>
     <p class="tune-credit" id="caseCredit"></p>
   </section>
+  <section id="waltz" class="composition" hidden>
+    <h1>The waltz remembers</h1>
+    <p class="cue">Two bands split for two rooms. How long can you hear the detour?</p>
+    <div class="fork-layout">
+      <div class="fork-maps">
+        <svg id="forkPath" viewBox="-.5 -.5 5 5" role="img" aria-label="The bands follow different paths in rooms 4 and 5, meeting again in room 6"></svg>
+        <div><span>Left ear</span><span>Right ear</span></div>
+      </div>
+      <div class="fork-score">
+        <div class="fork-key">
+          <select id="forkTake" aria-label="Waltz performance">
+            <option>One dot</option>
+            <option>Silent gap</option>
+            <option>Reunion</option>
+            <option>Still apart</option>
+          </select>
+          <span><strong>Gold</strong> means different</span>
+        </div>
+        <div id="forkChart" role="group" aria-label="Jump to phrase"></div>
+        <div id="forkReading"></div>
+        <p id="forkTip"></p>
+      </div>
+    </div>
+    <div id="forkListen" class="compose-tools" role="group" aria-label="Listen to">
+      <button value="left">Left</button><button value="both">Both</button><button value="right">Right</button><button value="delta">Difference</button>
+    </div>
+    <p class="tune-credit" id="forkCredit"></p>
+  </section>
 </main>
 <footer>
   <div class="transport">
@@ -480,6 +509,14 @@
     <p>The walks share an exit and a count of forced turns. Sometimes even the timing matches. Choose Both if either walk could produce the music. After answering, switch between A and B to compare from the first disagreement.</p>
     <p>Next changes the case and the address. Copy the link to share a puzzle. The first Play loads ambient-synth online.</p>
   </div>
+  <div id="waltzHelp" hidden>
+    <h2>How long does a detour last?</h2>
+    <p>Two legal Doors walks visit the same rooms in the same order except at 4 and 5. Each room sets a target on ambient-synth’s map of energy and brightness. Every four bars both bands roll the same dice to evolve toward their own target. They keep their new settings for the next roll.</p>
+    <p>Tap any column to hear that phrase. A gold mark means the two walks disagree at that level. Compare the room, the reported map position, the eight settings free to evolve and the actual notes. The map gap is the straight-line distance between the reported positions.</p>
+    <p>Both puts one band in each ear. Left or Right plays a single band in the middle. Difference removes every pair of identical notes, including the backing parts. It can be completely silent.</p>
+    <p>Try One dot at phrase 12 and Silent gap at phrase 9. The address follows your selected take. In Reunion the bands eventually agree on everything. Still apart keeps a memory of the split through the last bar.</p>
+    <p>The first Play loads the online composer. These examples use fixed seeds. A new version of ambient-synth can change how they turn out.</p>
+  </div>
   <div id="mendHelp" hidden>
     <h2>A tune with a wrong turn</h2>
     <p>Start above the arrow, facing north. Each letter turns you left or right relative to your heading, then moves one square. The numbered squares show where you make each turn.</p>
@@ -557,12 +594,14 @@
 <script src="concert.js?v=17"></script>
 <script src="crooked.js?v=17"></script>
 <script src="clock-study.js?v=17"></script>
-<script src="fiddlers.js?v=18"></script>
+<script src="fiddlers.js?v=21"></script>
 <script src="bows.js?v=18"></script>
 <script src="retrace.js?v=19"></script>
 <script src="homeward.js?v=19"></script>
 <script src="alibi.js?v=20"></script>
 <script src="trade.js?v=20"></script>
+<script src="fork.js?v=21"></script>
+<script src="waltz.js?v=21"></script>
 <script src="listen.js?v=17"></script>
 </body>
 </html>

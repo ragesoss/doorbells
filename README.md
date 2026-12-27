@@ -145,6 +145,12 @@ Which of two maps matches the break in *Cognitive Surrender*? The dobro plays to
 
 Of 452 legal twelve-turn walks, 655 distinct unordered pairs share an exit and the same positive number of forced turns. In 31 pairs even the timing matches. All 655 cases have individual links. After a guess, Hear A and Hear B start at the first disagreement, or the beginning if there is none.
 
+## [The waltz remembers](https://ragesoss.github.io/doorbells/listen.html#waltz)
+
+*Perplexity Waltz* has fourteen four-bar phrases. The walks LRLRRLLRLLRLLR and LRRLLRLRLLRLLR differ only in rooms 4 and 5. Each room sets an Evolve target, with x controlling energy and y controlling brightness. The bands start at the same preset and use the same dice at every step. Only the two targets differ. The harmonica keeps the written line.
+
+Each column compares rooms, reported map positions, eight adjustable settings and all note events paired by their sound parameters. Tap to jump to that phrase. Difference removes matched notes before panning. With the release build, seed 7 reaches a shared map position with audible differences, 21 gives different positions with identical notes, 193 converges to the same state and 1 finishes apart. The controls open each example at a revealing phrase. Try [Silent gap](https://ragesoss.github.io/doorbells/listen.html#waltz/silent), [Reunion](https://ragesoss.github.io/doorbells/listen.html#waltz/reunion) or [Still apart](https://ragesoss.github.io/doorbells/listen.html#waltz/apart). Later versions of the composer may give different outcomes.
+
 ## Sound
 
 Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.
@@ -173,9 +179,11 @@ The first check exercises all 29 voices, cancellation, fallback and live output 
 
 ## Testing the composer studies
 
-The composer studies import [compose-1.js](https://github.com/ragesoss/ambient-synth#composition-from-your-own-page) and notes-1.js on Play. They use synthesized instruments. The original studies keep their separate audio clock. Browser checks run with a silent output. To test against a local ambient-synth build, append its `_site` directory to the last command.
+The composer studies import [compose-1.js](https://github.com/ragesoss/ambient-synth#composition-from-your-own-page) and notes-1.js on Play. They use synthesized instruments. The original studies keep their separate audio clock. Browser checks run with a silent output. To test against a local ambient-synth build, append its `_site` directory to each browser command.
 
 ```sh
 node tests/composition.cjs
+node tests/alibi.cjs
+node tests/trade.cjs http://127.0.0.1:8000/listen.html
 node tests/compose.cjs http://127.0.0.1:8000/listen.html
 ```

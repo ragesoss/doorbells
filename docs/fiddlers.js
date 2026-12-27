@@ -36,24 +36,23 @@ const Fiddlers=(()=>{
   function fingerprint(e){
     return JSON.stringify(Object.keys(e).sort().filter(k=>k!=='why'&&k!=='pan').map(k=>[k,e[k]]));
   }
-  function compare(a,b){
-    const left=a.events.filter(e=>e.why.part==='melody');
-    const right=b.events.filter(e=>e.why.part==='melody');
+  function compare(left,right){
     // Match one for one, preserving repeated identical attacks.
-    const other=right.slice(),unique=[];
+    const other=right.slice(),keys=right.map(fingerprint),unique=[];
     for(const e of left){
-      const key=fingerprint(e),i=other.findIndex(n=>fingerprint(n)===key);
+      const i=keys.indexOf(fingerprint(e));
       if(i<0)unique.push(e);
-      else other.splice(i,1);
+      else {other.splice(i,1);keys.splice(i,1);}
     }
     return {left,right,unique,other,shared:left.length-unique.length};
   }
   function mix(a,b,only){
-    const {left,right,unique,other,shared}=compare(a,b);
+    const lead=t=>t.events.filter(e=>e.why.part==='melody');
+    const {left,right,unique,other,shared}=compare(lead(a),lead(b));
     const side=(part,pan)=>part.map(e=>({...e,pan,gain:e.gain*.72}));
     const bed=only?[]:a.events.filter(e=>e.why.part!=='melody');
     const events=[...bed,...side(only?unique:left,-1),...side(only?other:right,1)].sort((a,b)=>a.start-b.start);
     return {duration:a.duration,events,shared,different:unique.length+other.length};
   }
-  return {targets,prepare,route,mix};
+  return {targets,prepare,route,mix,compare};
 })();
