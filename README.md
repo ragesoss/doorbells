@@ -109,6 +109,12 @@ Choose two loop lengths. Each walk plays on the turns where the unused door woul
 
 If the lengths have greatest common divisor g, the counts repeat every g shifts. Within one joint cycle, two forced turns meet once if their shifted positions agree modulo g and never otherwise. The display counts pairs this way. The score advances the two clocks separately. Run `node tests/orbit.cjs` to compare the two methods for every shift.
 
+## [Folded echoes](https://ragesoss.github.io/doorbells/listen.html#fold)
+
+Draw across the pitch columns. The walk plays one note at each gold bridge on its way out, then replies in reverse order. Edit a note after you hear it. The gold dot remembers the original scale degree until its second visit. Copy the page address to share your drawing and the backing switch.
+
+Each bridge is a contact across the middle of the walk where the earlier room blocks the later room’s unused door. At eight notes there are 60 rooms. The bridge delays range from 59 down to 3 steps, decreasing by 8. Other forced turns supply percussion in the optional backing. Run `node tests/fold.cjs` to check the contacts and the response to edits at every length.
+
 ## Sound
 
 Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.

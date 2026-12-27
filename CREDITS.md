@@ -25,3 +25,5 @@ The gap organ draws on Adam Hyland’s [strip coordinates and four eleven-room e
 A choir of paths enumerates twelve-turn walks under Adam Hyland’s [Doors rules](https://github.com/Protonk/doors#doors). The conditional ensemble, projection onto pitches and interactive score are original to Doorbells.
 
 Bells in orbit uses the definition of compulsory turns in Adam Hyland’s [reversal study](https://github.com/Protonk/doors/blob/adc45c72050b4d7c3489455b19764b9b4ac70f46/docs/REVERSAL.md#what-pays-for-a-compulsory-turn). Doorbells pairs short legal walks and plays their simultaneous forced beats.
+
+Folded echoes adapts the two-band construction and contact pairing in Adam Hyland’s [Timing can still accumulate](https://github.com/Protonk/doors/blob/adc45c72050b4d7c3489455b19764b9b4ac70f46/docs/REVERSAL.md#timing-can-still-accumulate). The pitch editor, arrangement and delayed replies are by Doorbells.

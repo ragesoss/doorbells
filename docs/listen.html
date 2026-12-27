@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06091a">
 <title>The disappearing melody · Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="listen.css?v=14">
+<link rel="stylesheet" href="listen.css?v=15">
 </head>
 <body>
 <header>
@@ -26,6 +26,7 @@
         <a href="#organ">The gap organ</a>
         <a href="#choir">A choir of paths</a>
         <a href="#orbit">Bells in orbit</a>
+        <a href="#fold">Folded echoes</a>
       </nav>
     </details>
     <a id="nextStudy" aria-label="Next study">›</a>
@@ -233,6 +234,25 @@
     </div>
     <p id="pattern" role="status"></p>
   </section>
+  <section id="fold" hidden>
+    <h1>Folded echoes</h1>
+    <p class="cue">Press Play. Draw a tune below the walk. Change a note after it plays and listen for its <strong>old pitch</strong> on the way back.</p>
+    <div class="orbit-top">
+      <select id="strings" aria-label="Number of notes">
+        <option value="4">4 notes</option><option value="5">5 notes</option><option value="6">6 notes</option>
+        <option value="7">7 notes</option><option value="8" selected>8 notes</option>
+        <option value="9">9 notes</option><option value="10">10 notes</option>
+      </select>
+      <button id="rhythm" aria-pressed="true">Backing</button>
+      <button id="newTune">Shuffle</button>
+    </div>
+    <div class="fold-board">
+      <div class="caption"><b class="low">Out →</b><b class="high">← Back</b></div>
+      <svg id="ribbon" role="img" aria-label="The walk goes along the lower band then returns on top. Gold lines join rooms that face across a wall."></svg>
+      <div id="keysong" role="group" aria-label="Draw notes by dragging or use arrow keys on each column"></div>
+    </div>
+    <p class="hint">Gold dots remember the notes waiting to return. Copy the page address to share your tune.</p>
+  </section>
 </main>
 <footer>
   <div class="transport">
@@ -270,6 +290,14 @@
     <p>The cycle lasts the least common multiple of the lengths. A pair of forced turns can meet if their positions, after the shift, differ by a multiple of the greatest common divisor. Every such pair meets once per cycle.</p>
     <p>For 7 and 11 that divisor is 1. Two forced turns meet four in all eight combinations. Shifting changes the rhythm, but the count stays at eight.</p>
     <p>Based on the compulsory turns in Adam Hyland’s <a href="https://github.com/Protonk/doors/blob/main/docs/REVERSAL.md" target="_blank" rel="noopener">Doors reversal study ↗</a>.</p>
+  </div>
+  <div id="foldHelp" hidden>
+    <h2>How long is an echo?</h2>
+    <p>The lower path carries the call from left to right. Its upper neighbor carries the reply. A gold bridge joins two rooms sharing a wall. On the return, the walker has to turn away from that wall because it has already visited the room across it.</p>
+    <p>Each bridge gets one pitch from the drawing. The first visit plays it on the left and remembers it. The return plays the remembered note on the right. With eight notes the first waits 59 steps, the last just three. The walk rests for four steps before it repeats.</p>
+    <p>Draw across the columns. The bright bar shows your current note. The gold dot stays on the note already sent. Shuffle rewrites the drawing. Changing the number of notes starts a fresh walk.</p>
+    <p>Arrow keys move between columns or change the pitch. The address saves the drawing and the backing switch. Changing World keeps the same scale steps.</p>
+    <p>Adapted from Adam Hyland’s <a href="https://github.com/Protonk/doors/blob/main/docs/REVERSAL.md#timing-can-still-accumulate" target="_blank" rel="noopener">two-band walk ↗</a>.</p>
   </div>
   <div id="mendHelp" hidden>
     <h2>A tune with a wrong turn</h2>
@@ -341,6 +369,8 @@
 <script src="contacts.js?v=14"></script>
 <script src="orbit.js?v=14"></script>
 <script src="rings.js?v=14"></script>
+<script src="fold.js?v=15"></script>
+<script src="loom.js?v=15"></script>
 <script src="listen.js?v=11"></script>
 </body>
 </html>
