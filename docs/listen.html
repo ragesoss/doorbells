@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06091a">
 <title>The disappearing melody · Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="listen.css?v=13">
+<link rel="stylesheet" href="listen.css?v=14">
 </head>
 <body>
 <header>
@@ -25,6 +25,7 @@
         <a href="#mend">Mend the walk</a>
         <a href="#organ">The gap organ</a>
         <a href="#choir">A choir of paths</a>
+        <a href="#orbit">Bells in orbit</a>
       </nav>
     </details>
     <a id="nextStudy" aria-label="Next study">›</a>
@@ -210,6 +211,28 @@
     </div>
     <p class="hint">Try the top middle exit. Then a corner.</p>
   </section>
+  <section id="orbit" hidden>
+    <h1>Bells in orbit</h1>
+    <p class="cue">Press Play. Each walk plays its forced turns. A <strong>bell</strong> rings when both play together.</p>
+    <div class="orbit-top">
+      <select id="meters" aria-label="Loop lengths"></select>
+      <button id="bellSolo" aria-pressed="false">Bells only</button>
+      <button id="explain" aria-pressed="false">Hint</button>
+    </div>
+    <div class="orbits">
+      <figure><svg id="orbitA" viewBox="-5 -5 10 10" role="img" aria-label="First loop. Large dots are forced turns."></svg><figcaption id="orbitNameA"></figcaption></figure>
+      <div role="status"><b id="bellCount"></b> <span id="cycleLength"></span></div>
+      <figure><svg id="orbitB" viewBox="-5 -5 10 10" role="img" aria-label="Second loop with a movable start."></svg><figcaption id="orbitNameB"></figcaption></figure>
+    </div>
+    <div id="joint" aria-hidden="true"></div>
+    <div class="shift orbit-shift">
+      <div class="phase-name"><label for="offset">Shift</label><output id="phaseRead" for="offset">0</output></div>
+      <button id="earlier" aria-label="Shift one beat back">−</button>
+      <input id="offset" type="range" min="0" max="14" value="0">
+      <button id="later" aria-label="Shift one beat ahead">+</button>
+    </div>
+    <p id="pattern" role="status"></p>
+  </section>
 </main>
 <footer>
   <div class="transport">
@@ -239,6 +262,14 @@
     <p>Tap a gold ring to keep just the walks that end there. The top middle one has twenty. Each corner has one. Tap again to reopen every exit reachable from your chosen turns.</p>
     <p>Left and Right show the number of walks each choice would leave. Every chosen turn extends the opening unison. Tap a letter to undo from that turn, or choose One walk to finish at random from the remaining possibilities.</p>
     <p>Based on Adam Hyland’s <a href="https://github.com/Protonk/doors" target="_blank" rel="noopener">Doors rules ↗</a>.</p>
+  </div>
+  <div id="orbitHelp" hidden>
+    <h2>Can you silence the bell?</h2>
+    <p>The two loops visit one room per beat. A large dot means the other door led back to a visited square, so the turn was forced. A thump and a click mark each return to the start. The last move exits, then the same walk starts over.</p>
+    <p>Shift moves the pink walk ahead. The strip shows one whole joint cycle. Gold columns mark simultaneous forced turns. Use Bells only to mute the individual parts.</p>
+    <p>The cycle lasts the least common multiple of the lengths. A pair of forced turns can meet if their positions, after the shift, differ by a multiple of the greatest common divisor. Every such pair meets once per cycle.</p>
+    <p>For 7 and 11 that divisor is 1. Two forced turns meet four in all eight combinations. Shifting changes the rhythm, but the count stays at eight.</p>
+    <p>Based on the compulsory turns in Adam Hyland’s <a href="https://github.com/Protonk/doors/blob/main/docs/REVERSAL.md" target="_blank" rel="noopener">Doors reversal study ↗</a>.</p>
   </div>
   <div id="mendHelp" hidden>
     <h2>A tune with a wrong turn</h2>
@@ -307,6 +338,9 @@
 <script src="organ.js?v=12"></script>
 <script src="choir.js?v=13"></script>
 <script src="chorus.js?v=13"></script>
+<script src="contacts.js?v=14"></script>
+<script src="orbit.js?v=14"></script>
+<script src="rings.js?v=14"></script>
 <script src="listen.js?v=11"></script>
 </body>
 </html>

@@ -414,3 +414,51 @@ summary::-webkit-details-marker{display:none}
   .total b{font-size:18px}
   .chorus-layout{margin-block:2px}
 }
+
+/* Bells in orbit */
+.orbit-top,.orbits,#joint{display:flex;align-items:center;justify-content:center}
+.orbit-top{margin:15px auto 8px;gap:10px}
+.orbit-top>*{border:1px solid var(--line);font-size:15px;padding:0 16px;border-radius:24px}
+.orbit-top [aria-pressed=true]{background:var(--gold);color:var(--bg)}
+.orbits{gap:4%}
+.orbits figure{margin:0;color:#74f1df}
+.orbits figure:last-child{color:#ff9fd1}
+.orbits svg{display:block;height:min(31vh,31vw,305px);margin:auto}
+.orbits figcaption{font-size:14px}
+.orbits div{width:15%;min-width:118px;color:var(--dim);font-size:14px}
+#bellCount{display:block;font-size:clamp(20px,2.6vw,33px);letter-spacing:-.03em;color:var(--gold)}
+.orbits circle{fill:currentColor}
+.orbits polyline,.orbits .rim{fill:none;stroke:currentColor;stroke-width:.06;opacity:.38}
+.orbits .pointer{stroke:white;stroke-width:.08;fill:none}
+.orbits .dim{fill:#566386}
+.orbits .foot{fill:white;filter:drop-shadow(0 0 .18px white)}
+#joint{max-width:850px;gap:2px;margin:18px auto}
+#joint span{flex:1;display:grid;gap:3px;padding-block:5px}
+#joint i{height:11px;background:#273152;border-radius:3px}
+#joint .meeting i{background:var(--gold)}
+#joint .one i:first-child{background:#74f1df}
+#joint .two i:last-child{background:#ff9fd1}
+#joint .now{background:white}
+.orbit-shift{max-width:600px}
+#offset{flex:1;height:42px;accent-color:#ff9fd1}
+#phaseRead{color:#ff9fd1;font-variant-numeric:tabular-nums;font-size:22px}
+#pattern{margin:10px auto 0;font-size:14px;color:var(--dim);text-wrap:balance}
+@media(max-width:700px){
+  .orbits{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .orbits div{grid-row:2;grid-column:1/-1;width:auto}
+  #bellCount{display:inline}
+  .orbits svg{height:min(43vw,27vh)}
+  .orbits figcaption,#pattern{font-size:13px}
+  .orbit-top>*{padding-inline:12px;font-size:14px}
+  .orbit-shift{flex-wrap:nowrap}
+  .orbit-shift .phase-name{width:auto;min-width:70px;gap:6px}
+  #joint{margin-block:10px;gap:1px}
+}
+@media(max-height:650px){
+  .orbit-top{margin:6px auto}
+  .orbit-top>*{min-height:35px}
+  .orbits{gap:1px}
+  #joint{margin-block:4px}
+  .orbit-shift{padding-bottom:0}
+  #pattern{margin-top:3px}
+}

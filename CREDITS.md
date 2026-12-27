@@ -23,3 +23,5 @@ Mend the walk uses the same [Doors rules](https://github.com/Protonk/doors#doors
 The gap organ draws on Adam Hyland’s [strip coordinates and four eleven-room examples](https://github.com/Protonk/doors/blob/adc45c72050b4d7c3489455b19764b9b4ac70f46/docs/STRIP.md). Doorbells enumerates the remaining walks and computes its own intersections, samples and music.
 
 A choir of paths enumerates twelve-turn walks under Adam Hyland’s [Doors rules](https://github.com/Protonk/doors#doors). The conditional ensemble, projection onto pitches and interactive score are original to Doorbells.
+
+Bells in orbit uses the definition of compulsory turns in Adam Hyland’s [reversal study](https://github.com/Protonk/doors/blob/adc45c72050b4d7c3489455b19764b9b4ac70f46/docs/REVERSAL.md#what-pays-for-a-compulsory-turn). Doorbells pairs short legal walks and plays their simultaneous forced beats.

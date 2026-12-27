@@ -103,6 +103,12 @@ All 452 legal twelve-turn walks start in unison. Each beat projects the remainin
 
 Tap a gold ring to select one exit. Try the top middle exit, where twenty walks arrive in unison, then a corner, where only one arrives. Choose turns to make the choir share a longer opening. **One walk** samples a completion uniformly from the remaining words. **Start over** brings them all back. Run `node tests/choir.cjs` to check counts and scores.
 
+## [Bells in orbit](https://ragesoss.github.io/doorbells/listen.html#orbit)
+
+Choose two loop lengths. Each walk plays on the turns where the unused door would revisit a square. A shared forced beat adds a bell. Slide the pink loop forward to see if you can silence the bell. Try 10 × 15, then 7 × 11.
+
+If the lengths have greatest common divisor g, the counts repeat every g shifts. Within one joint cycle, two forced turns meet once if their shifted positions agree modulo g and never otherwise. The display counts pairs this way. The score advances the two clocks separately. Run `node tests/orbit.cjs` to compare the two methods for every shift.
+
 ## Sound
 
 Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.
