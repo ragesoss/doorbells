@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06091a">
 <title>The disappearing melody · Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="listen.css?v=16">
+<link rel="stylesheet" href="listen.css?v=17">
 </head>
 <body>
 <header>
@@ -28,6 +28,7 @@
         <a href="#orbit">Bells in orbit</a>
         <a href="#fold">Folded echoes</a>
         <a href="#last">One more bell?</a>
+        <a href="#clock">The crooked clock</a>
       </nav>
     </details>
     <a id="nextStudy" aria-label="Next study">›</a>
@@ -277,12 +278,33 @@
     </div>
     <p class="hint">If even one corner falls outside, the circle has to grow. Press Play to hear the walk.</p>
   </section>
+  <section id="clock" class="composition" hidden>
+    <h1>The crooked clock</h1>
+    <p class="cue">Press Play. Tap a phrase to jump to it. The room where it starts tells the lead how closely to follow the tune.</p>
+    <div class="compose-tools">
+      <select id="clockTune" aria-label="Tune"><option>Solventless Hop</option><option>Mode Collapse</option></select>
+      <button id="restartClock" aria-pressed="false">Restart each pass</button>
+    </div>
+    <div class="clock-board">
+      <div id="clockPath" role="group" aria-label="Choose a starting room"></div>
+      <div class="caption"><b class="low">Choice · close</b><b id="clockRead"></b><strong>Forced · loose</strong></div>
+      <div id="passes" aria-label="Starting room of each phrase"></div>
+      <div class="clock-controls">
+        <button id="clockMinus" aria-label="Start one room earlier">−</button>
+        <span>Start in room <b id="clockShift"></b></span>
+        <button id="clockPlus" aria-label="Start one room later">+</button>
+      </div>
+    </div>
+    <p id="clockRule" class="insight"></p>
+    <p id="clockCredit" class="tune-credit"></p>
+  </section>
 </main>
 <footer>
   <div class="transport">
     <button id="play" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12 6 20Z"/></svg><span>Play</span></button>
     <button id="rewind" title="Restart phrase" aria-label="Restart phrase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2v14H5zM19 5L8 12l11 7z"/></svg></button>
   </div>
+  <span id="concertState" hidden></span>
   <label class="world"><span>World</span><select id="world"></select></label>
   <label class="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><input id="volume" type="range" min="0" max="100" value="62" aria-label="Volume"></label>
   <button id="reset" title="Reset instrument" aria-label="Reset instrument"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 6"/></svg></button>
@@ -330,6 +352,14 @@
     <p>Choose None if all endings stay inside, Some if there are both kinds, or All if every ending forces a bigger circle. A square that just touches the circle fits. Every corner counts.</p>
     <p>The walk needs a free door out of room 16. That exit is outside the score. Two ways out after the same rooms count as one ending. After answering, choose an ending to see its turns in gold and hear whether the bell rings again.</p>
     <p>Inspired by Adam Hyland’s <a href="https://github.com/Protonk/doors/blob/main/docs/REVERSAL.md#being-right-staying-right-knowing" target="_blank" rel="noopener">Being right, staying right, knowing ↗</a>.</p>
+  </div>
+  <div id="clockHelp" hidden>
+    <h2>A tune with two extra bars</h2>
+    <p>Walk LLRLRRLL, one room per bar. Rooms 3 and 7 force a turn because the other door leads back to a visited square. After eight rooms the walk starts over.</p>
+    <p>Only the room at the beginning of each phrase steers the player. The number on each tile is that room. Tap a tile to start there. Gold asks for a loose, busy variation. Turquoise stays close to the tune. The thin lines divide bars.</p>
+    <p>Solventless Hop has phrases of 4, 4, 4 and 6 bars. Start in room 1 and the first pass samples rooms 1 and 5. The next samples 3 and 7. It takes four passes to return to the original starting room.</p>
+    <p>Restart each pass resets the walker. Try Mode Collapse, whose 32 bars already reset it. The synth can still vary a repeated phrase at the same setting.</p>
+    <p>These studies load the <a href="https://github.com/ragesoss/ambient-synth#composition-from-your-own-page" target="_blank" rel="noopener">ambient-synth composer ↗</a> on Play. The first download takes a few seconds. The tunes use their own tempo and band.</p>
   </div>
   <div id="mendHelp" hidden>
     <h2>A tune with a wrong turn</h2>
@@ -381,7 +411,7 @@
 </dialog>
 <script src="walk.js?v=4"></script>
 <script src="worlds.js?v=4"></script>
-<script src="ambient.js?v=7"></script>
+<script src="ambient.js?v=17"></script>
 <script src="sound.js?v=7"></script>
 <script src="recovery.js?v=8"></script>
 <script src="study-score.js?v=6"></script>
@@ -405,6 +435,9 @@
 <script src="loom.js?v=15"></script>
 <script src="last.js?v=16"></script>
 <script src="verdict.js?v=16"></script>
-<script src="listen.js?v=11"></script>
+<script src="concert.js?v=17"></script>
+<script src="crooked.js?v=17"></script>
+<script src="clock-study.js?v=17"></script>
+<script src="listen.js?v=17"></script>
 </body>
 </html>

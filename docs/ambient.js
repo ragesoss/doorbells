@@ -103,7 +103,7 @@ const Ambient=(()=>{
     parked={ctx,band,timer};
   }
 
-  async function prepare(ctx,active) {
+  async function prepare(ctx,active,required=false) {
     if (ready.has(ctx)) return ready.get(ctx);
     const online=location.protocol!=='file:' && ctx.audioWorklet && navigator.onLine!==false;
     if (online) {
@@ -121,9 +121,11 @@ const Ambient=(()=>{
         return synth;
       } catch (error) {
         if (!active()) return null;
+        if(required)throw error;
         console.warn('Using the local Doorbells samples.',error);
       } finally {clearTimeout(timer);}
     }
+    if(required)throw Error('Live sound unavailable');
     if (active()) {
       status('Loading local sounds…');
       await loadBank();

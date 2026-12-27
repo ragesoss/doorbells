@@ -536,3 +536,48 @@ summary::-webkit-details-marker{display:none}
   #answer{font-size:14px}
   #verdicts button{min-height:38px;font-size:14px}
 }
+
+/* Live composer studies */
+#concertState{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#error{z-index:5;left:50%;transform:translateX(-50%);width:min(90vw,620px);background:#151e38;border-radius:16px;padding:12px}
+.compose-tools,.clock-controls,#clockPath,#passes>div{display:flex;align-items:center;justify-content:center}
+.compose-tools{gap:10px;margin:18px auto;flex-wrap:wrap}
+.compose-tools>*{border:1px solid #465479;border-radius:25px;font-size:14px;padding:0 15px;background:#111b38}
+.compose-tools button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
+.insight,.tune-credit{font-size:14px;text-wrap:balance;margin:12px auto 0;color:#c2cdee}
+.tune-credit{font-size:13px;color:var(--dim)}
+.tune-credit a{color:#b2cdf5;text-underline-offset:3px}
+.clock-board{max-width:760px;margin:auto}
+#clockPath{gap:clamp(3px,2vw,24px);margin:20px auto}
+#clockPath button{min-width:0;width:clamp(31px,7vw,49px);aspect-ratio:1;min-height:0;border-radius:50%;font-weight:650}
+#clockPath button.cursor{outline:2px solid white;outline-offset:3px}
+.clock-board .close{color:#84ffec;background:#15414c}
+.clock-board .loose{color:#ffdc89;background:#523d32}
+.clock-board .caption{font-size:13px}
+#passes{display:grid;gap:6px;margin:12px auto}
+#passes>div{gap:5px}
+#passes span{font-size:13px;width:50px;color:var(--dim);text-align:left}
+#passes button{border-radius:9px;min-width:0;min-height:clamp(34px,6vh,52px);font-weight:620;background-image:linear-gradient(90deg,#ffffff1c var(--through),transparent var(--through)),linear-gradient(to right,#fff2 1px,transparent 1px);background-size:100% 100%,var(--cell) 100%}
+#passes button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+.clock-controls{gap:14px;font-size:14px;color:#d5def7}
+.clock-controls button{font-size:22px;background:#1c2c50;color:white}
+@media(max-width:580px){
+  .compose-tools{gap:6px;margin:12px auto}
+  .compose-tools>*{font-size:13px;padding-inline:10px}
+  .clock-board .caption{font-size:12px}
+  #clockRead{font-size:11px;max-width:110px}
+  #passes>div{gap:3px}
+  #passes span{font-size:12px;width:41px}
+  .insight,.tune-credit{font-size:12px;margin-top:8px}
+}
+@media(max-width:380px){
+  #clockPath{gap:4px}
+  .compose-tools>*{font-size:12px;padding-inline:7px}
+}
+@media(max-height:710px){
+  #clockPath{margin:10px auto 12px}
+  .compose-tools{margin-block:8px}
+  .compose-tools>*,.clock-controls button{min-height:35px}
+  #passes{gap:4px;margin-block:7px}
+  #passes button{min-height:32px}
+}

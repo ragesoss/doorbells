@@ -121,6 +121,12 @@ A bell marks each increase of the smallest enclosing disk. The walk pauses with 
 
 These 18 puzzles are about what you can know before the last room. The dashed squares show every possible remaining room across legal completions. Each walk has to leave room 16 through a free door. The exit itself is excluded from the disk, so alternate exits from an identical path count once. The score hides the unfinished part until you answer. Run `node tests/last.cjs` to verify each puzzle against the full census.
 
+## [The crooked clock](https://ragesoss.github.io/doorbells/listen.html#clock)
+
+One tune bar advances one room of LLRLRRLL. Each phrase samples its starting room. An ordinary choice sets fidelity to 0.94 and density to 0.5. A forced turn sets them to 0.24 and 0.68. The player uses the actual phrase lengths, pass indices and durations returned by ambient-synth.
+
+Solventless Hop runs 18 bars. Starting in room 1 gives a close pass and a loose one, alternating until the walker comes home in four passes. Compare Mode Collapse or restart the walk with each pass. Tap any tile to jump to its phrase.
+
 ## Sound
 
 Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.
@@ -129,9 +135,9 @@ The synth supplies dry voices. Doorbells schedules quieter repeats on the parts 
 
 ## Run locally
 
-Open [docs/index.html](docs/index.html) in a browser with its neighbouring files. The page works offline. No account, server, microphone or audio device configuration is needed.
+Open [docs/index.html](docs/index.html) in a browser with its neighbouring files. Free play and the first eleven studies work offline. The composer studies need the online site or a local server with internet access. No account, server, microphone or audio device configuration is needed.
 
-When opened as local files, when the browser lacks AudioWorklet or if the synth fails to load, both pages use the original Web Audio sample bank. Its notes have their own recorded tails, so the sound differs a little. The offline voices are in [tools/voices.orc](tools/voices.orc). To regenerate the included bank with Csound 6, Python 3, NumPy and SciPy, run `python3 tools/render.py`. The renderer writes files only.
+When opened as local files, when the browser lacks AudioWorklet or if the synth fails to load, free play and the first eleven studies use the original Web Audio sample bank. Its notes have their own recorded tails, so the sound differs a little. The offline voices are in [tools/voices.orc](tools/voices.orc). To regenerate the included bank with Csound 6, Python 3, NumPy and SciPy, run `python3 tools/render.py`. The renderer writes files only.
 
 Run `node tests/score.cjs` for the connection between geometry and sound. With Playwright, Chromium and WebKit installed, run `node tests/browser.cjs` for muted page checks and offline renders of all eight worlds.
 
@@ -146,3 +152,12 @@ node tests/play-pieces.cjs http://127.0.0.1:8000/listen.html
 ```
 
 The first check exercises all 29 voices, cancellation, fallback and live output before a silent sink. The other checks send each complete score to the synth’s offline worker in one call, then mix the result through Doorbells’ effects. This includes the 855-note Dub and Travellers example. Live playback uses the synth’s `open()` and `note()` directly.
+
+## Testing the composer studies
+
+The composer studies import [compose-1.js](https://github.com/ragesoss/ambient-synth#composition-from-your-own-page) and notes-1.js on Play. They use synthesized instruments. The original studies keep their separate audio clock. Browser checks run with a silent output. To test against a local ambient-synth build, append its `_site` directory to the last command.
+
+```sh
+node tests/composition.cjs
+node tests/compose.cjs http://127.0.0.1:8000/listen.html
+```

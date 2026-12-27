@@ -95,6 +95,10 @@ function selectPage() {
   const next=pieces[name]||null;
   if (session && next!==piece) stop();
   piece=next;
+  byId('error').hidden=true;
+  document.querySelector('.world').hidden=!!piece?.prepare;
+  byId('concertState').hidden=!piece?.prepare;
+  if(piece?.prepare) Concert.status('Composer');
   duet=name==='duet';
   for(const section of document.querySelectorAll('main section')) {
     section.hidden=byId(section.id+'Help').hidden=section.id!==name;
@@ -181,7 +185,17 @@ function stop() {
   cancelAnimationFrame(s.frame);
   Ambient.release(s);
   piece?.frame(-1);
+  if(piece?.prepare) Concert.status('Composer');
   for (const el of document.querySelectorAll('.sounding')) el.classList.remove('sounding');
+}
+function playbackError(s,error) {
+  if(s && s!==session)return;
+  stop();
+  byId('error').textContent=piece?.prepare
+    ? 'Composer unavailable. Check your connection and press Play to retry.'
+    : 'Sound couldn’t start. Press Play to retry.';
+  byId('error').hidden=false;
+  console.error(error);
 }
 async function start() {
   let s;
@@ -193,19 +207,27 @@ async function start() {
     play.setAttribute('aria-busy','true');
     await ctx.resume();
     if (s!==session) return;
-    const synth=await Ambient.prepare(ctx,()=>session===s);
+    const scene=piece;
+    if(scene?.prepare)Concert.status('Loading…');
+    const [synth,score]=await Promise.all([
+      Ambient.prepare(ctx,()=>session===s,!!scene?.prepare),
+      scene?.prepare?Concert.load(scene):null
+    ]);
     if (session!==s) return;
     s.band=new Ensemble(ctx,level(),synth);
     play.removeAttribute('aria-busy');
+    if(scene?.prepare){
+      scene.accept(score);
+      Ambient.status('Live · ambient-synth composer');
+      Concert.run(s,scene);
+      return;
+    }
     s.next=ctx.currentTime+Math.max(.065,(ctx.baseLatency||0)+.04);
     schedule(s);
     s.timer=setInterval(()=>schedule(s),28);
     show(s);
   } catch (error) {
-    if (!s || s===session) {
-      stop();byId('error').hidden=false;
-      console.error(error);
-    }
+    playbackError(s,error);
   }
 }
 
@@ -214,7 +236,10 @@ volume.oninput=()=>session?.band?.level(level());
 function restartPiece() {
   if (session) {stop();start();}
 }
-byId('rewind').onclick=restartPiece;
+byId('rewind').onclick=()=>{
+  if(piece?.prepare)Concert.seek(piece,0);
+  else restartPiece();
+};
 byId('reset').onclick=()=>{
   stop();world.value='home';
   if (piece) piece.reset();
