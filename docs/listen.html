@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06091a">
 <title>The disappearing melody · Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="listen.css?v=15">
+<link rel="stylesheet" href="listen.css?v=16">
 </head>
 <body>
 <header>
@@ -27,6 +27,7 @@
         <a href="#choir">A choir of paths</a>
         <a href="#orbit">Bells in orbit</a>
         <a href="#fold">Folded echoes</a>
+        <a href="#last">One more bell?</a>
       </nav>
     </details>
     <a id="nextStudy" aria-label="Next study">›</a>
@@ -253,6 +254,29 @@
     </div>
     <p class="hint">Gold dots remember the notes waiting to return. Copy the page address to share your tune.</p>
   </section>
+  <section id="last" hidden>
+    <h1>One more bell?</h1>
+    <p class="cue">A bell rings whenever the circle grows. Can the remaining rooms make it ring again?</p>
+    <div class="forecast-layout">
+      <svg id="forecast" role="img"></svg>
+      <div class="question">
+        <select id="problem" aria-label="Puzzle and rooms remaining"></select>
+        <div id="ringtimes" aria-hidden="true"></div>
+        <p id="legend"></p>
+        <p id="answer" role="status"></p>
+        <div id="verdicts">
+          <button value="never">None</button>
+          <button value="some">Some</button>
+          <button value="always">All</button>
+        </div>
+        <div id="solution" hidden>
+          <select id="ending" aria-label="Compare endings"></select>
+          <button id="nextLast">Next puzzle →</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint">If even one corner falls outside, the circle has to grow. Press Play to hear the walk.</p>
+  </section>
 </main>
 <footer>
   <div class="transport">
@@ -298,6 +322,14 @@
     <p>Draw across the columns. The bright bar shows your current note. The gold dot stays on the note already sent. Shuffle rewrites the drawing. Changing the number of notes starts a fresh walk.</p>
     <p>Arrow keys move between columns or change the pitch. The address saves the drawing and the backing switch. Changing World keeps the same scale steps.</p>
     <p>Adapted from Adam Hyland’s <a href="https://github.com/Protonk/doors/blob/main/docs/REVERSAL.md#timing-can-still-accumulate" target="_blank" rel="noopener">two-band walk ↗</a>.</p>
+  </div>
+  <div id="lastHelp" hidden>
+    <h2>Has the last bell rung?</h2>
+    <p>The blue circle is the smallest that fits every blue square. Each room plays a pluck. After the first room, a bell joins it whenever the circle grows. The question marks are the rooms still to come.</p>
+    <p>The white arrow shows the current heading. Each step turns left or right. You can’t revisit a square, including the entrance marked ×. The dashed squares show the union of all legal endings. A single ending might visit just a few of them.</p>
+    <p>Choose None if all endings stay inside, Some if there are both kinds, or All if every ending forces a bigger circle. A square that just touches the circle fits. Every corner counts.</p>
+    <p>The walk needs a free door out of room 16. That exit is outside the score. Two ways out after the same rooms count as one ending. After answering, choose an ending to see its turns in gold and hear whether the bell rings again.</p>
+    <p>Inspired by Adam Hyland’s <a href="https://github.com/Protonk/doors/blob/main/docs/REVERSAL.md#being-right-staying-right-knowing" target="_blank" rel="noopener">Being right, staying right, knowing ↗</a>.</p>
   </div>
   <div id="mendHelp" hidden>
     <h2>A tune with a wrong turn</h2>
@@ -371,6 +403,8 @@
 <script src="rings.js?v=14"></script>
 <script src="fold.js?v=15"></script>
 <script src="loom.js?v=15"></script>
+<script src="last.js?v=16"></script>
+<script src="verdict.js?v=16"></script>
 <script src="listen.js?v=11"></script>
 </body>
 </html>

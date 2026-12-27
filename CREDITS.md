@@ -27,3 +27,5 @@ A choir of paths enumerates twelve-turn walks under Adam Hyland’s [Doors rules
 Bells in orbit uses the definition of compulsory turns in Adam Hyland’s [reversal study](https://github.com/Protonk/doors/blob/adc45c72050b4d7c3489455b19764b9b4ac70f46/docs/REVERSAL.md#what-pays-for-a-compulsory-turn). Doorbells pairs short legal walks and plays their simultaneous forced beats.
 
 Folded echoes adapts the two-band construction and contact pairing in Adam Hyland’s [Timing can still accumulate](https://github.com/Protonk/doors/blob/adc45c72050b4d7c3489455b19764b9b4ac70f46/docs/REVERSAL.md#timing-can-still-accumulate). The pitch editor, arrangement and delayed replies are by Doorbells.
+
+One more bell? draws on Adam Hyland’s [Being right, staying right, knowing](https://github.com/Protonk/doors/blob/adc45c72050b4d7c3489455b19764b9b4ac70f46/docs/REVERSAL.md#being-right-staying-right-knowing). Doorbells selects partial walks, enumerates their legal endings and asks when the disk must, might or cannot grow again.

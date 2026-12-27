@@ -487,3 +487,52 @@ summary::-webkit-details-marker{display:none}
   .fold-board{margin-top:10px}
   #keysong{height:25vh}
 }
+
+/* One more bell? */
+.forecast-layout{display:flex;align-items:center;justify-content:center;gap:5%;margin:20px auto}
+#forecast{width:min(43%,53vh,490px);aspect-ratio:1}
+#forecast .known{stroke:#0a1837;stroke-width:.048;fill:#235d82}
+#forecast .maybe{stroke:#c3d7ff;stroke-width:.035;stroke-dasharray:.13 .1;fill:#c7e5ff0d}
+#forecast .futureRoom{fill:#ffbe525c;stroke:#ffc95b;stroke-width:.04}
+#forecast polyline,#forecast circle:not(#foreRunner){fill:none}
+#forecast .before{stroke:#82e5ff;stroke-width:.057}
+#forecast .after{stroke:#ffda83;stroke-width:.065}
+#forecast polyline{stroke-width:.095;stroke-linejoin:round;stroke-linecap:round}
+#forecast .trail{stroke:#a6fff6}
+#forecast .answerLine{stroke:var(--gold)}
+.question{width:min(48%,450px)}
+.question select,#solution button{background:#152447;border-radius:30px;font-size:15px;padding:0 13px;border:1px solid var(--line)}
+#ringtimes{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin-block:24px 10px}
+#ringtimes span{background:#101935;color:#b3c4ed;border-radius:6px;line-height:34px}
+#ringtimes .seen.ring{color:#8adfff;background:#20416a}
+#ringtimes .blank,#ringtimes .added.ring{color:var(--gold)}
+#ringtimes .added.ring{background:#5c4345}
+#ringtimes .now{outline:1px solid white}
+#legend{min-height:3em;margin:10px auto 16px;color:var(--dim);font-size:14px;text-wrap:balance}
+#answer{font-weight:580;color:var(--gold);margin:10px auto}
+#solution,#verdicts{display:flex;justify-content:center;gap:10px}
+#verdicts button{flex:1;background:#2b3f6b;font-weight:550}
+#verdicts button:hover{background:#456096}
+#solution #nextLast{background:var(--aqua);color:var(--bg)}
+@media(max-width:700px){
+  .forecast-layout{flex-direction:column;gap:2px;margin:8px auto}
+  #forecast{width:min(80vw,36vh)}
+  .question{width:min(100%,420px)}
+  #ringtimes{margin:10px auto}
+  #legend{font-size:13px;margin:5px auto}
+  #answer{font-size:15px;margin:7px auto}
+  .question select,#solution button{font-size:13px;min-height:38px;padding-inline:10px}
+  #last .cue{font-size:14px}
+}
+@media(max-height:700px){
+  #last .hint{display:none}
+  #ringtimes{margin-block:7px}
+  #ringtimes span{line-height:26px}
+  .forecast-layout{margin-block:3px}
+  #forecast{width:min(70vw,32vh)}
+}
+@media(max-height:650px) and (max-width:700px){
+  #forecast{width:29vh}
+  #answer{font-size:14px}
+  #verdicts button{min-height:38px;font-size:14px}
+}

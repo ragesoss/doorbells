@@ -115,6 +115,12 @@ Draw across the pitch columns. The walk plays one note at each gold bridge on it
 
 Each bridge is a contact across the middle of the walk where the earlier room blocks the later room’s unused door. At eight notes there are 60 rooms. The bridge delays range from 59 down to 3 steps, decreasing by 8. Other forced turns supply percussion in the optional backing. Run `node tests/fold.cjs` to check the contacts and the response to edits at every length.
 
+## [One more bell?](https://ragesoss.github.io/doorbells/listen.html#last)
+
+A bell marks each increase of the smallest enclosing disk. The walk pauses with one, two or three rooms left. Decide whether none, some or all of the legal endings will ring another bell. After choosing, switch between endings to see and hear why.
+
+These 18 puzzles are about what you can know before the last room. The dashed squares show every possible remaining room across legal completions. Each walk has to leave room 16 through a free door. The exit itself is excluded from the disk, so alternate exits from an identical path count once. The score hides the unfinished part until you answer. Run `node tests/last.cjs` to verify each puzzle against the full census.
+
 ## Sound
 
 Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.
