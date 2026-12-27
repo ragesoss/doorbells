@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06091a">
 <title>The disappearing melody · Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="listen.css?v=21">
+<link rel="stylesheet" href="listen.css?v=22">
 </head>
 <body>
 <header>
@@ -33,6 +33,7 @@
         <a href="#homeward">The band that couldn’t go home</a>
         <a href="#alibi">The banjo alibi</a>
         <a href="#waltz">The waltz remembers</a>
+        <a href="#lock">The last door</a>
       </nav>
     </details>
     <a id="nextStudy" aria-label="Next study">›</a>
@@ -415,6 +416,27 @@
     </div>
     <p class="tune-credit" id="forkCredit"></p>
   </section>
+  <section id="lock" class="composition" hidden>
+    <h1>The last door</h1>
+    <p class="cue" id="lockCue"></p>
+    <div class="lock-layout">
+      <div class="lock-face">
+        <svg id="lockDial" viewBox="-250 -250 500 500" role="img" aria-label="Music box dial. Rotate rings by dragging, or use the instrument buttons."></svg>
+      </div>
+      <div class="lock-right">
+        <div id="lockTabs" role="group" aria-label="Choose a combination lock">
+          <button>8 beats</button><button>12 beats</button><button>16 beats</button>
+        </div>
+        <div id="lockRack"></div>
+        <div id="lockStatus" aria-live="polite"></div>
+        <div class="lock-controls">
+          <button id="lockHint">Nudge</button>
+          <button id="lockWind">Wind up</button>
+        </div>
+      </div>
+    </div>
+    <p class="tune-credit" id="lockCredit"></p>
+  </section>
 </main>
 <footer>
   <div class="transport">
@@ -517,6 +539,13 @@
     <p>Try One dot at phrase 12 and Silent gap at phrase 9. The address follows your selected take. In Reunion the bands eventually agree on everything. Still apart keeps a memory of the split through the last bar.</p>
     <p>The first Play loads the online composer. These examples use fixed seeds. A new version of ambient-synth can change how they turn out.</p>
   </div>
+  <div id="lockHelp" hidden>
+    <h2>Open the music box</h2>
+    <p>Press Play. Each ring gives its player the melody on the beats marked by jewels. Drag a ring, tap it to advance one beat, or use the arrows by the instrument. Try to light every number exactly once. Hollow circles are empty. Coral circles have company.</p>
+    <p>Each little map is a Doors walk. A jewel marks a forced turn, where the other door would take you back into a room or the entrance. All the rings together have exactly as many jewels as beats. Filling the last gap also clears the last overlap.</p>
+    <p>Nudge takes one step toward a nearest solution. Wind up keeps going. Each lock has one solution up to rotating all the rings together. When it opens, the guitar comes in and the rings turn together once per lap, passing the tune around the band. Hold stops the automatic turns. Try moving any ring yourself. Scramble deals a fresh puzzle. The reset button restores the original one.</p>
+    <p>Each lock plays a different tune. The first Play loads ambient-synth online. Until the lock opens, a soft kalimba marks a jewel that falls on a rest. Afterward you hear the tune’s own rests.</p>
+  </div>
   <div id="mendHelp" hidden>
     <h2>A tune with a wrong turn</h2>
     <p>Start above the arrow, facing north. Each letter turns you left or right relative to your heading, then moves one square. The numbered squares show where you make each turn.</p>
@@ -591,7 +620,7 @@
 <script src="loom.js?v=15"></script>
 <script src="last.js?v=16"></script>
 <script src="verdict.js?v=16"></script>
-<script src="concert.js?v=17"></script>
+<script src="concert.js?v=22"></script>
 <script src="crooked.js?v=17"></script>
 <script src="clock-study.js?v=17"></script>
 <script src="fiddlers.js?v=21"></script>
@@ -602,6 +631,8 @@
 <script src="trade.js?v=20"></script>
 <script src="fork.js?v=21"></script>
 <script src="waltz.js?v=21"></script>
+<script src="lock.js?v=22"></script>
+<script src="escapement.js?v=22"></script>
 <script src="listen.js?v=17"></script>
 </body>
 </html>

@@ -151,6 +151,14 @@ Of 452 legal twelve-turn walks, 655 distinct unordered pairs share an exit and t
 
 Each column compares rooms, reported map positions, eight adjustable settings and all note events paired by their sound parameters. Tap to jump to that phrase. Difference removes matched notes before panning. With the release build, seed 7 reaches a shared map position with audible differences, 21 gives different positions with identical notes, 193 converges to the same state and 1 finishes apart. The controls open each example at a revealing phrase. Try [Silent gap](https://ragesoss.github.io/doorbells/listen.html#waltz/silent), [Reunion](https://ragesoss.github.io/doorbells/listen.html#waltz/reunion) or [Still apart](https://ragesoss.github.io/doorbells/listen.html#waltz/apart). Later versions of the composer may give different outcomes.
 
+## [The last door](https://ragesoss.github.io/doorbells/listen.html#lock)
+
+Three mechanical puzzles pass a tune among a band of soloists. Each ring is a legal Doors walk. The forced turns put jewels on the ring, and a jewel gives that instrument the lead for a beat. In [Solventless Hop](https://ragesoss.github.io/doorbells/listen.html#lock/hop), [Mode Collapse](https://ragesoss.github.io/doorbells/listen.html#lock/mode) and [Cognitive Surrender](https://ragesoss.github.io/doorbells/listen.html#lock/surrender) the rings together carry 8, 12 and 16 jewels respectively. Each has to land on a separate beat.
+
+The solver searches for exact covers by cyclic shifts. It fixes one ring and rejects any partial placement that puts two jewels together. Each puzzle has one cover up to common rotation. Nudge checks all equivalent orientations and minimizes the total number of single steps, in either direction. Wind up walks to the solution. Once the rings mesh, every common turn yields another complete arrangement. Hold fixes the current arrangement while the music continues.
+
+The composer supplies each instrument’s version of the written melody at full fidelity, including its own choice of octave and technique. A note belongs to the beat where it starts. A soft click keeps time and kalimba marks claimed rests while the lock is closed. When it opens, bells play the current chord and the full backing comes in. Live changes take effect on the next beat that has not yet been scheduled.
+
 ## Sound
 
 Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.
@@ -184,6 +192,7 @@ The composer studies import [compose-1.js](https://github.com/ragesoss/ambient-s
 ```sh
 node tests/composition.cjs
 node tests/alibi.cjs
+node tests/lock.cjs
 node tests/trade.cjs http://127.0.0.1:8000/listen.html
 node tests/compose.cjs http://127.0.0.1:8000/listen.html
 ```

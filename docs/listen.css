@@ -808,3 +808,146 @@ summary::-webkit-details-marker{display:none}
   #waltz .compose-tools{margin-block:4px}
   #forkReading,#forkTip{font-size:11px}
 }
+
+/* The last door */
+#lock{max-width:1040px}
+#lock h1{font-size:clamp(32px,6vh,62px);margin-bottom:8px;color:#fff0ca;font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em}
+#lockCue{max-width:560px}
+.lock-layout,.lock-controls,#lockTabs,#lockRack>div{display:flex;align-items:center;justify-content:center}
+.lock-layout{gap:5%;margin:10px auto 0}
+.lock-face{width:min(51%,58vh,530px);position:relative}
+#lockDial{width:100%;aspect-ratio:1;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 7px 15px #020411b0)}
+#lockDial.turning{cursor:grabbing}
+.lock-label .shaft{stroke:var(--lamp);stroke-width:3;opacity:.38}
+.lock-label.empty .shaft{stroke-dasharray:3 6;stroke-width:2}
+.lock-label.crowded .shaft{stroke-width:5;opacity:.76}
+.lock-label circle{fill:var(--lamp)}
+.lock-label text{fill:#0a0d21;font-size:19px;font-weight:680}
+.lock-label.empty circle{fill:none;stroke:var(--lamp);stroke-width:1.6}
+.lock-label.empty text{fill:#bac1d2}
+.lock-label.crowded circle{stroke:#ffdfc4;stroke-width:1.5}
+.lock-label.now circle{fill:white;stroke:#fffceb;stroke-width:3}
+.lock-label.now text{fill:#090f27}
+.lock-rotor{transition:transform .19s cubic-bezier(.24,.75,.42,1.16)}
+.lock-stone{filter:drop-shadow(0 0 5px currentColor)}
+#lockMeter{font:600 22px Georgia,serif;fill:#fff0ca}
+#lockArm{filter:drop-shadow(0 0 4px #ffe4a3)}
+#lockSun{opacity:0}
+.unlatched #lockSun{opacity:1;filter:drop-shadow(0 0 7px #ffb324);animation:shine 18s linear infinite}
+.unlatched #lockDial{filter:drop-shadow(0 0 18px #d1a25e36)}
+.unlatched #lockKey,.unlatched #lockMeter{visibility:hidden}
+@keyframes shine{to{transform:rotate(360deg)}}
+.lock-right{width:min(43%,410px)}
+#lockTabs{border-radius:25px;border:1px solid #9b95b044;background:#060d228c;padding:3px;gap:3px}
+#lockTabs button{font-size:14px;flex:1;min-height:38px;color:#bdc9e9}
+#lockTabs button[aria-pressed=true]{background:#34415e;color:#fff0cc;font-weight:600}
+#lockTabs button.complete:after{content:'✦';font-size:12px;color:#ffda83;margin-left:5px}
+#lockTabs button{display:flex;justify-content:center;align-items:center}
+#lockRack{margin:18px 0}
+#lockRack>div{position:relative;gap:12px;min-height:clamp(54px,8vh,68px);border-bottom:1px solid var(--line);color:var(--stone)}
+#lockRack>div:last-child{border:0}
+#lockRack>div.sings:before{content:"";position:absolute;inset:5px 0;background:linear-gradient(90deg,transparent,var(--stone),transparent);opacity:.13;pointer-events:none}
+#lockRack button{border:1px solid #819bcc32;background:#13203b;z-index:1}
+#lockRack button:hover{border-color:currentColor}
+#lockRack button:active{background:#425071}
+#lockRack button svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#lockRack>div>svg{height:39px;width:40px}
+#lockRack span{text-align:left;font-size:16px;width:88px;font-weight:580}
+.lock-strip{display:flex;gap:3px;align-items:center;flex:1;height:24px}
+.lock-strip i{height:5px;border-radius:3px;flex:1;background:#445479}
+.lock-strip .lit{height:18px;background:currentColor}
+.lock-strip .now{box-shadow:0 0 0 1px white}
+#lockStatus{color:#c5ceed;font-size:15px;min-height:1.5em;font-variant-numeric:tabular-nums}
+.unlatched #lockStatus{color:var(--gold)}
+.lock-controls{gap:10px;margin-top:13px}
+.lock-controls button{font-size:15px;font-weight:570;width:120px;border:1px solid #8398ba73}
+#lockWind{background:#ffdb91;color:#100e21}
+#lockWind:hover{background:#ffedbe}
+#lockCredit{margin-top:7px}
+@media(max-height:735px){
+  #lockRack{margin-block:10px}
+  #lockTabs button{min-height:35px}
+  .lock-layout{margin-top:5px}
+}
+@media(max-width:940px){
+  #lockRack>div{gap:8px}
+  #lockRack>div>svg{width:30px}
+  #lockRack span{width:76px;font-size:14px}
+  .lock-strip{gap:2px}
+}
+@media(max-width:750px) and (min-height:730px),(max-width:630px){
+  .lock-layout{flex-direction:column;gap:4px}
+  .lock-face{width:min(90vw,37vh)}
+  .lock-right{width:min(100%,390px)}
+  #lock h1{font-size:31px;margin-bottom:4px}
+  #lockCue{font-size:14px}
+  #lockTabs{padding:2px}
+  #lockTabs button{min-height:31px;font-size:13px}
+  #lockRack{margin:6px auto}
+  #lockRack>div{min-height:44px}
+  #lockRack>div>svg{height:30px}
+  #lockRack button{min-width:37px;min-height:37px}
+  #lockRack button svg{width:17px}
+  #lockStatus{font-size:14px}
+  .lock-controls{margin-top:6px}
+  .lock-controls button{min-height:38px;font-size:14px}
+  #lockCredit{font-size:12px}
+}
+@media(max-width:630px) and (max-height:700px){
+  #lock h1{font-size:25px}
+  #lockCue{font-size:12px}
+  .lock-face{width:32vh}
+  #lockRack>div{min-height:38px;gap:6px}
+  #lockRack button{min-width:32px;min-height:32px}
+  #lockRack>div>svg{width:23px;height:25px}
+  #lockTabs button{min-height:27px}
+  .lock-controls button{min-height:32px}
+  #lockRack{margin-block:3px}
+  .lock-layout{margin:0;gap:1px}
+}
+@media(prefers-reduced-motion:reduce){
+  .lock-rotor{transition:none}
+  .unlatched #lockSun{animation:none}
+}
+
+@keyframes lock-pulse{
+  0%{filter:drop-shadow(0 0 8px white) brightness(1.8)}
+  100%{filter:drop-shadow(0 0 5px currentColor)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .lock-stone.chiming{animation:lock-pulse .32s ease-out}
+}
+@media(min-width:631px) and (max-width:780px) and (max-height:729px){
+  .lock-layout{gap:2%}
+  .lock-right{width:50%}
+  .lock-face{width:min(48%,57vh)}
+  #lockRack button{min-width:37px;min-height:37px}
+  #lockRack>div{gap:7px;min-height:44px}
+  #lockRack>div>svg{width:24px}
+}
+@media(max-width:750px) and (min-height:701px) and (max-height:849px){
+  .lock-face{width:min(88vw,33vh)}
+  #lockRack>div{min-height:41px}
+  .lock-layout{margin-top:4px}
+}
+@media(max-width:630px) and (max-height:700px){
+  .lock-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;margin:auto;max-width:360px}
+  .lock-right{display:contents}
+  .lock-face{grid-column:1/-1;width:34vh;transform:translateX(-31px)}
+  #lockTabs{position:absolute;right:0;top:17vh;transform:translateY(-50%);flex-direction:column;border-radius:15px}
+  #lockTabs button{font-size:11px;min-height:36px;width:62px}
+  #lockTabs button.complete:after{margin-left:2px}
+  #lockRack{grid-column:1/-1;width:100%}
+  .lock-layout{position:relative}
+  #lockStatus{font-size:11px;line-height:1.2;min-height:0}
+  .lock-controls{margin:0;width:100%;gap:3px}
+  .lock-controls button{font-size:12px;min-width:69px;width:50%}
+  #lockCredit{font-size:11px;margin-top:3px}
+}
+@media(max-width:630px) and (max-height:610px){
+  #lock h1{margin-bottom:1px;font-size:23px}
+  #lockRack>div{min-height:34px}
+  #lockRack{margin-block:2px}
+  .lock-face{width:31vh}
+  #lockTabs{top:15.5vh}
+}

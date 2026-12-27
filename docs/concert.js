@@ -27,10 +27,16 @@ const Concert=(()=>{
     const ctx=s.ctx,synth=s.band.synth;
     synth.output.connect(s.band.limit);
     let list,index,k,at,queue;
+    // A live instrument chooses the next beat once, as it enters the
+    // scheduling window. Never replace a partially scheduled beat.
+    function enqueue(){
+      const clip=scene.playBeat?scene.playBeat(list[index],index):list[index];
+      queue.push({index,at,clip});
+    }
     function fill() {
       const now=ctx.currentTime;
       while(at<now+.24) {
-        const {duration,events}=list[index];
+        const {duration,events}=queue.at(-1).clip;
         const batch=[];
         while(k<events.length && at+events[k].start<now+.24){
           const e=events[k++],start=at+e.start;
@@ -40,7 +46,7 @@ const Concert=(()=>{
         if(at+duration>=now+.24)break;
         at+=duration;k=0;
         index=(index+1)%list.length;
-        queue.push({index,at});
+        enqueue();
       }
     }
     function tick(){
@@ -56,16 +62,16 @@ const Concert=(()=>{
       const second=Math.floor(elapsed);
       if(second!==s.second || scene.index!==s.current){
         s.current=scene.index;s.second=second;
-        status('0:'+String(second).padStart(2,'0')+' / '+Number(list[scene.index].duration.toFixed(1))+' s');
+        status(queue[0].clip.caption||'0:'+String(second).padStart(2,'0')+' / '+Number(list[scene.index].duration.toFixed(1))+' s');
       }
-      scene.frame(scene.index,elapsed,motion.matches);
+      scene.frame(scene.index,elapsed,motion.matches,queue[0].clip);
       s.frame=requestAnimationFrame(frame);
     }
     s.go=i=>{
       if(list)synth.stop();
       list=scene.list(); index=i; k=0;
       at=ctx.currentTime+Math.max(.08,(ctx.baseLatency||0)+.04);
-      queue=[{index,at}];
+      queue=[];enqueue();
       fill();
     };
     s.go(scene.index);

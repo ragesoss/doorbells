@@ -153,6 +153,7 @@ async function check(engine,width,height){
     await p.waitForFunction(()=>piece===pieces.waltz && piece.index===8);
     assert(await p.evaluate(()=>!session));
     console.log(engine.name(),'Waltz and fiddler passed');
+    await require('./music-box.cjs')(p,ready);
     assert.deepEqual(errors,[]);
   }finally{await browser.close();}
 }
