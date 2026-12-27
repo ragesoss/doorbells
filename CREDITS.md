@@ -31,3 +31,5 @@ Folded echoes adapts the two-band construction and contact pairing in Adam Hylan
 One more bell? draws on Adam Hyland’s [Being right, staying right, knowing](https://github.com/Protonk/doors/blob/adc45c72050b4d7c3489455b19764b9b4ac70f46/docs/REVERSAL.md#being-right-staying-right-knowing). Doorbells selects partial walks, enumerates their legal endings and asks when the disk must, might or cannot grow again.
 
 The crooked clock uses **Solventless Hop** and **Mode Collapse**, composed by Sage Ross and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [ambient-synth composer](https://github.com/ragesoss/ambient-synth#composition-from-your-own-page) varies the lead and supplies the band. Doorbells chooses the variation from the forced turns of an eight-room Doors walk.
+
+The invisible fiddler adapts the six-bit Doors walk credited above and plays two variations of **Mode Collapse**, composed by Sage Ross and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Both performances use ambient-synth’s Evolve and phrase functions.

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06091a">
 <title>The disappearing melody · Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="listen.css?v=17">
+<link rel="stylesheet" href="listen.css?v=18">
 </head>
 <body>
 <header>
@@ -29,6 +29,7 @@
         <a href="#fold">Folded echoes</a>
         <a href="#last">One more bell?</a>
         <a href="#clock">The crooked clock</a>
+        <a href="#fiddler">The invisible fiddler</a>
       </nav>
     </details>
     <a id="nextStudy" aria-label="Next study">›</a>
@@ -298,6 +299,30 @@
     <p id="clockRule" class="insight"></p>
     <p id="clockCredit" class="tune-credit"></p>
   </section>
+  <section id="fiddler" class="composition" hidden>
+    <h1>The invisible fiddler</h1>
+    <p class="cue">Two fiddlers, one dot on the map. Can you hear which phrases disagree?</p>
+    <div class="bows-layout">
+      <div class="bow-plot">
+        <div id="bowCaption"></div>
+        <svg id="bowMap" viewBox="0 0 320 200" role="img" aria-label="The two players share every point on the energy and brightness map"></svg>
+        <div id="bowPoint"></div>
+      </div>
+      <div class="bow-editor">
+        <div class="caption"><b class="left">Left ear</b><small>0 · close</small><strong>1 · loose</strong></div>
+        <div id="bowL" class="bits" role="group" aria-label="Left ear message"></div>
+        <div class="caption"><b class="right">Right ear</b></div>
+        <div id="bowR" class="bits" role="group" aria-label="Right ear message"></div>
+        <div id="bowLine" role="group" aria-label="Jump to phrase"></div>
+        <p id="bowReport" class="insight"></p>
+      </div>
+    </div>
+    <div class="compose-tools">
+      <button id="bowMatch">Match both</button>
+      <button id="bowSolo" aria-pressed="false">Difference</button>
+    </div>
+    <p id="bowCredit" class="tune-credit"></p>
+  </section>
 </main>
 <footer>
   <div class="transport">
@@ -360,6 +385,13 @@
     <p>Solventless Hop has phrases of 4, 4, 4 and 6 bars. Start in room 1 and the first pass samples rooms 1 and 5. The next samples 3 and 7. It takes four passes to return to the original starting room.</p>
     <p>Restart each pass resets the walker. Try Mode Collapse, whose 32 bars already reset it. The synth can still vary a repeated phrase at the same setting.</p>
     <p>These studies load the <a href="https://github.com/ragesoss/ambient-synth#composition-from-your-own-page" target="_blank" rel="noopener">ambient-synth composer ↗</a> on Play. The first download takes a few seconds. The tunes use their own tempo and band.</p>
+  </div>
+  <div id="fiddlerHelp" hidden>
+    <h2>One trail, 64 messages</h2>
+    <p>Put on headphones. Each row is a six-bit message from <a href="#melody" onclick="this.closest('dialog').close()">the first study</a>. Tap a bit to change the corresponding phrase. A 0 stays close to the tune. A 1 invites more improvisation and more notes. All 64 versions share an opening and an ending.</p>
+    <p>In Doors, the smallest circle around the rooms grows exactly the same way for all 64 walks. Its radius sets eight targets for the band. Evolve follows those targets with the same dice for both players. It ignores the two controls that vary the fiddle, so the dots coincide at every step.</p>
+    <p>Try Match both, then Difference. You should hear silence. Flip one bit to hear only the notes that differ in that phrase. The band and every pair of matching lead notes drop out. The numbers below the messages let you jump between phrases.</p>
+    <p>Play loads the ambient-synth composer over the network. The first download takes a few seconds.</p>
   </div>
   <div id="mendHelp" hidden>
     <h2>A tune with a wrong turn</h2>
@@ -438,6 +470,8 @@
 <script src="concert.js?v=17"></script>
 <script src="crooked.js?v=17"></script>
 <script src="clock-study.js?v=17"></script>
+<script src="fiddlers.js?v=18"></script>
+<script src="bows.js?v=18"></script>
 <script src="listen.js?v=17"></script>
 </body>
 </html>

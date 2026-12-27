@@ -127,6 +127,12 @@ One tune bar advances one room of LLRLRRLL. Each phrase samples its starting roo
 
 Solventless Hop runs 18 bars. Starting in room 1 gives a close pass and a loose one, alternating until the walker comes home in four passes. Compare Mode Collapse or restart the walk with each pass. Tap any tile to jump to its phrase.
 
+## [The invisible fiddler](https://ragesoss.github.io/doorbells/listen.html#fiddler)
+
+In *Mode Collapse*, two fiddlers share the same band and the same Evolve trajectory. A message from the six-bit recovery study selects closer or looser playing in each of the six middle phrases. The first and last phrases are fixed. Changing a bit jumps to its phrase.
+
+Eight samples of the common enclosing radius set the targets for Evolve. The two settings outside its map are melody fidelity and density. At every step Doorbells checks that all other state agrees before reusing the two possible performances for all 64 messages. Difference removes the accompaniment and pairs matching melody events one for one, comparing sound parameters before panning. Try matching both messages, then changing just one bit.
+
 ## Sound
 
 Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.
