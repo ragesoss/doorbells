@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06091a">
 <title>The disappearing melody · Doorbells</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="listen.css?v=18">
+<link rel="stylesheet" href="listen.css?v=19">
 </head>
 <body>
 <header>
@@ -30,6 +30,7 @@
         <a href="#last">One more bell?</a>
         <a href="#clock">The crooked clock</a>
         <a href="#fiddler">The invisible fiddler</a>
+        <a href="#homeward">The band that couldn’t go home</a>
       </nav>
     </details>
     <a id="nextStudy" aria-label="Next study">›</a>
@@ -323,6 +324,44 @@
     </div>
     <p id="bowCredit" class="tune-credit"></p>
   </section>
+  <section id="homeward" class="composition" hidden>
+    <h1>The band that couldn’t go home</h1>
+    <p class="cue">Undo restores the band you saved. Retrace asks it to find its own way back.</p>
+    <div class="return-layout">
+      <div class="return-plot">
+        <svg id="homeMap" viewBox="0 0 300 300" role="img" aria-label="Doors targets and the outward and return paths in energy and brightness"></svg>
+        <small>Brightness ↑ &nbsp; · &nbsp; Energy →</small>
+      </div>
+      <div class="return-panel">
+        <div class="compose-tools">
+          <select id="homePath" aria-label="Doors walk"></select>
+          <select id="homePull" aria-label="Evolve pull">
+            <option value=".5">Pull ½</option><option value="1">Pull 1</option><option value="0">Pull 0</option>
+          </select>
+          <select id="homeDice" aria-label="Seed for the walk">
+            <option value="1">Dice 1</option><option value="2">Dice 2</option><option value="3">Dice 3</option><option value="4">Dice 4</option>
+          </select>
+        </div>
+        <div class="which-room">
+          <button id="homeStart">Home</button>
+          <input id="homeRange" type="range" aria-label="Room for comparison" min="0" max="60" value="0">
+          <button id="homeTurn">Turn</button>
+        </div>
+        <b id="homeRoom"></b>
+        <div id="homeTarget"></div>
+        <div class="return-stats">
+          <span><b id="homeGap"></b>Map distance</span>
+          <button id="homeInspect" aria-haspopup="dialog" disabled><b id="homeCount"></b>Settings changed</button>
+        </div>
+        <div class="return-bands" role="group" aria-label="Which band to hear">
+          <button id="homeUndo">Undo</button>
+          <button id="homeBack">Retrace</button>
+        </div>
+        <div id="homeVoices"></div>
+      </div>
+    </div>
+    <p id="homeCredit" class="tune-credit"></p>
+  </section>
 </main>
 <footer>
   <div class="transport">
@@ -335,6 +374,15 @@
   <button id="reset" title="Reset instrument" aria-label="Reset instrument"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 6"/></svg></button>
 </footer>
 <p id="error" hidden role="alert">Sound couldn’t start. Press Play to retry.</p>
+<dialog id="homeDetails" aria-labelledby="homeHeading">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2 id="homeHeading"></h2>
+  <table>
+    <thead><tr><th>Setting</th><th>Undo</th><th>Retrace</th></tr></thead>
+    <tbody id="homeDiff"></tbody>
+  </table>
+  <p>Instrument names include their level. A different instrument and level in the same part count as one change. Some changes affect a part that sits out these four bars.</p>
+</dialog>
 <dialog id="about">
   <p id="engine" role="status">Sound loads on Play</p>
   <form method="dialog"><button aria-label="Close">×</button></form>
@@ -391,6 +439,14 @@
     <p>Put on headphones. Each row is a six-bit message from <a href="#melody" onclick="this.closest('dialog').close()">the first study</a>. Tap a bit to change the corresponding phrase. A 0 stays close to the tune. A 1 invites more improvisation and more notes. All 64 versions share an opening and an ending.</p>
     <p>In Doors, the smallest circle around the rooms grows exactly the same way for all 64 walks. Its radius sets eight targets for the band. Evolve follows those targets with the same dice for both players. It ignores the two controls that vary the fiddle, so the dots coincide at every step.</p>
     <p>Try Match both, then Difference. You should hear silence. Flip one bit to hear only the notes that differ in that phrase. The band and every pair of matching lead notes drop out. The numbers below the messages let you jump between phrases.</p>
+    <p>Play loads the ambient-synth composer over the network. The first download takes a few seconds.</p>
+  </div>
+  <div id="homewardHelp" hidden>
+    <h2>Can you undo a walk?</h2>
+    <p>Each of the Doors Dozen walks visits 61 rooms. Move right to ask the band for more energy, up for more brightness. The dashed line shows the requests. Evolve can adjust two settings at each door.</p>
+    <p><b class="low">Undo</b> plays a state saved on the way out. <strong>Retrace</strong> plays the state reached by following the same targets back, rolling the same dice again at each door. Both play the opening four bars of the tune. Tap either band to hear it right away.</p>
+    <p>Slide to a room. The square marks its target. The dots show where the two bands actually landed. Compare their distance on the map with how many settings differ, including changes to a voice or its level. Tap the count to compare settings. Try Turn, where the two paths meet, then Home.</p>
+    <p>Pull 1 gives each change eight chances to get close to the target. Pull 0 takes the first roll. Pick another set of dice and come back to Dice 1 to repeat the experiment.</p>
     <p>Play loads the ambient-synth composer over the network. The first download takes a few seconds.</p>
   </div>
   <div id="mendHelp" hidden>
@@ -472,6 +528,8 @@
 <script src="clock-study.js?v=17"></script>
 <script src="fiddlers.js?v=18"></script>
 <script src="bows.js?v=18"></script>
+<script src="retrace.js?v=19"></script>
+<script src="homeward.js?v=19"></script>
 <script src="listen.js?v=17"></script>
 </body>
 </html>

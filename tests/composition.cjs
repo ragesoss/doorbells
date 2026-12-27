@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
-const code=['recovery','ear','contacts','crooked','fiddlers'].map(name=>fs.readFileSync(path.join(__dirname,'../docs',name+'.js'),'utf8')).join('\n');
+const code=['recovery','ear','contacts','crooked','fiddlers','dozen','concert','retrace'].map(name=>fs.readFileSync(path.join(__dirname,'../docs',name+'.js'),'utf8')).join('\n');
 vm.runInNewContext(code+`
 for(const [name,bars] of Object.entries(Crooked.fallback)){
   for (let shift=0;shift<8;shift++) for(const restart of [false,true]){
@@ -33,6 +33,38 @@ assert.equal(delta.different,1);
 assert.equal(delta.events[0].pan,-1);
 assert.equal(Fiddlers.mix(left,left,true).events.length,0);
 assert.equal(Fiddlers.mix(left,right,false).events.length,4);
-`,{assert});
+(async()=>{
+  const origin={energy:.306,brightness:.634};
+  for(const walk of Dozen.walks){
+    const log=[];
+    const api={
+      settings:[],preset:async()=>({locks:['volume'],n:0}),position:async()=>origin,
+      async evolve(state,options){
+        log.push(options);
+        assert(options.locks.includes('harmony.loop') && options.locks.includes('melody.style'));
+        return {state:{...state,n:state.n+1},position:options.target};
+      }
+    };
+    const journey=await Retrace.travel(api,walk,1,.5,()=>true);
+    assert.equal(log.length,120);
+    assert.equal(journey.back[60],journey.out[60]);
+    assert.deepEqual(journey.path[0],origin);
+    for(let i=0;i<=60;i++){
+      const point=journey.path[i];
+      assert(Object.values(point).every(v=>v>=0 && v<=1));
+      assert.equal(journey.out[i].state.n,i);
+      assert.equal(journey.back[i].state.n,120-i);
+      if(!i)continue;
+      const from=journey.path[i-1];
+      assert(Math.abs(Math.hypot(point.energy-from.energy,point.brightness-from.brightness)-.034)<1e-12);
+      assert.equal(log[i-1].target,point);
+      assert.equal(log[120-i].target,from);
+      assert.equal(log[i-1].seed,log[120-i].seed);
+    }
+    assert.equal(await Retrace.travel(api,walk,2,0,()=>false),null);
+    assert.equal(log.length,120);
+  }
+})()
+`,{assert}).then(()=>console.log('Targets, seeds and stored states verified for all twelve walks'));
 console.log('Both clocks, continuous and restarting, verified at all eight offsets');
 console.log('64 messages and one-for-one difference verified');

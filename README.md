@@ -133,6 +133,12 @@ In *Mode Collapse*, two fiddlers share the same band and the same Evolve traject
 
 Eight samples of the common enclosing radius set the targets for Evolve. The two settings outside its map are melody fidelity and density. At every step Doorbells checks that all other state agrees before reusing the two possible performances for all 64 messages. Difference removes the accompaniment and pairs matching melody events one for one, comparing sound parameters before panning. Try matching both messages, then changing just one bit.
 
+## [The band that couldn’t go home](https://ragesoss.github.io/doorbells/listen.html#homeward)
+
+Each of the Doors Dozen paths becomes a trail of 61 targets on ambient-synth’s energy and brightness map. The first target is the position of *Solventless Hop*. Each step moves the target 0.034 along one axis. Evolve changes up to two settings per step. The tune, key, tempo and lead instrument stay fixed. The band turns around and aims for the same targets in reverse order, using the same seed for each edge in both directions.
+
+Slide to a room to hear the saved outward state (Undo) and the newly evolved return state (Retrace) alternate. Each plays the same four bars at full fidelity with the same phrase seed. The display compares Euclidean distance on the map and the number of changed settings among the 13 free to evolve. Tap the count to compare the settings. Try the turnaround, where the states coincide. With pull zero the target has no influence, so changing paths with the same dice gives the same performances. Changing the composer version may change the results.
+
 ## Sound
 
 Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.

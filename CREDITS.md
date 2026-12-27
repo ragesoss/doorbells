@@ -33,3 +33,5 @@ One more bell? draws on Adam Hyland’s [Being right, staying right, knowing](ht
 The crooked clock uses **Solventless Hop** and **Mode Collapse**, composed by Sage Ross and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [ambient-synth composer](https://github.com/ragesoss/ambient-synth#composition-from-your-own-page) varies the lead and supplies the band. Doorbells chooses the variation from the forced turns of an eight-room Doors walk.
 
 The invisible fiddler adapts the six-bit Doors walk credited above and plays two variations of **Mode Collapse**, composed by Sage Ross and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Both performances use ambient-synth’s Evolve and phrase functions.
+
+The band that couldn’t go home uses Adam Hyland’s Doors Dozen walks and **Solventless Hop**, composed by Sage Ross and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The arrangements follow the outward and return paths using ambient-synth’s Evolve.
