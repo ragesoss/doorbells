@@ -218,7 +218,7 @@ async function start() {
     play.removeAttribute('aria-busy');
     if(scene?.prepare){
       scene.accept(score);
-      Ambient.status('Live · ambient-synth composer');
+      Ambient.status('Live · Mode Collapse synth');
       Concert.run(s,scene);
       return;
     }

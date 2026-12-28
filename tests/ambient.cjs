@@ -4,7 +4,7 @@ const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const root=process.argv[2];
 if (!root) throw Error('Supply the URL of a served Doorbells directory');
-const endpoint='https://ragesoss.github.io/ambient-synth/notes-1.js';
+const endpoint='https://ragesoss.github.io/mode-collapse/notes-1.js';
 
 async function check(engine) {
   const browser=await engine.launch({args:engine===chromium?['--mute-audio']:[]});
@@ -59,7 +59,7 @@ async function check(engine) {
     assert(!requests.includes(endpoint));
     await p.click('#play');
     await p.waitForFunction(()=>session?.band?.world,null,{timeout:18000});
-    assert.equal(await p.textContent('#engine'),'Live · ambient-synth');
+    assert.equal(await p.textContent('#engine'),'Live · Mode Collapse synth');
     assert(requests.includes(endpoint));
     const measured=await p.evaluate(async()=>{
       const api=await import(Ambient.url);

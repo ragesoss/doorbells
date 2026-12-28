@@ -3,7 +3,7 @@
 // colour and relative gain. No recorded instruments are needed.
 'use strict';
 const Ambient=(()=>{
-  const url='https://ragesoss.github.io/ambient-synth/notes-1.js';
+  const url='https://ragesoss.github.io/mode-collapse/notes-1.js';
   // Doorbells name -> [notes-1 voice, nominal seconds, brightness, gain trim]
   const patches={
     warm:['Warm',9,.87,1.36], sub:['Sub',9,.4,1.5],
@@ -66,7 +66,7 @@ const Ambient=(()=>{
     for (const [id,[voice]] of Object.entries(patches)) {
       const item=api.voices.find(v=>v.name===voice);
       if (!item || item.recorded || item.pitched===unpitched.has(id))
-        throw Error('Incompatible ambient-synth voice '+voice);
+        throw Error('Incompatible Mode Collapse synth voice '+voice);
     }
     if (ctx.state==='closed') return null;
     return api.open(ctx);
@@ -108,7 +108,7 @@ const Ambient=(()=>{
     const online=location.protocol!=='file:' && ctx.audioWorklet && navigator.onLine!==false;
     if (online) {
       let timer;
-      status('Loading ambient-synth…');
+      status('Loading the Mode Collapse synth…');
       try {
         const timeout=new Promise((_,reject)=>{
           timer=setTimeout(()=>reject(Error('Ambient synth timed out')),10000);
@@ -116,7 +116,7 @@ const Ambient=(()=>{
         const synth=await Promise.race([open(ctx),timeout]);
         if (active() && synth) {
           ready.set(ctx,synth);
-          status('Live · ambient-synth');
+          status('Live · Mode Collapse synth');
         }
         return synth;
       } catch (error) {

@@ -123,7 +123,7 @@ These 18 puzzles are about what you can know before the last room. The dashed sq
 
 ## [The crooked clock](https://ragesoss.github.io/doorbells/listen.html#clock)
 
-One tune bar advances one room of LLRLRRLL. Each phrase samples its starting room. An ordinary choice sets fidelity to 0.94 and density to 0.5. A forced turn sets them to 0.24 and 0.68. The player uses the actual phrase lengths, pass indices and durations returned by ambient-synth.
+One tune bar advances one room of LLRLRRLL. Each phrase samples its starting room. An ordinary choice sets fidelity to 0.94 and density to 0.5. A forced turn sets them to 0.24 and 0.68. The player uses the actual phrase lengths, pass indices and durations returned by the Mode Collapse synth.
 
 Solventless Hop runs 18 bars. Starting in room 1 gives a close pass and a loose one, alternating until the walker comes home in four passes. Compare Mode Collapse or restart the walk with each pass. Tap any tile to jump to its phrase.
 
@@ -135,7 +135,7 @@ Eight samples of the common enclosing radius set the targets for Evolve. The two
 
 ## [The band that couldn’t go home](https://ragesoss.github.io/doorbells/listen.html#homeward)
 
-Each of the Doors Dozen paths becomes a trail of 61 targets on ambient-synth’s energy and brightness map. The first target is the position of *Solventless Hop*. Each step moves the target 0.034 along one axis. Evolve changes up to two settings per step. The tune, key, tempo and lead instrument stay fixed. The band turns around and aims for the same targets in reverse order, using the same seed for each edge in both directions.
+Each of the Doors Dozen paths becomes a trail of 61 targets on the Mode Collapse synth’s energy and brightness map. The first target is the position of *Solventless Hop*. Each step moves the target 0.034 along one axis. Evolve changes up to two settings per step. The tune, key, tempo and lead instrument stay fixed. The band turns around and aims for the same targets in reverse order, using the same seed for each edge in both directions.
 
 Slide to a room to hear the saved outward state (Undo) and the newly evolved return state (Retrace) alternate. Each plays the same four bars at full fidelity with the same phrase seed. The display compares Euclidean distance on the map and the number of changed settings among the 13 free to evolve. Tap the count to compare the settings. Try the turnaround, where the states coincide. With pull zero the target has no influence, so changing paths with the same dice gives the same performances. Changing the composer version may change the results.
 
@@ -161,7 +161,7 @@ The composer supplies each instrument’s version of the written melody at full 
 
 ## Sound
 
-Press Play to load [ambient-synth](https://ragesoss.github.io/ambient-synth/) from its [single-note interface](https://github.com/ragesoss/ambient-synth#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.
+Press Play to load the [Mode Collapse synth](https://ragesoss.github.io/mode-collapse/) from its [single-note interface](https://github.com/ragesoss/mode-collapse#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.
 
 The synth supplies dry voices. Doorbells schedules quieter repeats on the parts that send to echo, adds room reflections and controls the mix. In free play the gold line shapes chord brightness and gently adjusts the high frequencies of the mix. The two sides of the duet use matching seeds and share the same room.
 
@@ -187,7 +187,7 @@ The first check exercises all 29 voices, cancellation, fallback and live output 
 
 ## Testing the composer studies
 
-The composer studies import [compose-1.js](https://github.com/ragesoss/ambient-synth#composition-from-your-own-page) and notes-1.js on Play. They use synthesized instruments. The original studies keep their separate audio clock. Browser checks run with a silent output. To test against a local ambient-synth build, append its `_site` directory to each browser command.
+The composer studies import [compose-1.js](https://github.com/ragesoss/mode-collapse#composition-from-your-own-page) and notes-1.js on Play. They use synthesized instruments. The original studies keep their separate audio clock. Browser checks run with a silent output. To test against a local build of the synth, append its `_site` directory to each browser command.
 
 ```sh
 node tests/composition.cjs

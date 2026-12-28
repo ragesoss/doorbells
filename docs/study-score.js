@@ -1,4 +1,4 @@
-// One event is a single note in an ambient-synth voice. Time is in rooms
+// One event is a single note in a voice of the Mode Collapse synth. Time is in rooms
 // from the current tick so the exact same score can use any world tempo.
 'use strict';
 const Studies=(()=>{

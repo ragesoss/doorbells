@@ -1,10 +1,10 @@
-// Pass a Doorbells listen.html URL and optionally the local ambient-synth
+// Pass a Doorbells listen.html URL and optionally the synth’s local
 // _site directory. The latter exercises both public modules from that build.
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const [url,build]=process.argv.slice(2);
-const origin='https://ragesoss.github.io/ambient-synth/';
+const origin='https://ragesoss.github.io/mode-collapse/';
 async function check(engine,width,height){
   const browser=await engine.launch({args:engine===chromium?['--mute-audio']:[]});
   try{
