@@ -1,4 +1,4 @@
-; Doorbells | Voices from the ambient synth (ambient.orc).
+; Doorbells | Voices from the Mode Collapse synth (its ambient.orc).
 ; Isolated note renderer. The score sets control channels before the note.
 ; See CREDITS.md for the source revision.
 sr = 48000

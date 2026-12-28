@@ -111,7 +111,7 @@ const Ambient=(()=>{
       status('Loading the Mode Collapse synth…');
       try {
         const timeout=new Promise((_,reject)=>{
-          timer=setTimeout(()=>reject(Error('Ambient synth timed out')),10000);
+          timer=setTimeout(()=>reject(Error('The Mode Collapse synth timed out')),10000);
         });
         const synth=await Promise.race([open(ctx),timeout]);
         if (active() && synth) {
