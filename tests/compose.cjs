@@ -4,7 +4,7 @@ const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const [url,build]=process.argv.slice(2);
-const origin='https://ragesoss.github.io/mode-collapse/';
+const origin='https://modecollapse.ragesoss.com/';
 async function check(engine,width,height){
   const browser=await engine.launch({args:engine===chromium?['--mute-audio']:[]});
   try{

@@ -4,7 +4,7 @@ Doorbells is a reply to **[Doors](https://github.com/Protonk/doors)** by Adam Hy
 
 The walk construction, data, projection, colours, animation and gestures are adapted with permission from [Unrolled at 70992590f3](https://github.com/Protonk/doors/blob/70992590f30dfb5a2ee08f47997c1359ee1dc2cc/docs/index.html). See [how the instrument works](https://github.com/Protonk/doors/blob/70992590f30dfb5a2ee08f47997c1359ee1dc2cc/docs/INSTRUMENTS.md#unrolled). This version splits the original page into scripts and adds an audio clock, a longer memory for strokes, a playhead, light responses and musical controls.
 
-Doorbells plays Sage Ross’s [Mode Collapse synth](https://ragesoss.github.io/mode-collapse/) through its public [notes-1.js](https://ragesoss.github.io/mode-collapse/notes-1.js) interface. See the [synth’s source, credits and licences](https://github.com/ragesoss/mode-collapse#licences). Doorbells uses the synth’s modeled instruments and makes its own scores.
+Doorbells plays Sage Ross’s [Mode Collapse synth](https://modecollapse.ragesoss.com/) through its public [notes-1.js](https://modecollapse.ragesoss.com/notes-1.js) interface. See the [synth’s source, credits and licences](https://github.com/ragesoss/mode-collapse#licences). Doorbells uses the synth’s modeled instruments and makes its own scores.
 
 For offline use, the [orchestra extracts](tools/voices.orc) come from revision 7ae76f6548, with the original signal path, a fixed seed and an offline channel setup. The [bank recipe](tools/render.py) lists each instrument by name and number. Doorbells uses individual synthesised notes, drum hits and short rain and vinyl textures. It chooses their timing, tuning, placement and dynamics in the browser.
 

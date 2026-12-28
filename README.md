@@ -161,7 +161,7 @@ The composer supplies each instrument’s version of the written melody at full 
 
 ## Sound
 
-Press Play to load the [Mode Collapse synth](https://ragesoss.github.io/mode-collapse/) from its [single-note interface](https://github.com/ragesoss/mode-collapse#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.
+Press Play to load the [Mode Collapse synth](https://modecollapse.ragesoss.com/) from its [single-note interface](https://github.com/ragesoss/mode-collapse#single-notes-from-your-own-page). The help panel shows which sound source is playing. Doorbells supplies the clock, frequency, duration, level and pan. The [voice map](docs/ambient.js) uses 29 synthesised voices, including model versions of the upright bass, fiddle, banjo and acoustic guitar. No recordings are downloaded. Stop cancels queued notes and suspends the synth for the next Play.
 
 The synth supplies dry voices. Doorbells schedules quieter repeats on the parts that send to echo, adds room reflections and controls the mix. In free play the gold line shapes chord brightness and gently adjusts the high frequencies of the mix. The two sides of the duet use matching seeds and share the same room.
 

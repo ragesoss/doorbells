@@ -4,7 +4,7 @@ const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const root=process.argv[2];
 if (!root) throw Error('Supply the URL of a served Doorbells directory');
-const endpoint='https://ragesoss.github.io/mode-collapse/notes-1.js';
+const endpoint='https://modecollapse.ragesoss.com/notes-1.js';
 
 async function check(engine) {
   const browser=await engine.launch({args:engine===chromium?['--mute-audio']:[]});

@@ -2,13 +2,13 @@
 // to notes-1, including pickups, swing and notes that cross a bar line.
 'use strict';
 const Concert=(()=>{
-  const url='https://ragesoss.github.io/mode-collapse/compose-1.js';
+  const url='https://modecollapse.ragesoss.com/compose-1.js';
   const parts=['melody','bass','pad','pulse','drums','texture'];
   const locks=state=>[...state.locks,'harmony.style','harmony.loop','melody.style','harmony.metre','shape.tempo'];
   const status=message=>{element('concertState').textContent=message;};
   function credit(el,name,credit) {
     const title=document.createElement('a'),license=document.createElement('a');
-    title.href='https://ragesoss.github.io/mode-collapse/#'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+    title.href='https://modecollapse.ragesoss.com/#'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
     title.textContent=name;
     license.href=credit?.url||'https://creativecommons.org/licenses/by/4.0/';
     license.textContent=credit?.terms||'CC BY 4.0';

@@ -3,7 +3,7 @@
 // colour and relative gain. No recorded instruments are needed.
 'use strict';
 const Ambient=(()=>{
-  const url='https://ragesoss.github.io/mode-collapse/notes-1.js';
+  const url='https://modecollapse.ragesoss.com/notes-1.js';
   // Doorbells name -> [notes-1 voice, nominal seconds, brightness, gain trim]
   const patches={
     warm:['Warm',9,.87,1.36], sub:['Sub',9,.4,1.5],
